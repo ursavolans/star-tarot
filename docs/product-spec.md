@@ -96,14 +96,14 @@ All capabilities below share one unified information architecture structured by 
 
 - **`FR-01.1` Anchor question and lens.** Before or during a draw, the user may enter a one-line anchor question and pick a focus lens (such as *Resource*, *Choice*, *Advice*, or *Action*; final starter set pending `D5`).
 - **`FR-01.2` Draw or fast-log a physical card.** The user can draw from a deck in the app or log a physical card drawn off-screen in ~2 seconds via instant fuzzy search (`FR-06.7`). Attaching a photo of the physical card is strictly optional, never required to log a draw.
-- **`FR-01.3` First-thought capture with quiet observation prompts.** The Card Dossier provides a single lightweight input for the user's first personal impression before consulting any reference material. When empty, it may show a rotating eye-training observation prompt (for example, *"Who is looking at whom?"*, *"What is the temperature here?"*, *"Which single detail caught your eye?"*) — never a canned meaning.
+- **`FR-01.3` First-thought capture with on-tap observation prompts.** The Card Dossier provides a single lightweight input for the user's first personal impression before consulting any reference material. To avoid cluttering the input, eye-training observation prompts (for example, *"Who is looking at whom?"*, *"Where does the light fall?"*, *"Which single detail caught your eye?"*) stay hidden behind a quiet on-tap trigger (`? Prompt`) and never show canned card meanings.
 - **`FR-01.4` Opt-in secondary layers.** From the Card Dossier, the user can intentionally invoke:
   - **Detail layer** (opens visual symbol pins for the card, `FR-03`);
   - **Classical reference** (external or tucked reference view, never shown over the card by default);
   - **Echo** (past appearances and patterns for this card, `FR-02`);
   - **+ To my meanings** (saves a personal phrase or observation to the card's personal dictionary).
 - **`FR-01.5` Optional reversed card orientation.** A control-panel setting (*Use reversed cards*, off by default) enables orientation tracking. When enabled, logging or drawing a card exposes an `↑ Upright` / `↓ Reversed` switch; when a card is logged as reversed, opening `Classical ↗` automatically surfaces the *Shadow* section first.
-- **`FR-01.6` Outcome reflection ("How it played out").** Any logged draw supports an optional, pressure-free follow-up line added later (evening or days afterward) recording what actually happened in real life, closing the experiential learning loop and enriching future Echo rows.
+- **`FR-01.6` Outcome reflection ("How it played out").** Any logged draw supports an optional, pressure-free follow-up line added later — whenever the question plays out in real life (hours, days, or weeks later, with no assumption of a same-evening check-in) — closing the experiential learning loop and enriching future Echo rows.
 
 ### FR-02 Echo (recurrence, cold-start patterns, and 3-layer memory at scale)
 
@@ -205,3 +205,4 @@ All capabilities below share one unified information architecture structured by 
 | 2026-12-27 | Added optional reversed cards (`FR-01.5`, `FR-02.5`, `AC-07`), indie deck extra cards and two-layer name translator (`FR-06.5`–`FR-06.7`, `AC-08`), and bilingual RU/EN parity (`X-06`, decided `D5`). |
 | 2026-12-27 | Updated `FR-06.4` for one-click `.zip` backup (with optional Obsidian `.md` notes and gentle monthly reminder), added `FR-06.8` (one-time Home Screen install tip), and decided `D7` for v1. |
 | 2026-12-27 | Incorporated architecture critique: added outcome reflection (`FR-01.6`), observation prompts (`FR-01.3`), multi-level cold-start Echo and 3-layer capped Echo at scale (`FR-02.1`, `FR-02.3`, `FR-02.4`, `AC-09`), curated RWS starter motifs + deck-scoped S/M/L pins (`FR-03.1`–`FR-03.4`, decided `D8`), 2-card Comic warm-up (`FR-04.1`), split fast/media backup scopes (`FR-06.4`), Russian nominative/genitive suit mapping (`FR-06.6`), standalone-aware install tip (`FR-06.8`), and `v1.0`–`v1.2` delivery phasing. |
+| 2026-12-27 | Refined `FR-01.3` (observation prompt revealed strictly on tap) and `FR-01.6` (outcome reflection is time-agnostic rather than tied to evening). |
