@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Working baseline v0.1 (direction, screens, and voice) |
+| Status | Working baseline v0.2 (direction, typography, and voice locked; IA & layouts open for from-scratch design) |
 | Updated | 2026-12-27 |
 | Companion documents | [Product spec](product-spec.md) · [Tech spec](tech-spec.md) · [Research](research/README.md) |
 | Change history | [Change log](#6-change-log) |
@@ -24,17 +24,19 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
   - the **Echo Flash** repeat-card trigger screen (`DS-08`);
   - optional user-initiated **Shareable spread collages** (`FR-07`, pending `D6`).
 
-## 2. Information architecture and navigation
+## 2. Information architecture and navigation *(Open — designing from scratch)*
 
-- **`DS-04` Core surfaces.** The application organizes around five primary user areas:
-  1. **Today** — empty pre-draw canvas, anchor question + lens, Card of the Day / Card Dossier (`FR-01`).
-  2. **Detail Inspector & Symbol Dictionary** — opt-in pin layer on card art and cross-card symbol explorer (`FR-03`).
-  3. **Echo & Echo Flash** — recurrence trigger moment and historical timeline of past draws (`FR-02`).
-  4. **Practice: Comic** — three-card triplet canvas with connector chips and one-sentence takeaway (`FR-04`).
-  5. **Feeling Shelves** — thematic mood collections plus `All 78` and `Suit series` views (`FR-05`), alongside local deck/backup settings (`FR-06`).
-  - *Navigation chrome (tab bar vs. lightweight top/bottom switcher):* `(proposed — Open until wireframe review)`.
+- **`DS-04` Core surfaces (exploratory — pending from-scratch IA design).** Capabilities from [product-spec.md](product-spec.md) to house cleanly across the mobile IA:
+  1. Daily draw / card logging, anchor question + lens, and Card Dossier (`FR-01`);
+  2. Detail Inspector pin layer and Symbol Dictionary (`FR-03`);
+  3. Echo history and Echo Flash (`FR-02`);
+  4. Practice: Comic triplet synthesis (`FR-04`);
+  5. Feeling Shelves, `All 78`, `Suit series` (`FR-05`), plus deck management, translator, and backups (`FR-06`).
+  - *Exact screen hierarchy, entry screen, and navigation model are intentionally open and will be designed from scratch.*
 
-## 3. Key screens, states, and flows
+## 3. Key screens, states, and flows *(Open — designing from scratch)*
+
+> **Note (2026-12-27):** Items `DS-05`–`DS-10` and `DS-13` below preserve early exploratory screen ideas from discovery as reference material only. Final screen structure, layout, and component composition will be designed from scratch and overwrite these entries in place once approved.
 
 ### `DS-05` Today — Empty state (before drawing)
 
@@ -105,3 +107,4 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 | 2026-12-27 | Added reversed-card rotation and control-panel toggle (`DS-06`, `DS-08`), lavender personal-note capsule, two-layer indie card header (`DS-13`), bilingual Cyrillic+Latin typography (`DS-11`), and RU/EN cultural adaptation rules (`DS-12`). |
 | 2026-12-27 | Clarified the compact four-block structure of the `Classical ↗` sheet (`Essence`, `Keywords`, `Light`, `Shadow`) in `DS-06`. |
 | 2026-12-27 | Added gentle, dismissible tone rule for Home Screen install tip and monthly backup reminder (`DS-12`). |
+| 2026-12-27 | Marked IA and screen layouts (`DS-04`–`DS-10`, `DS-13`) open for from-scratch redesign per owner decision; kept visual direction, anti-overload principles, typography, and voice (`DS-01`–`DS-03`, `DS-11`, `DS-12`). |
