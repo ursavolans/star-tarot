@@ -1,0 +1,15 @@
+.git/
+node_modules/
+apps/web/dist/
+apps/web/dev-dist/
+dist/
+coverage/
+local/
+docs/drafts/
+docs/references/
+docs/issue-*-screenshots/
+*.local.*
+*.private.*
+.env
+.env.*
+.DS_Store

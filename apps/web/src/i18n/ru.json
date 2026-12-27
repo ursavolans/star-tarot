@@ -1,5 +1,5 @@
 {
-  "appName": "Tarot Learn",
+  "appName": "Star Tarot",
   "deckLabel": "Уэйт–Смит 1909",
   "nav": {
     "desk": "Стол",
@@ -113,7 +113,7 @@
     "backupDone": "Бэкап сохранён",
     "restoreDone": "Записи восстановлены",
     "restoreError": "Не удалось прочитать архив (нужен .zip с data.json)",
-    "installTip": "Совет для iOS: добавь Tarot Learn на экран «Домой», чтобы Safari бережнее хранил локальную базу.",
+    "installTip": "Совет для iOS: добавь Star Tarot на экран «Домой», чтобы Safari бережнее хранил локальную базу.",
     "dismiss": "Понятно",
     "localNote": "Все записи хранятся только в твоём IndexedDB (Dexie.js). Облако не требуется."
   }

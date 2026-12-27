@@ -1,5 +1,5 @@
 {
-  "appName": "Tarot Learn",
+  "appName": "Star Tarot",
   "deckLabel": "Waite–Smith 1909",
   "nav": {
     "desk": "Desk",
@@ -113,7 +113,7 @@
     "backupDone": "Backup saved",
     "restoreDone": "Backup restored",
     "restoreError": "Could not read archive (expected .zip with data.json)",
-    "installTip": "iOS tip: add Tarot Learn to your Home Screen so Safari protects your local IndexedDB storage.",
+    "installTip": "iOS tip: add Star Tarot to your Home Screen so Safari protects your local IndexedDB storage.",
     "dismiss": "Got it",
     "localNote": "All records stay strictly in your local IndexedDB (Dexie.js). No cloud account needed."
   }

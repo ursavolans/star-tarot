@@ -23,6 +23,7 @@ Tarot Learn follows a specification-first workflow designed for collaboration be
 | [docs/product-spec.md](docs/product-spec.md) | Product specification: purpose, learning approach, scope, rules (`FR-`, `X-`, `Q-`, `AC-`), and open decisions |
 | [docs/design-spec.md](docs/design-spec.md) | Design specification: information architecture, screens, flows, visual system, and voice (`DS-`) |
 | [docs/tech-spec.md](docs/tech-spec.md) | Technical specification: stack, ADRs, architecture, data model, verification, and deployment (`TS-`) |
+| [docs/guides/deploy.md](docs/guides/deploy.md) | Deployment guide: static PWA Docker image, Dokploy settings, and iOS offline verification |
 | [docs/research/](docs/research/README.md) | Dated, public-safe research reports and feasibility spikes |
 | [docs/audits/drift-ledger.md](docs/audits/drift-ledger.md) | Drift ledger for periodic spec-to-code audits |
 | [docs/archive/retired-specs.md](docs/archive/retired-specs.md) | Retired specifications and superseded decisions |

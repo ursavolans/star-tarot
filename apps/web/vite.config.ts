@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["favicon.svg", "decks/waite-smith-1909/*.webp"],
       manifest: {
-        name: "Tarot Learn",
-        short_name: "Tarot Learn",
+        name: "Star Tarot",
+        short_name: "Star Tarot",
         description:
           "Local-first personal Tarot reflection lab — frame around the card, Echo memory, and bilingual study.",
         theme_color: "#f6f2ea",
