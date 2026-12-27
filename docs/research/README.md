@@ -13,4 +13,4 @@ This directory holds dated, public-safe research reports and technical feasibili
 
 | Date | Report | Scope | Status |
 | --- | --- | --- | --- |
-| — | *(No reports yet)* | — | — |
+| 2026-12-27 | [Competitor landscape and product positioning](2026-12-27-competitor-landscape.md) | Tarot learning/journaling apps, AI bots, Notion templates, and positioning takeaways | Baseline synthesis |

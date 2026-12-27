@@ -2,85 +2,174 @@
 
 | | |
 | --- | --- |
-| Status | Draft (discovery phase) |
+| Status | Working baseline v0.1 (discovery synthesis) |
 | Updated | 2026-12-27 |
 | Companion documents | [Design spec](design-spec.md) · [Tech spec](tech-spec.md) · [Research](research/README.md) |
 | Change history | [Change log](#8-change-log) |
 
-This document is the source of truth for **what** Tarot Learn is and **why**: audience, learning principles, scope, user-visible behavior, quality targets, acceptance checks, and open decisions. Layouts, visual system, and copy belong to [design-spec.md](design-spec.md) (`DS-` IDs). Stack, architecture, and data storage belong to [tech-spec.md](tech-spec.md) (`TS-` IDs).
+This document is the source of truth for **what** Tarot Learn is and **why**: audience, learning principles, scope, user-visible behavior, quality targets, acceptance checks, and product decisions. Visual direction, screens, states, and copy belong to [design-spec.md](design-spec.md) (`DS-` IDs). Architecture, storage, and tooling belong to [tech-spec.md](tech-spec.md) (`TS-` IDs).
 
 ## How to read this document
 
 **Normative status.** Every numbered rule is required for the first version unless marked:
 
-- **Open**: depends on unfinished research or feasibility work. Do not assume an outcome.
-- **Pending approval**: needs an explicit owner decision with a date before implementation.
+- **Open**: depends on unfinished research, feasibility work, or an undecided trade-off. Do not assume an outcome.
+- **Pending approval**: needs an explicit owner confirmation with a date before implementation.
 - **Planned**: deferred past the first version.
 
 **Stable IDs.** IDs are never renumbered or reused. Retired IDs are listed in [Change log](#8-change-log).
 
 | Prefix | Meaning | Example |
 | --- | --- | --- |
-| `FR-NN` | Functional area | `FR-01` Learning sessions |
-| `FR-NN.M` | Individual functional requirement | `FR-01.1` Daily practice loop |
-| `X-NN` | Cross-cutting rule applying to all areas | `X-01` Offline resilience |
-| `Q-NN` | Quality requirement | `Q-01` Accessibility |
-| `AC-NN` | Acceptance check | `AC-01` Complete first study session |
-| `D1–DN` | Major product decision areas | `D1` Target deck tradition |
+| `FR-NN` | Functional area | `FR-02` Echo |
+| `FR-NN.M` | Individual functional requirement | `FR-02.1` Card recurrence tracking |
+| `X-NN` | Cross-cutting rule applying to all areas | `X-02` Local-first privacy |
+| `Q-NN` | Quality requirement | `Q-01` Anti-overload interaction pace |
+| `AC-NN` | Representative acceptance check | `AC-03` Stitch a triplet in Comic practice |
+| `D1–DN` | Major product decision areas | `D2` Frame around the card |
 
 ## 1. Purpose and audience
 
-*Pending discovery research ([docs/research/](research/README.md)).*
+**Audience.** A personal, non-commercial learning and reflection environment built first for the owner's own Tarot study and daily practice.
 
-- **Audience:** *(Open — define primary learner persona: absolute beginners, returning learners, daily practitioners, or mixed.)*
-- **Problem statement:** *(Open — document where learners get stuck when learning Tarot and why existing tools fall short.)*
-- **Product statement:** *(Open — one-sentence definition of Tarot Learn once discovery concludes.)*
+**Product statement.** Tarot Learn is a mobile-first personal Tarot journal and observation lab that helps learners build their own visual and interpretive eye through lived experience, recurring card patterns (Echo), visual symbol details, narrative triplet synthesis, and mood-based collections — instead of rote flashcard drills or borrowed AI readings.
+
+**Core model ("Frame around the card").** The application does not author or sell proprietary Tarot decks. It acts as an interactive passe-partout frame and reflection notebook around external card artifacts: public-domain classics (such as the 1909/1910 Rider-Waite-Smith deck), photographs of physical cards, or private user-imported decks.
+
+**Privacy as a product property.** Custom decks, annotations, symbol notes, and personal entries stay local and private to the user. Keeping user decks strictly local avoids distributing copyrighted artwork and removes dependence on a mandatory cloud service.
 
 ## 2. Principles
 
-*Pending owner confirmation after discovery.*
+**What Tarot Learn does:**
 
-- **What Tarot Learn is:** *(Open)*
-- **What Tarot Learn must not do:** *(Open)*
+- **Experience over memorization:** learning grows from noticing real-life events, personal associations, and patterns across time rather than memorizing textbook keywords.
+- **Artwork first, metadata second:** the card image is presented cleanly by default; symbol breakdowns, classical notes, and history stay opt-in.
+- **Pattern memory and synthesis:** surfaces recurring cards and combinations (Echo) and trains linking multiple cards into one story (Comic).
+- **Local-first ownership:** works offline, keeps custom decks and journals private on device, and exports/restores the user's data without lock-in.
+- **Calm, lightly self-ironic atmosphere:** intimate and grounded rather than solemn or clinical (visual and voice rules live in [design-spec.md](design-spec.md)).
+
+**What Tarot Learn must not do:**
+
+- Use flashcard quizzes, multiple-choice drills, streak pressure, or guilt mechanics.
+- Overload the card view with encyclopedic walls of text or stacked metadata containers.
+- Generate AI readings that replace the learner's own voice ("renting someone else's voice").
+- Monetize through paywalled decks, credit packs, or mandatory cloud accounts.
+- Require tedious one-by-one manual setup for all 78 cards when importing a custom deck.
 
 ## 3. Scope
 
 ### 3.1 First-version capabilities
 
-*To be populated after discovery and v1 scoping.*
-
 | Capability | Requirements | Status |
 | --- | --- | --- |
-| *(Pending discovery)* | — | Open |
+| Today draw, anchor question with lens, and Card Dossier | `FR-01` | Required |
+| Echo (recurring cards, pairs, combinations, and Echo Flash) | `FR-02` | Required |
+| Symbol Dictionary (opt-in visual detail pins and cross-card symbol index) | `FR-03` | Required |
+| Practice: Comic (triplet story stitching with connectors and combo Echo) | `FR-04` | Required |
+| Feeling Shelves (mood/state collections, All 78, Suit series) | `FR-05` | Required |
+| External decks, batch import / layout presets, and full backup export | `FR-06` | Required |
+| Shareable spread collage export | `FR-07` | Open (`D6`) |
 
 ### 3.2 Out of scope for v1
 
-*To be populated alongside v1 capabilities.*
+- Commercial monetization, subscriptions, paid deck stores, or credit systems.
+- Flashcard/quiz training modes and gamified streak counters.
+- AI-generated card interpretations or chat fortune-telling.
+- Public hosting, sharing, or cloud distribution of copyrighted third-party deck artwork.
+- Social feeds, public profiles, or multi-user communities.
 
 ## 4. Cross-cutting rules
 
-*None locked yet (`X-01` onward will be added once baseline rules are approved).*
+- **`X-01` Clean artwork by default.** Every card view opens on unobstructed card art. Detail pins, classical references, Echo history, and personal meaning lists stay opt-in behind lightweight controls.
+- **`X-02` Local-first privacy.** Journals, notes, symbols, shelves, and imported deck images remain local to the user's device with no mandatory account or cloud upload.
+- **`X-03` External card ownership.** User-imported deck artwork and photos of physical cards are never uploaded to a shared server or redistributed by the app.
+- **`X-04` Portable data ownership.** The user can export and restore their complete personal data (entries, Echo history, personal meanings, symbol annotations, shelves, and deck metadata) in a readable backup format.
+- **`X-05` Anti-overload density.** Each screen serves one clear action at a time; secondary tools stay tucked in capsules or sheets rather than permanently expanded panels.
 
 ## 5. Functional requirements
 
-*None locked yet (`FR-01` onward will be added once discovery concludes).*
+### FR-01 Today, focus lens, and Card Dossier
+
+- **`FR-01.1` Anchor question and lens.** Before or during a draw, the user may enter a one-line anchor question and pick a focus lens (such as *Resource*, *Choice*, *Advice*, or *Action*; final starter set pending `D5`).
+- **`FR-01.2` Draw or log a card.** The user can draw from a deck in the app or log a physical card drawn off-screen (including attaching a photo of the physical card).
+- **`FR-01.3` First-thought capture.** The Card Dossier provides a single lightweight input for the user's first personal impression before consulting any reference material.
+- **`FR-01.4` Opt-in secondary layers.** From the Card Dossier, the user can intentionally invoke:
+  - **Detail layer** (opens visual symbol pins for the card, `FR-03`);
+  - **Classical reference** (external or tucked reference view, never shown over the card by default);
+  - **Echo** (past appearances and patterns for this card, `FR-02`);
+  - **+ To my meanings** (saves a personal phrase or observation to the card's personal dictionary).
+
+### FR-02 Echo (recurrence and pattern memory)
+
+- **`FR-02.1` Card recurrence tracking.** The app tracks how often each card appears across the user's logged draws and summarizes recent frequency (for example, *"Echo · 3rd time this month"*).
+- **`FR-02.2` Pair and combination Echo.** In multi-card entries (such as Practice: Comic), the app detects whether the same card pair or triplet combination has appeared previously.
+- **`FR-02.3` Echo Flash trigger.** When a newly logged or drawn card triggers a notable recurrence, the app presents a dedicated Echo Flash moment showing the repeat signal and compact preview rows of prior entries (date and short takeaway).
+- **`FR-02.4` History inspection.** Selecting any prior Echo preview opens or displays the corresponding past entry so the user can compare contexts across time.
+
+### FR-03 Symbol Dictionary (visual detail analysis)
+
+- **`FR-03.1` Opt-in detail pins.** A card can carry visual pins/hotspots marking specific symbols in its artwork (for example, *Water* on The Star, Temperance, and The Moon). Pins are hidden until the user enables the Detail layer (`X-01`).
+- **`FR-03.2` Detail inspection with cropped fragment.** Selecting a pin displays a cropped thumbnail of that artwork detail alongside its symbol tags and the user's personal impressions.
+- **`FR-03.3` Cross-card symbol index.** From any symbol tag or detail view, the user can navigate to the Symbol Dictionary view listing all cards containing that symbol, with cropped thumbnails and personal notes side by side.
+- **`FR-03.4` Personal symbol notes.** The user can add or edit their own impressions and tags on a symbol detail without overwriting shared starter metadata.
+
+### FR-04 Practice: Comic (triplet narrative synthesis)
+
+- **`FR-04.1` Three-card sequence.** The user can log or draw three cards into a single triplet practice view.
+- **`FR-04.2` Logical connectors.** Between adjacent cards, the user can choose or edit short linking connectors (such as *but*, *through*, *therefore*, *meanwhile*; final starter list pending `D5`) to test how the cards modify one another.
+- **`FR-04.3` One-sentence story takeaway.** The triplet concludes with a single-sentence narrative summary written by the user.
+- **`FR-04.4` Combination Echo check.** Saving or viewing a Comic triplet checks for prior appearances of its card pairs or full triplet (`FR-02.2`).
+
+### FR-05 Feeling Shelves (thematic collections)
+
+- **`FR-05.1` Custom mood/state shelves.** The user can create, rename, and organize custom collections of cards grouped by emotional state, situation, or vibe (for example: *Quiet anchor*, *Main character*, *Fear of change*, *Creative block*, *Stop sign*, *Delulu again?*).
+- **`FR-05.2` Multi-shelf membership.** A single card may belong to multiple Feeling Shelves at once.
+- **`FR-05.3` Browse modes.** The collection view supports switching between **My shelves**, **All 78**, and **Suit series** (viewing a suit as a visual progression/series).
+
+### FR-06 External decks, batch import, and data ownership
+
+- **`FR-06.1` Public-domain starter deck.** The app includes a verified public-domain Rider-Waite-Smith (1909/1910) deck so the app works immediately out of the box without copyright risk.
+- **`FR-06.2` Private local deck import.** The user can import their own deck images locally without uploading them anywhere (`X-03`).
+- **`FR-06.3` Batch import and layout presets.** Importing a custom deck supports batch image selection, filename/order auto-mapping, and reusable layout presets so the user never has to configure 78 cards manually one by one.
+- **`FR-06.4` Full backup and restore.** The user can export all personal records (draws, notes, personal meanings, symbol pins/notes, Feeling Shelves, and deck metadata) to a portable file and restore from it (`X-04`).
+
+### FR-07 Shareable spread collage *(Open — see `D6`)*
+
+- **`FR-07.1` User-initiated spread export (proposed).** The user may optionally render a spread or Card of the Day as a shareable collage image with bolder visual accents, strictly on demand and respecting private-note redaction.
 
 ## 6. Quality requirements and acceptance checks
 
-*None locked yet (`Q-01` and `AC-01` onward will be added alongside v1 requirements).*
+### Quality requirements
+
+- **`Q-01` Offline-ready core loop.** Drawing/logging a card, writing a first thought, viewing Echo history, inspecting symbols, running Comic practice, and browsing Feeling Shelves work without an internet connection.
+- **`Q-02` Fast daily entry.** Logging a Card of the Day with an optional anchor question, lens, and first thought takes under 30 seconds on a phone screen.
+- **`Q-03` Mobile-first ergonomics.** Primary reading, sheet interactions, and thumbnail browsing remain comfortable at phone width (`390 px`) with accessible tap targets and legible contrast.
+
+### Representative acceptance checks
+
+- **`AC-01` Clean dossier first.** Opening a Card of the Day shows unobstructed artwork, the anchor question/lens (if set), and the first-thought field; detail pins and classical text remain collapsed until explicitly opened.
+- **`AC-02` Echo Flash on repeat.** Logging a card that already appeared earlier in the month triggers Echo Flash with the repeat count and chronological preview rows of prior notes.
+- **`AC-03` Cross-card symbol traversal.** Opening the Detail layer on *The Star*, tapping the *Water* pin, and following the symbol link opens the *Water* dictionary entry showing cropped fragments from *The Star*, *Temperance*, and *The Moon*.
+- **`AC-04` Comic triplet synthesis.** Selecting three cards, choosing connectors between them, and saving a one-sentence summary stores the entry and reports any pair/triplet Echo.
+- **`AC-05` Feeling Shelves filtering.** Assigning a card to two custom shelves makes it appear under both shelves in **My shelves**, while **All 78** and **Suit series** remain accessible from the same view.
+- **`AC-06` Batch deck import and backup round-trip.** Importing a local folder of card images maps cards via batch preset without 78 manual steps, and exporting/re-importing a backup restores entries, shelves, and symbol notes intact.
 
 ## 7. Open decisions
 
-| ID | Question | Options / notes | Status |
-| --- | --- | --- | --- |
-| `D1` | Primary audience and entry level | Complete beginners vs. intermediate readers vs. both | Open |
-| `D2` | Deck tradition and artwork licensing | Rider-Waite-Smith (public domain 1909 deck) vs. custom/multiple decks | Open |
-| `D3` | Core learning method | Spaced repetition, visual symbolism cues, contextual reading scenarios, or a mix | Open |
-| `D4` | Target platform for v1 | Mobile-first web / PWA vs. native iOS vs. cross-platform | Open |
-| `D5` | Product language(s) | English UI, Russian UI, or bilingual from v1 | Open |
+| ID | Question | Decision / options | Status | Date |
+| --- | --- | --- | --- | --- |
+| `D1` | Primary audience and purpose | Personal, non-commercial Tarot learning and reflection environment focused on observation over memorization | Decided | 2026-12-27 |
+| `D2` | Deck tradition and artwork model | "Frame around the card": public-domain RWS 1909/1910 starter set + photos of physical cards + private local user imports (batch/preset-assisted) | Decided | 2026-12-27 |
+| `D3` | Core learning method | Experience-first: Echo recurrence tracking, Symbol Dictionary detail pins, Practice: Comic triplet synthesis, and Feeling Shelves (no quizzes/flashcards) | Decided | 2026-12-27 |
+| `D4` | Target platform for v1 | Mobile-first PWA with a clean path to native packaging via Capacitor | Decided | 2026-12-27 |
+| `D5` | Product UI language(s) | Russian UI, English UI, or bilingual (early voice and shelf concepts were drafted in Russian) | Open | — |
+| `D6` | Shareable spread collage (`FR-07`) | Include in v1 or defer to a post-v1 iteration | Open | — |
+| `D7` | Cross-device sync vs. local + file backup | Purely local with manual export/backup for v1, or optional private sync later | Open | — |
+| `D8` | Starter symbol pin dataset | Ship starter RWS pin coordinates for key recurring symbols (such as Water, Mountains, Paths, Crowns) or start purely user-authored | Open | — |
 
 ## 8. Change log
 
 | Date | Change |
 | --- | --- |
 | 2026-12-27 | Created initial discovery-phase specification skeleton and open decision register (`D1`–`D5`). |
+| 2026-12-27 | Populated v0.1 product baseline from owner discovery notes: "Frame around the card" model, principles, `X-01`–`X-05`, `FR-01`–`FR-07`, `Q-01`–`Q-03`, `AC-01`–`AC-06`, decided `D1`–`D4`, and added `D6`–`D8`. |

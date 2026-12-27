@@ -2,7 +2,7 @@
 
 *Working title — discovery and specification phase.*
 
-An application for learning Tarot through structured practice rather than passive memorization. The project is currently in product research and specification before choosing a tech stack and building the first version.
+A personal, mobile-first Tarot learning and reflection environment built around lived observation rather than flashcard memorization or AI-generated readings. The app works as a calm, lightly self-ironic passe-partout frame around external card decks (public-domain 1909/1910 Rider-Waite-Smith, physical card photos, or private local imports), with Echo recurrence tracking, an opt-in visual Symbol Dictionary, Practice: Comic triplet synthesis, and Feeling Shelves.
 
 ## How it is built
 
@@ -32,8 +32,8 @@ Tarot Learn follows a specification-first workflow designed for collaboration be
 ## Status
 
 - [x] **Repository structure** — public-safe layout, local-only boundary, agent rules, OpenSpec 2.4 CLI + skills, and automated checks
-- [ ] **Product discovery** — competitor landscape, learner pain points, pedagogy, and core loop ([docs/research/](docs/research/README.md))
-- [ ] **Specifications baseline** — v1 product, design, and technical specifications
+- [x] **Initial discovery synthesis** — English-language market analysis, positioning, and core loop ([docs/research/2026-12-27-competitor-landscape.md](docs/research/2026-12-27-competitor-landscape.md))
+- [ ] **Specifications baseline** — v0.1 product, design, and technical baselines drafted; open decisions (`D5`–`D8`, `TS-06`) pending
 - [ ] **Implementation** — stack scaffold, core learning experience, and verification
 
 ## Running checks locally

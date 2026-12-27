@@ -2,48 +2,68 @@
 
 | | |
 | --- | --- |
-| Status | Draft (awaiting product baseline and stack decision) |
+| Status | Working baseline v0.1 (platform and privacy constraints; stack undecided) |
 | Updated | 2026-12-27 |
 | Companion documents | [Product spec](product-spec.md) · [Design spec](design-spec.md) · [Research](research/README.md) |
 | Change history | [Change log](#7-change-log) |
 
-This document is the source of truth for Tarot Learn's technology stack, architectural decision records (ADRs), repository layering, data model, security posture, verification gates, and deployment (`TS-` IDs).
+This document is the source of truth for Tarot Learn's platform constraints, architectural decision records (ADRs), local-first storage model, deck asset handling, verification gates, and security posture (`TS-` IDs).
 
 ## How to read this document
 
 - Every technical rule carries a stable `TS-NN` ID. Never renumber or reuse retired IDs.
-- Do not scaffold runtime packages, frameworks, or infrastructure until the relevant `TS-` decisions are approved by the project owner.
+- Unapproved technical suggestions are marked `(proposed)`.
+- Do not scaffold application code, UI frameworks, or runtime dependencies until the stack ADR (`TS-06`) is explicitly approved by the project owner.
 
-## 1. Stack and platform decision
+## 1. Platform and stack direction
 
-*Pending product decision `D4` in [product-spec.md](product-spec.md#7-open-decisions).*
+- **`TS-02` Mobile-first PWA with Capacitor path (Approved, 2026-12-27).** Build v1 as an installable, offline-capable mobile-first web application (PWA) engineered to package cleanly into native iOS/Android shells via Capacitor without rewriting core UI or storage logic.
+  - Avoid server-dependent runtime flows for core reading/journaling (`Q-01`).
+  - Abstract storage, camera/file picking, and export APIs behind clean adapters so web and Capacitor native implementations swap cleanly.
+- **`TS-06` Frontend framework and build toolchain (Open).** Not chosen yet. Candidate stacks will be evaluated once v1 data flows and screen prototypes are confirmed.
 
 ## 2. Architectural decision records (ADRs)
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| `TS-01` | Specification-first repository with OpenSpec changes and automated doc checks | Approved | 2026-12-27 |
+| `TS-01` | Specification-first repository with OpenSpec 2.4 tooling and automated hygiene checks | Approved | 2026-12-27 |
+| `TS-02` | Mobile-first PWA target with Capacitor-compatible architecture | Approved | 2026-12-27 |
+| `TS-03` | Local-first on-device storage and privacy boundary (no mandatory backend/cloud) | Approved | 2026-12-27 |
+| `TS-04` | Normalized external deck model, batch import presets, and relative-coordinate symbol pins | Proposed | — |
+| `TS-05` | Portable backup/export format (structured archive + optional Markdown reading export) | Proposed | — |
+| `TS-06` | Application framework, local DB library, and test stack | Open | — |
 
 ## 3. Architecture and package boundaries
 
-*To be defined once the runtime and platform are selected.*
+- **`TS-03` Local-first privacy boundary (Approved, 2026-12-27).** All user data — draws, notes, Echo history, personal meanings, symbol annotations, Feeling Shelves, physical card photos, and private imported decks — lives on the user's device (`X-02`, `X-03`).
+  - Core features must require zero network requests after initial asset caching (`Q-01`).
+  - Domain logic (Echo recurrence queries, pair/triplet matching, deck mapping, backup serialization) should remain framework-free so it can be unit-tested independently of the UI layer `(proposed)`.
 
-## 4. Data model and content storage
+## 4. Data model, deck assets, and portability
 
-*To be defined. Card dataset licensing, local/cloud persistence, and user progress schema will be specified here.*
+- **`TS-04` External deck assets and symbol pin coordinates (Proposed).**
+  - **Starter deck:** Bundle or cache a verified public-domain 1909/1910 Rider-Waite-Smith image set (`FR-06.1`).
+  - **Private custom decks:** Store user-imported card images and physical card photos locally on device (e.g., IndexedDB blobs / OPFS on web, filesystem storage under Capacitor `(proposed)`). Never upload user deck images to a shared backend (`X-03`).
+  - **Batch import presets:** Support multi-file selection and reusable mapping presets (filename pattern, numeric order, Major/Minor suit folders) so importing 78 cards requires seconds rather than 78 manual forms (`FR-06.3`).
+  - **Tradition-agnostic card IDs:** Model cards so RWS, Tarot de Marseille, Thoth, and indie/oracle decks can coexist without forcing RWS-only text onto non-RWS decks `(proposed)`.
+  - **Relative symbol coordinates:** Store Detail Inspector pin locations and circular crop regions as normalized coordinates (`0.0–1.0` relative to image width/height) so pins stay aligned across screen densities and resized imports `(proposed)`.
+- **`TS-05` Backup and export portability (Proposed).**
+  - Provide full lossless backup/restore of structured user data (JSON archive with schema version; optional inclusion or separate export of local deck images/photos depending on archive size).
+  - Consider an additional human-readable Markdown export of journal entries and personal meanings for users migrating to or from Obsidian/Day One (`X-04`).
 
 ## 5. Verification and quality gates
 
-- **Current gates:** `bun run check` (`tooling/check-repo.py` + `openspec validate --all --strict` + `openspec validate --archived`), enforced in CI by `.github/workflows/docs-check.yml` and `.github/workflows/openspec-check.yml`.
-- **Future gates:** formatting, linting, typechecking, unit tests, and end-to-end tests will be wired in when the application stack is selected.
+- **Current gates:** `bun run check` (`tooling/check-repo.py` + `openspec validate --all --strict` + `openspec validate --archived`) and `bun run check:ci` (`--require-archived`), enforced in CI by `.github/workflows/docs-check.yml` and `.github/workflows/openspec-check.yml`.
+- **Future gates:** formatting, linting, typechecking, unit tests for domain logic (Echo, Comic, symbol mapping, import presets, backup round-trip), and phone-width (`390 px`) WebKit/Chromium visual & end-to-end tests once the stack (`TS-06`) is chosen.
 
 ## 6. Security and operations
 
-- Public repository hygiene and vulnerability reporting: [SECURITY.md](../SECURITY.md).
-- Deployment, backups, and operational runbooks will be added under `docs/guides/` once a runtime target is chosen.
+- Public repository hygiene, local-only data boundary, and vulnerability reporting: [SECURITY.md](../SECURITY.md).
+- Because v1 is local-first with no mandatory cloud backend, the primary operational risk is accidental local data loss (browser storage eviction); mitigation requires persistent storage requests (`navigator.storage.persist()` where supported `(proposed)`) and prominent backup export/restore (`FR-06.4`).
 
 ## 7. Change log
 
 | Date | Change |
 | --- | --- |
 | 2026-12-27 | Created initial technical specification skeleton and recorded `TS-01`. |
+| 2026-12-27 | Recorded approved platform and privacy constraints (`TS-02`, `TS-03`), proposed deck/pin/backup architecture (`TS-04`, `TS-05`), and open stack decision (`TS-06`). |
