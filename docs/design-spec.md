@@ -78,11 +78,41 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
   - **Primary title** in the display serif (`DS-11`): the deck's own card name (for example, *Brother of Moths* / *Брат Мотыльков*).
   - **Secondary cheat-sheet line** in fine monospace: the classical equivalent prefixed with `≈` (for example, `≈ Page of Swords` / `≈ Паж Мечей`), toggleable on or off.
 
+### `DS-14` Fast table card logging *(proposed — pending detailed review)*
+
+- Opens from **Desk** via **Log from table** (`DS-05`).
+- Top instant search field matches simultaneously across classical Russian names, classical English names, and active indie-deck translated titles (`FR-01.2`, `FR-06.7`).
+- Compact result rows display card thumbnail, primary title, bilingual/classical hint, and a subtle status badge (such as recent Echo count or `★` anchor).
+- Camera/gallery photo attachment stays strictly optional behind a lightweight pill (`Photo (opt.)`). One tap selects the card and opens Card Dossier on Desk.
+
+### `DS-15` Card Portrait in Atlas *(proposed — pending detailed review)*
+
+- Opens when tapping any card inside **Atlas** (`Shelves`, `Symbols`, or `All 78`, `DS-10`).
+- Vertical order prioritizes distilled insight over raw logs:
+  1. Compact hero row with card artwork, two-layer title (`DS-13`), and quick pills (`Pins`, `Classical ↗`, `+ To shelf`);
+  2. **My meanings** lavender capsule (distilled user phrases + `+ add`);
+  3. Pinned **`★` Anchor Echo** card (when present), showing the saved takeaway and *"How it played out"* outcome;
+  4. Calm rhythm summary line (`14 times · 3 this month · 4 ↓ · last Dec 27`) and filter capsules (`All`, `★ Anchors`, `With outcome`, `↓ Reversed`);
+  5. Month-grouped Echo history with older months collapsed by default.
+
+### `DS-16` Tap-loupe user pin creation *(proposed — pending detailed review)*
+
+- Opens from `Detail layer` or Card Portrait when adding a personal symbol pin (`FR-03.4`).
+- Tapping anywhere on the card artwork places a circular loupe at normalized `(x, y)` coordinates with a live cropped circle preview below.
+- Three fixed loupe size buttons (`S`, `M`, `L`) avoid fiddly pinch/drag crop handles on mobile.
+- Compact tag chips (`#lantern`, `#water`, `+ new tag`) and a single-line personal impression input save the pin bound to `(deckId, cardId)` while linking cross-deck via the shared symbol tag.
+
+### `DS-17` Console — Deck Name Translator and Batch Import *(proposed — pending detailed review)*
+
+- Lives inside **Console** (*Orbit 3*, top-right sliders icon, `DS-04`), split into two clean views:
+  1. **Deck Name Translator:** deck-level inputs for Suits (English plus Russian nominative and genitive plural, e.g., `Мотыльки` / `Мотыльков`), Court ranks (`Page → Brother` / `Брат`), and individual Major/card overrides, paired with a live preview block showing generated titles (`Брат Мотыльков`, `Тройка Мотыльков`, `≈ Паж Мечей`) before saving (`FR-06.6`).
+  2. **Batch Import (78+):** multi-file picker with filename/order auto-mapping summary (matched standard slots out of 78, auto-WebP size estimate), dedicated extra-card slots (`#79`, `#80`, `+ Add card`, `FR-06.5`), and a single save-to-device action.
+
 ## 4. Design system and tokens
 
 - **`DS-11` Typography (3 roles, Cyrillic + Latin) and token discipline.**
   - **Tightened 3-role typeface system (Approved, 2026-12-27):** limit the mobile interface to **3 distinct typographic voices** so typography never competes with card artwork or bloats PWA font payloads:
-    1. **Display serif (1 family — open choice between `Yeseva One` and `Cormorant Garamond`):** primary card titles and expressive headings;
+    1. **Display serif (1 family — `Cormorant Garamond` leading after round 1 over `Yeseva One`; exploring additional Cyrillic + Latin candidates before final lock):** primary card titles and expressive headings;
     2. **Clean sans (`Golos Text`):** body copy, UI controls, sheets, and personal note inputs;
     3. **Monospace (`PT Mono` or `IBM Plex Mono`):** metadata, `≈` classical mapping hints, Echo rhythm counters, and dates.
   - **Signature surfaces:** personal notes use a soft **lavender capsule** surface (`DS-06`).
@@ -106,3 +136,4 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 | 2026-12-27 | Marked IA and screen layouts (`DS-04`–`DS-10`, `DS-13`) open for from-scratch redesign per owner decision; kept visual direction, anti-overload principles, typography, and voice (`DS-01`–`DS-03`, `DS-11`, `DS-12`). |
 | 2026-12-27 | Adopted 3-orbit IA principle (`DS-04`), context-sensitive camp guardrail (`DS-03`, `DS-12`), and tightened typography from 4 families to 3 roles (`DS-11`: `Golos Text` + mono + 1 display serif to choose on mockup). |
 | 2026-12-27 | Approved Option B three-part IA ("Desk · Echo · Atlas" + Console in header) in `DS-04` and updated screen definitions (`DS-05`–`DS-10`, `DS-13`) in place with on-tap eye prompts, time-agnostic outcome reflection, and Card Portrait. |
+| 2026-12-27 | Recorded proposed secondary Option B flows (`DS-14`–`DS-17`) for later detailed review and noted `Cormorant Garamond` as leading display serif while additional Cyrillic+Latin serif exploration continues (`DS-11`). |
