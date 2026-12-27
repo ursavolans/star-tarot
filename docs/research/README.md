@@ -14,3 +14,5 @@ This directory holds dated, public-safe research reports and technical feasibili
 | Date | Report | Scope | Status |
 | --- | --- | --- | --- |
 | 2026-12-27 | [Competitor landscape and product positioning](2026-12-27-competitor-landscape.md) | Tarot learning/journaling apps, AI bots, Notion templates, and positioning takeaways | Baseline synthesis |
+| 2026-12-27 | [Public-domain starter deck sources (Waite–Smith 1909)](2026-12-27-rws-1909-public-domain-sources.md) | Verified Wikimedia Commons 1909 *Roses & Lilies* scans, copyright/trademark hygiene, and Sharp aspect-ratio findings | Verified |
+| 2026-12-27 | [Local-first PWA + Capacitor stack evaluation](2026-12-27-pwa-stack-evaluation.md) | Stack comparison and recommendation for `TS-06` (Vite + React 19 + TanStack Router + Dexie + Tailwind v4 + fflate) | Ready for decision |
