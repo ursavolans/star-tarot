@@ -1,0 +1,26 @@
+{
+  "name": "@tarot-learn/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./src/styles/tokens.css",
+    "./fonts.css": "./src/styles/fonts.css"
+  },
+  "scripts": {
+    "typecheck": "bun --bun tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "@fontsource/alice": "5.2.8",
+    "@fontsource/golos-text": "5.2.8",
+    "@fontsource/pt-mono": "5.2.8",
+    "lucide-react": "1.93.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0"
+  }
+}

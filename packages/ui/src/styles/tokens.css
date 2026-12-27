@@ -1,0 +1,86 @@
+/* Semantic design tokens — Tarot Learn (DS-11)
+ * Raw hex colors and typography roles live only in this file.
+ * Default theme: Warm Film Paper (`data-theme="paper"`).
+ * Alternate theme: Cosmic Twilight (`data-theme="cosmos"`).
+ */
+
+:root,
+[data-theme="paper"] {
+  --font-display: "Alice", Georgia, serif;
+  --font-sans: "Golos Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "PT Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --surface-canvas: #f6f2ea;
+  --surface-subtle: #efe9dd;
+  --surface-mat: #faf8f3;
+  --surface-nav: rgba(246, 242, 234, 0.94);
+  --surface-stage-start: #27203b;
+  --surface-stage-mid: #342b52;
+  --surface-stage-end: #45355d;
+  --surface-stage-ink: #f6f2ea;
+  --surface-stage-muted: rgba(246, 242, 234, 0.74);
+
+  --ink-primary: #221e2a;
+  --ink-secondary: #635d70;
+  --ink-muted: #958ea3;
+  --ink-on-accent: #f6f2ea;
+
+  --accent-primary: #2b2442;
+  --accent-gold: #c89b4b;
+  --accent-gold-surface: rgba(200, 155, 75, 0.16);
+  --accent-gold-ink: #7a591f;
+  --accent-terra: #b96b52;
+
+  /* Signature personal-thought lavender capsule (DS-06, DS-11) */
+  --capsule-lav-bg: #ece7fa;
+  --capsule-lav-border: rgba(114, 93, 189, 0.24);
+  --capsule-lav-ink: #3e3168;
+  --capsule-lav-chip: rgba(255, 255, 255, 0.62);
+
+  --border-hairline: rgba(34, 30, 42, 0.1);
+  --border-dashed: rgba(34, 30, 42, 0.18);
+  --shadow-card: 0 12px 26px rgba(18, 12, 30, 0.22);
+  --shadow-sheet: 0 -8px 30px rgba(24, 18, 38, 0.2);
+  --backdrop-dim: rgba(24, 18, 38, 0.36);
+
+  --app-max-width: 430px;
+  --radius-card: 10px;
+  --radius-mat: 22px;
+  --radius-capsule: 18px;
+  --radius-control: 14px;
+  --radius-pill: 999px;
+}
+
+[data-theme="cosmos"] {
+  --surface-canvas: #171323;
+  --surface-subtle: #231d35;
+  --surface-mat: #201a31;
+  --surface-nav: rgba(23, 19, 35, 0.94);
+  --surface-stage-start: #231c38;
+  --surface-stage-mid: #2f254b;
+  --surface-stage-end: #3d2e5c;
+  --surface-stage-ink: #f5f0e6;
+  --surface-stage-muted: rgba(245, 240, 230, 0.72);
+
+  --ink-primary: #f5f0e6;
+  --ink-secondary: #c7c0d6;
+  --ink-muted: #8f87a6;
+  --ink-on-accent: #171323;
+
+  --accent-primary: #e7cf9b;
+  --accent-gold: #e7cf9b;
+  --accent-gold-surface: rgba(231, 207, 155, 0.16);
+  --accent-gold-ink: #e7cf9b;
+  --accent-terra: #e2957a;
+
+  --capsule-lav-bg: rgba(169, 149, 235, 0.16);
+  --capsule-lav-border: rgba(186, 169, 242, 0.28);
+  --capsule-lav-ink: #e4dcf9;
+  --capsule-lav-chip: rgba(255, 255, 255, 0.1);
+
+  --border-hairline: rgba(245, 240, 230, 0.12);
+  --border-dashed: rgba(245, 240, 230, 0.22);
+  --shadow-card: 0 14px 30px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 -10px 34px rgba(0, 0, 0, 0.5);
+  --backdrop-dim: rgba(6, 4, 14, 0.62);
+}

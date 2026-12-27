@@ -10,8 +10,9 @@ Roles:
 
 ## Project status
 
-- **Stage:** Discovery and specification (pre-implementation). The repository is structured to be published publicly at any time.
-- **Tech stack:** Not chosen yet. Do not scaffold application code or runtime frameworks until the stack decision is recorded in [docs/tech-spec.md](docs/tech-spec.md). Root `package.json` holds repository spec tooling (`@fission-ai/openspec`) only.
+- **Stage:** `v1.0` core-loop implementation (local-first PWA, Option B IA: Desk · Echo · Atlas + Console). The repository is structured to be published publicly at any time.
+- **Tech stack (`TS-06`):** Bun workspace (`packages/domain`, `packages/ui`, `apps/web`) — Vite, React 19, TypeScript, TanStack Router (SPA), Tailwind CSS v4, `@base-ui/react`, Zod 4, Dexie.js (IndexedDB), `minisearch`, `fflate`, `browser-image-compression`, `vite-plugin-pwa`, Capacitor-ready, `oxlint`, `oxfmt`, `bun test`. Use **Bun only** for scripts and package management.
+- **Layering:** `packages/domain` holds pure, framework-free logic and unit tests (`*.test.ts`) with zero React, DOM, or IndexedDB imports. `packages/ui` holds semantic tokens and shared UI styles/primitives. `apps/web` wires Dexie storage, routing, i18n, and screens.
 
 ## Local-only material and public-safe boundary
 

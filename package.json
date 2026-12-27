@@ -1,14 +1,32 @@
 {
-  "name": "tarot-learn-tooling",
+  "name": "tarot-learn",
   "private": true,
-  "description": "Repository-level spec and hygiene tooling for Tarot Learn (application stack undecided).",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "type": "module",
   "scripts": {
-    "check": "python3 tooling/check-repo.py && bun run check:specs",
-    "check:ci": "python3 tooling/check-repo.py && bun run check:specs:ci",
+    "dev": "bun run --cwd apps/web dev",
+    "build": "bun run --cwd apps/web build",
+    "preview": "bun run --cwd apps/web preview",
+    "format": "bun --bun oxfmt",
+    "format:check": "bun --bun oxfmt --check",
+    "lint": "bun --bun oxlint",
+    "lint:fix": "bun --bun oxlint --fix",
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "bun test packages/domain/src",
+    "check:repo": "python3 tooling/check-repo.py",
     "check:specs": "python3 tooling/check-repo.py --openspec",
-    "check:specs:ci": "python3 tooling/check-repo.py --openspec --require-archived"
+    "check:specs:ci": "python3 tooling/check-repo.py --openspec --require-archived",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run check:specs",
+    "check:ci": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run check:specs:ci"
   },
   "devDependencies": {
-    "@fission-ai/openspec": "2.4.2"
+    "@fission-ai/openspec": "2.4.2",
+    "@types/bun": "1.4.5",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "typescript": "5.9.3"
   }
 }

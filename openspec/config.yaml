@@ -4,12 +4,13 @@ skillsScope: project
 # Keep this file short: point to authoritative docs instead of duplicating them.
 # Quote any rule containing ": " so YAML parses it as a plain string.
 context: |
-  Tarot Learn: an application for learning Tarot (currently in discovery and specification).
+  Tarot Learn: local-first, bilingual (RU/EN) mobile-first Tarot learning and reflection PWA (Capacitor-ready).
   AGENTS.md defines the working rules.
   Authoritative documents in docs/:
   - docs/product-spec.md (FR-, X-, Q-, AC- IDs: purpose, pedagogy, scope, acceptance)
-  - docs/design-spec.md (DS- IDs: screens, flows, visual system, voice)
-  - docs/tech-spec.md (TS- IDs: stack, architecture, data model, operations)
+  - docs/design-spec.md (DS- IDs: Option B IA Desk/Echo/Atlas + Console, screens, Alice/Golos/PT Mono, voice)
+  - docs/tech-spec.md (TS- IDs: Bun workspace packages/domain + packages/ui + apps/web, Vite, React 19,
+    TanStack Router, Tailwind v4, Base UI, Zod 4, Dexie IndexedDB, minisearch, fflate, vite-plugin-pwa)
   Read only the sections touched by the change, cite their IDs, and never contradict them.
   A decision requires the owner's explicit confirmation with a date. Mark unapproved values
   `(proposed)` and ask open product or design questions in the issue before coding.

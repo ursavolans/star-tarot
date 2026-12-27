@@ -17,6 +17,9 @@ Tarot Learn follows a specification-first workflow designed for collaboration be
 
 | Path | Contents |
 | --- | --- |
+| `packages/domain/` | Framework-free domain logic, canonical 78-card catalog, RU/EN Classical dataset, Echo, Deck Translator, Search, Backup, and unit tests |
+| `packages/ui/` | Semantic design tokens (`tokens.css`: Warm Film Paper & Cosmic Twilight) and offline font imports |
+| `apps/web/` | Local-first mobile PWA (Vite, React 19, TanStack Router, Tailwind v4, Dexie.js, `vite-plugin-pwa`) |
 | [docs/product-spec.md](docs/product-spec.md) | Product specification: purpose, learning approach, scope, rules (`FR-`, `X-`, `Q-`, `AC-`), and open decisions |
 | [docs/design-spec.md](docs/design-spec.md) | Design specification: information architecture, screens, flows, visual system, and voice (`DS-`) |
 | [docs/tech-spec.md](docs/tech-spec.md) | Technical specification: stack, ADRs, architecture, data model, verification, and deployment (`TS-`) |
@@ -32,16 +35,18 @@ Tarot Learn follows a specification-first workflow designed for collaboration be
 ## Status
 
 - [x] **Repository structure** — public-safe layout, local-only boundary, agent rules, OpenSpec 2.4 CLI + skills, and automated checks
-- [x] **Initial discovery synthesis** — English-language market analysis, positioning, and core loop ([docs/research/2026-12-27-competitor-landscape.md](docs/research/2026-12-27-competitor-landscape.md))
-- [ ] **Specifications baseline** — v0.3 product, design (Option B IA & Alice typography approved), and technical baselines drafted; visual theme/tokens, `D6`, and `TS-06` open
-- [ ] **Implementation** — stack scaffold, core learning experience, and verification
+- [x] **Discovery & specifications baseline** — competitor analysis, verified Public Domain Waite–Smith 1909 source, Option B IA (`Desk · Echo · Atlas` + Console), `Alice` typography, and `TS-06` PWA stack approved
+- [x] **`v1.0` Core Loop scaffold** — `packages/domain` + `packages/ui` + `apps/web` (Desk, Card Dossier, Echo, Atlas, Console, Dexie IndexedDB, RU/EN i18n, fast `.zip` + Obsidian `.md` backup)
+- [ ] **`v1.1` Depth** — Practice: Comic, Feeling Shelves, and Symbol Dictionary detail pins
+- [ ] **`v1.2` Indie Decks** — batch deck import presets, 79+ extra cards, and Capacitor native shell
 
-## Running checks locally
+## Running locally
 
 ```sh
-bun install --frozen-lockfile   # installs @fission-ai/openspec tooling
-bun run check                   # docs, local-only hygiene, symlinks, and OpenSpec validation
-bun run check:ci                # same plus --require-archived gate
+bun install --frozen-lockfile
+bun run dev                     # starts Vite mobile-first PWA dev server
+bun run check                   # format, lint, typecheck, unit tests, repo hygiene, OpenSpec
+bun run build                   # production static PWA build (apps/web/dist)
 ```
 
 ## Security and local-only data

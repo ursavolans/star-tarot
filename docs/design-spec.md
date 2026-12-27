@@ -116,7 +116,7 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
     2. **Clean sans — `Golos Text`:** body copy, UI controls, sheets, and personal note inputs;
     3. **Monospace — `PT Mono` (or `IBM Plex Mono`):** metadata, `≈` classical mapping hints, Echo rhythm counters, and dates.
   - **Signature surfaces:** personal notes use a soft **lavender capsule** surface (`DS-06`).
-  - **Theme & color tokens (Open):** exact palette (warm archival paper light theme, dark cosmic twilight theme, or both), spacing scale, radii, film-grain/collage textures, and motion curves will be codified as semantic tokens once visual direction studies conclude.
+  - **Theme & color tokens (Approved baseline, 2026-12-27):** ship both **Warm Film Paper** (light, default) and **Cosmic Twilight** (dark, toggleable in Console) through semantic CSS variables in `packages/ui/src/styles/tokens.css`, keeping raw hex values strictly inside the token layer. Exact palette refinements remain tunable through visual review.
 
 ## 5. Voice and copy
 
@@ -138,3 +138,4 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 | 2026-12-27 | Approved Option B three-part IA ("Desk · Echo · Atlas" + Console in header) in `DS-04` and updated screen definitions (`DS-05`–`DS-10`, `DS-13`) in place with on-tap eye prompts, time-agnostic outcome reflection, and Card Portrait. |
 | 2026-12-27 | Recorded proposed secondary Option B flows (`DS-14`–`DS-17`) for later detailed review and noted `Cormorant Garamond` as leading display serif while additional Cyrillic+Latin serif exploration continues (`DS-11`). |
 | 2026-12-27 | Approved `Alice` as the display serif typeface in `DS-11`. |
+| 2026-12-27 | Enabled dual-theme semantic token baseline in `DS-11` (Warm Film Paper default + Cosmic Twilight dark mode via `packages/ui/src/styles/tokens.css`). |

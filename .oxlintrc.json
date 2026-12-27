@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "unicorn/no-array-reverse": "off"
+  },
+  "ignorePatterns": [
+    "dist/**",
+    "apps/web/dist/**",
+    "apps/web/dev-dist/**",
+    "docs/**",
+    "local/**",
+    "openspec/**",
+    ".agents/**"
+  ]
+}

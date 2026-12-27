@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Working baseline v0.1 (platform and privacy constraints; stack undecided) |
+| Status | Approved v1.0 technical baseline (`TS-01`–`TS-07`) |
 | Updated | 2026-12-27 |
 | Companion documents | [Product spec](product-spec.md) · [Design spec](design-spec.md) · [Research](research/README.md) |
 | Change history | [Change log](#7-change-log) |
@@ -13,14 +13,20 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 
 - Every technical rule carries a stable `TS-NN` ID. Never renumber or reuse retired IDs.
 - Unapproved technical suggestions are marked `(proposed)`.
-- Do not scaffold application code, UI frameworks, or runtime dependencies until the stack ADR (`TS-06`) is explicitly approved by the project owner.
+- `packages/domain` stays strictly framework-free and browser-safe (`TS-03`, `TS-06`).
 
 ## 1. Platform and stack direction
 
 - **`TS-02` Mobile-first PWA with Capacitor path (Approved, 2026-12-27).** Build v1 as an installable, offline-capable mobile-first web application (PWA) engineered to package cleanly into native iOS/Android shells via Capacitor without rewriting core UI or storage logic.
   - Avoid server-dependent runtime flows for core reading/journaling (`Q-01`).
   - Abstract storage, camera/file picking, and export APIs behind clean adapters so web and Capacitor native implementations swap cleanly.
-- **`TS-06` Frontend framework and build toolchain (Open).** Not chosen yet. Candidate stacks will be evaluated once v1 data flows and screen prototypes are confirmed.
+- **`TS-06` Application stack and Bun workspace layering (Approved, 2026-12-27; aligned with `zunh-dev/tonaris` static PWA slice).**
+  - **Runtime & tooling:** Bun (`1.4.5+`, sole runtime for dev/build/test scripts), TypeScript (native/strict `tsc --noEmit`), `oxlint` + `oxfmt`, Playwright (`webkit` at `390 px` for e2e once added).
+  - **Web app (`apps/web`):** Vite + React 19 + TanStack Router (client-side SPA, static `dist/` output ready for PWA hosting and Capacitor WebView) + `vite-plugin-pwa` (Workbox offline precaching).
+  - **Design system (`packages/ui`):** Tailwind CSS v4 + semantic `tokens.css` (Light Paper default + Dark Cosmos) + `@base-ui/react` + `lucide-react` + offline self-hosted `@fontsource` fonts (`Alice`, `Golos Text`, `PT Mono`).
+  - **Domain (`packages/domain`):** Pure framework-free TypeScript + Zod 4 schemas + `minisearch` (bilingual + indie fuzzy search) + `fflate` (low-memory `.zip` backup/restore + Obsidian `.md` export) + `bun test` unit suites.
+  - **Local persistence (`apps/web/src/db`):** Dexie.js (`dexie` + `dexie-react-hooks`) over IndexedDB + `browser-image-compression`.
+  - **Layering rule:** `apps/web → packages/domain, packages/ui`; `packages/ui →` no DB/domain; `packages/domain →` zero React, DOM, IndexedDB, or Node/Bun runtime imports.
 
 ## 2. Architectural decision records (ADRs)
 
@@ -31,7 +37,7 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 | `TS-03` | Local-first on-device storage (`IndexedDB` via `Dexie.js`) and privacy boundary | Approved | 2026-12-27 |
 | `TS-04` | Canonical card IDs, RU/EN deck name translator (with Russian genitive), extra cards, WebP compression, and deck-scoped S/M/L symbol pins | Approved (model/compression/pins) / Proposed (import presets) | 2026-12-27 |
 | `TS-05` | Split backup scopes (fast journal backup + low-memory full media archive with optional Obsidian `.md`) and monthly reminder | Approved | 2026-12-27 |
-| `TS-06` | Application framework, local DB library, and test stack | Open | — |
+| `TS-06` | Application stack (`Bun`, `Vite`, `React 19`, `TanStack Router`, `Tailwind v4`, `Base UI`, `Zod 4`, `Dexie`, `minisearch`, `fflate`, `vite-plugin-pwa`, `Capacitor`) and Bun workspace layering | Approved | 2026-12-27 |
 | `TS-07` | Bilingual RU / EN localization (`ru.json`, `en.json`), `{ ru, en }` classical dataset, and unified multilingual search | Approved | 2026-12-27 |
 
 ## 3. Architecture and package boundaries
@@ -92,8 +98,8 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 
 ## 5. Verification and quality gates
 
-- **Current gates:** `bun run check` (`tooling/check-repo.py` + `openspec validate --all --strict` + `openspec validate --archived`) and `bun run check:ci` (`--require-archived`), enforced in CI by `.github/workflows/docs-check.yml` and `.github/workflows/openspec-check.yml`.
-- **Future gates:** formatting, linting, typechecking, unit tests for domain logic (Echo, Comic, symbol mapping, import presets, backup round-trip), and phone-width (`390 px`) WebKit/Chromium visual & end-to-end tests once the stack (`TS-06`) is chosen.
+- **Current gates:** `bun run check` (`format:check`, `lint`, `typecheck`, `bun test`, `tooling/check-repo.py`, `openspec validate --all --strict`, `openspec validate --archived`), `bun run build`, and `bun run check:ci` (`--require-archived`).
+- **Next gate:** Playwright WebKit `390 px` visual/e2e smoke tests as screens mature.
 
 ## 6. Security and operations
 
@@ -114,3 +120,4 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 | 2026-12-27 | Locked local-first storage stack (`IndexedDB` + `Dexie.js` in `TS-03`), client-side photo compression (`browser-image-compression` in `TS-04`), one-click `.zip` backup (`JSZip` + optional Obsidian `.md` in `TS-05`), and iOS Safari persistence mitigations (Section 6). |
 | 2026-12-27 | Refined `TS-04` (Russian nominative/genitive suits, `outcomeText` and `isAnchor` on draws, deck-scoped S/M/L symbol pins + starter RWS dataset), split `TS-05` into fast journal vs. low-memory full media backups, and guarded Home Screen install prompt with standalone mode detection (Section 6). |
 | 2026-12-27 | Updated `TS-04` with verified Wikimedia Commons 1909 *Roses & Lilies* source, **Waite–Smith 1909** naming hygiene, and aspect-ratio-preserving Sharp WebP resize (`900 px` height, no destructive crop). |
+| 2026-12-27 | Approved `TS-06` (`zunh-dev/tonaris`-aligned local-first PWA stack and Bun workspace layering: `packages/domain`, `packages/ui`, `apps/web`). |
