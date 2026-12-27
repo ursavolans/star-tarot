@@ -29,8 +29,8 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 | `TS-01` | Specification-first repository with OpenSpec 2.4 tooling and automated hygiene checks | Approved | 2026-12-27 |
 | `TS-02` | Mobile-first PWA target with Capacitor-compatible architecture | Approved | 2026-12-27 |
 | `TS-03` | Local-first on-device storage (`IndexedDB` via `Dexie.js`) and privacy boundary | Approved | 2026-12-27 |
-| `TS-04` | Canonical card IDs, deck-level name translator, extra custom cards, client WebP compression (`browser-image-compression`), and relative pin coordinates | Approved (storage/compression/model) / Proposed (import presets & pin coords) | 2026-12-27 |
-| `TS-05` | One-click `.zip` backup (`JSZip`: `data.json` + deck photos + optional Obsidian `.md` notes) and monthly reminder | Approved | 2026-12-27 |
+| `TS-04` | Canonical card IDs, RU/EN deck name translator (with Russian genitive), extra cards, WebP compression, and deck-scoped S/M/L symbol pins | Approved (model/compression/pins) / Proposed (import presets) | 2026-12-27 |
+| `TS-05` | Split backup scopes (fast journal backup + low-memory full media archive with optional Obsidian `.md`) and monthly reminder | Approved | 2026-12-27 |
 | `TS-06` | Application framework, local DB library, and test stack | Open | — |
 | `TS-07` | Bilingual RU / EN localization (`ru.json`, `en.json`), `{ ru, en }` classical dataset, and unified multilingual search | Approved | 2026-12-27 |
 
@@ -44,18 +44,17 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 
 - **`TS-04` Canonical card model, deck translator, extra cards, and symbol pins.**
   - **Canonical card IDs (Approved, 2026-12-27):** Standard 78 cards use stable, language-independent canonical archetype IDs (for example, `major_00_fool`, `major_09_hermit`, `cups_03`). Extra author cards (79th, 80th, bonus cards per `FR-06.5`) receive deck-scoped custom card IDs and participate identically in draws, Echo, Feeling Shelves, and personal notes.
-  - **Deck-level name translator (Approved, 2026-12-27):** Each deck stores optional translation overrides at three levels — `suits`, `courts`, and individual `majors` (`FR-06.6`) — computing deck display titles dynamically without overwriting canonical card IDs or classical metadata.
-  - **Orientation on draw records (Approved, 2026-12-27):** Every logged draw records `orientation: "upright" | "reversed"` (default `"upright"` when reversed tracking is disabled) so Echo queries can aggregate per card while detecting consecutive reversed streaks (`FR-01.5`, `FR-02.5`).
+  - **Deck-level name translator (Approved, 2026-12-27):** Each deck stores optional translation overrides at three levels — `suits` (with `{ en, ruNom, ruGen }` so Russian cards render grammatically as *Брат Мотыльков* while suit headers use *Мотыльки*), `courts`, and individual `majors` / per-card overrides (`FR-06.6`) — computing display titles dynamically without overwriting canonical card IDs or classical metadata.
+  - **Draw record fields (Approved, 2026-12-27):** Every logged draw stores `orientation: "upright" | "reversed"` (default `"upright"`), optional `outcomeText` (*"How it played out"*, `FR-01.6`), and `isAnchor: boolean` (`★` Anchor Echo pin, `FR-02.4`) so Echo queries can compute both cold-start suit/number echoes and capped high-signal Echo Flash rows (`FR-02.1`–`FR-02.5`).
   - **Starter deck asset pipeline (Approved, 2026-12-27):** Source the public-domain 1909/1910 Rider-Waite-Smith scans from Wikimedia Commons or Internet Archive (`FR-06.1`). Process images via a repeatable **Sharp** script into a unified `2:3` aspect ratio, WebP format (`900 px`), named by canonical archetype IDs (`major_00_fool.webp`, `cups_03.webp`), targeting **~5 MB** total for all 78 cards.
   - **Private custom decks and client-side photo compression (Approved, 2026-12-27):** Store user-imported card images and physical card photos locally in IndexedDB (via Dexie.js on web, with a clean adapter path to Capacitor filesystem storage if needed). Any photo uploaded from camera or gallery is automatically compressed in the browser via **`browser-image-compression`** (max `900 px` on the long edge, **WebP**, quality `0.8`), keeping each card around **60–100 KB** and a full 78-card custom deck around **5–8 MB**. Never upload user deck images to a shared backend (`X-03`).
   - **Batch import presets (Proposed):** Support multi-file selection and reusable mapping presets (filename pattern, numeric order, Major/Minor suit folders) so importing 78 cards requires seconds rather than 78 manual forms (`FR-06.3`).
-  - **Relative symbol coordinates (Proposed):** Store Detail Inspector pin locations and circular crop regions as normalized coordinates (`0.0–1.0` relative to image width/height) so pins stay aligned across screen densities and resized imports.
-- **`TS-05` One-click `.zip` backup and Obsidian Markdown export (Approved, 2026-12-27).**
-  - Package backups client-side using **`JSZip`** into a single `.zip` archive containing:
-    - `data.json` (schema-versioned structured records: entries, Echo history, personal meanings, symbol pins/notes, Feeling Shelves, deck metadata);
-    - a folder with local deck images and physical card photos;
-    - optional `.md` notes export formatted for Obsidian (`X-04`, `FR-06.4`).
-  - Track last backup timestamp locally to power a gentle monthly backup reminder.
+  - **Deck-scoped symbol pin coordinates (Approved, 2026-12-27):** Bind each pin to `(deckId, cardId)` because custom decks have different illustrations (`FR-03.3`). Store normalized center coordinates `(x, y)` in `0.0–1.0` plus a discrete circular zoom preset `radiusSize: "s" | "m" | "l"` (`FR-03.4`), while linking across cards and decks via shared symbol tags. Ship a focused starter pin JSON (~12–15 motifs across ~30–40 cards) for the built-in RWS deck (`FR-03.1`).
+- **`TS-05` Split backup scopes and Obsidian Markdown export (Approved, 2026-12-27).**
+  - To avoid iOS Safari WebView out-of-memory crashes when multiple custom decks (~30+ MB) are present, split backup into two explicit scopes (`FR-06.4`):
+    1. **Fast Journal Backup (`<1 MB`):** `data.json` (schema-versioned entries, outcomes, Anchor pins, personal meanings, symbol annotations, Feeling Shelves, deck metadata) plus optional `.md` notes formatted for Obsidian (`X-04`). Default target for the gentle monthly backup reminder.
+    2. **Full Media Archive:** structured data plus local custom deck images and physical card photos, assembled using low-memory streaming zip packaging (such as **`fflate`** `(proposed)` instead of buffering an entire multi-deck `JSZip` archive in RAM) or per-deck media bundles.
+  - Track the last backup timestamp locally to power the monthly reminder.
 - **`TS-07` Bilingual i18n, dataset schema, and unified search (Approved, 2026-12-27).**
   - **UI localization:** Extract all interface labels, focus lenses, Comic connectors, and camp micro-copy into structured `ru.json` and `en.json` locale dictionaries (culturally adapted rather than auto-translated, `X-06`).
   - **Classical dataset schema (anti-overload):** Key `Classical ↗` reference entries by canonical archetype ID with `{ ru, en }` localized fields limited to `name`, `essence`, `keywords`, `light`, and `shadow` (so reversed cards can automatically order `shadow` first, `FR-01.5`):
@@ -101,8 +100,8 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 - Public repository hygiene, local-only data boundary, and vulnerability reporting: [SECURITY.md](../SECURITY.md).
 - **iOS Safari storage eviction protection (Approved, 2026-12-27):** Because v1 is local-first with no mandatory cloud backend, protect on-device IndexedDB data through three layers:
   1. Request persistent storage at app startup via `navigator.storage.persist()`.
-  2. Show a gentle, one-time prompt encouraging mobile browser users to install the PWA to the Home Screen (`FR-06.8`), since installed PWAs are evicted far less aggressively in iOS Safari.
-  3. Surface a gentle monthly reminder to download a one-click `.zip` backup (`FR-06.4`, `TS-05`).
+  2. Detect installed mode (`window.matchMedia("(display-mode: standalone)").matches` / `navigator.standalone`) and show the gentle Home Screen install prompt (`FR-06.8`) **only when running outside standalone mode** — especially when the user imports their first custom deck.
+  3. Surface a gentle monthly reminder to download a fast journal backup (`FR-06.4`, `TS-05`).
 
 ## 7. Change log
 
@@ -113,3 +112,4 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 | 2026-12-27 | Added canonical card IDs, deck-level name translator, extra cards, orientation tracking (`TS-04`), and bilingual RU/EN i18n + unified search architecture (`TS-07`). |
 | 2026-12-27 | Specified starter RWS 1909/1910 Sharp/WebP asset pipeline (`2:3`, `900 px`, ~5 MB target in `TS-04`) and anti-overload JSON schema for `Classical ↗` (`TS-07`). |
 | 2026-12-27 | Locked local-first storage stack (`IndexedDB` + `Dexie.js` in `TS-03`), client-side photo compression (`browser-image-compression` in `TS-04`), one-click `.zip` backup (`JSZip` + optional Obsidian `.md` in `TS-05`), and iOS Safari persistence mitigations (Section 6). |
+| 2026-12-27 | Refined `TS-04` (Russian nominative/genitive suits, `outcomeText` and `isAnchor` on draws, deck-scoped S/M/L symbol pins + starter RWS dataset), split `TS-05` into fast journal vs. low-memory full media backups, and guarded Home Screen install prompt with standalone mode detection (Section 6). |

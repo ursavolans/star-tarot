@@ -19,20 +19,17 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 
 - **`DS-01` Aesthetic direction ("high cosmos × cozy everyday life").** Lo-fi cosmic camp blended with analog film magic and gentle self-irony. The interface should feel intimate, calm, tactile, and alive — avoiding both solemn esoteric kitsch and sterile, generic App Store templates.
 - **`DS-02` Passe-partout frame around the card.** The interface acts as a quiet archival mount and study lab around external card artwork. Card art is presented cleanly by default without permanent text overlays, badges, or heavy nested card-in-card containers.
-- **`DS-03` Anti-overload and calibrated camp intensity.** Daily reading and study screens remain sparse and breathable so the user's attention stays on the artwork and their own thought. Bolder camp and collage micro-accents are reserved for deliberate emotional peaks:
-  - the **Empty Today** screen before a card is drawn (`DS-05`);
-  - the **Echo Flash** repeat-card trigger screen (`DS-08`);
-  - optional user-initiated **Shareable spread collages** (`FR-07`, pending `D6`).
+- **`DS-03` Anti-overload and context-sensitive camp intensity.** Daily reading and study screens remain sparse and breathable so the user's attention stays on the artwork and their own thought. Playful camp and self-irony are calibrated carefully so humor never clashes with a heavy or vulnerable user day:
+  - everyday writing and reflection surfaces stay warm, calm, and observant;
+  - personal humor shines primarily in user-named Feeling Shelves and rotating subtle micro-copy on deliberate peaks (**Empty Today** before drawing, capped **Echo Flash** milestones, and optional **Shareable spread collages** pending `D6`).
 
 ## 2. Information architecture and navigation *(Open — designing from scratch)*
 
-- **`DS-04` Core surfaces (exploratory — pending from-scratch IA design).** Capabilities from [product-spec.md](product-spec.md) to house cleanly across the mobile IA:
-  1. Daily draw / card logging, anchor question + lens, and Card Dossier (`FR-01`);
-  2. Detail Inspector pin layer and Symbol Dictionary (`FR-03`);
-  3. Echo history and Echo Flash (`FR-02`);
-  4. Practice: Comic triplet synthesis (`FR-04`);
-  5. Feeling Shelves, `All 78`, `Suit series` (`FR-05`), plus deck management, translator, and backups (`FR-06`).
-  - *Exact screen hierarchy, entry screen, and navigation model are intentionally open and will be designed from scratch.*
+- **`DS-04` Three-orbit structural principle (Approved, 2026-12-27; exact IA pending).** The from-scratch IA organizes all capabilities from [product-spec.md](product-spec.md) into three frequency orbits so occasional tools never crowd everyday study:
+  - **Orbit 1 — Daily core (≤3 taps):** fast draw or physical-card search log, anchor question + lens, Card Dossier with first thought and optional *"How it played out"* reflection, and capped Echo Flash (`FR-01`, `FR-02`).
+  - **Orbit 2 — Periodic depth:** Practice: Comic (pair/triplet), Feeling Shelves (`My shelves` / `All 78` / `Suit series`), Symbol Dictionary & Detail layer, and full card Echo history (`FR-02.4`, `FR-03`, `FR-04`, `FR-05`).
+  - **Orbit 3 — Occasional setup:** Deck manager, batch import & presets, RU/EN Deck Name Translator, 79+ extra cards, reversed-cards toggle, language switcher, and fast/full backups (`FR-06`).
+  - *Exact entry screen, tab count, and layout hierarchy are being designed from scratch.*
 
 ## 3. Key screens, states, and flows *(Open — designing from scratch)*
 
@@ -83,20 +80,19 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 
 ## 4. Design system and tokens
 
-- **`DS-11` Typography and token discipline (bilingual Cyrillic + Latin).**
-  - **Approved typeface roles (2026-12-27):** all selected typefaces support both Cyrillic and Latin cleanly:
-    - **Yeseva One** — primary card titles and expressive display headings;
-    - **Cormorant Garamond** — editorial serif accents and classical/reflective highlights;
-    - **PT Mono / IBM Plex Mono** — metadata, `≈` classical mapping hints, dates, and Echo counters;
-    - **Golos Text** — body copy, UI controls, sheets, and personal note inputs.
+- **`DS-11` Typography (3 roles, Cyrillic + Latin) and token discipline.**
+  - **Tightened 3-role typeface system (Approved, 2026-12-27):** limit the mobile interface to **3 distinct typographic voices** so typography never competes with card artwork or bloats PWA font payloads:
+    1. **Display serif (1 family — compare `Yeseva One` vs. `Cormorant Garamond` on first mockup):** primary card titles and expressive headings;
+    2. **Clean sans (`Golos Text`):** body copy, UI controls, sheets, and personal note inputs;
+    3. **Monospace (`PT Mono` or `IBM Plex Mono`):** metadata, `≈` classical mapping hints, Echo rhythm counters, and dates.
   - **Signature surfaces:** personal notes use a soft **lavender capsule** surface (`DS-06`).
   - **Token rule:** once visual studies finalize the color palette, spacing scale, radii, film-grain/collage textures, and motion curves, every value will live as semantic tokens with no hardcoded pixels or hex values in components.
 
 ## 5. Voice and copy
 
 - **`DS-12` Bilingual tone of voice (RU / EN).** Observant, warm, grounded in everyday life, and lightly self-ironic ("high cosmos × cozy everyday life").
-- **Do:** speak like a sharp, kind friend holding a sketchbook; use playful micro-copy on empty states and Echo Flash moments; keep system tips (one-time Home Screen install hint `FR-06.8` and monthly backup reminder `FR-06.4`) soft, dismissible, and guilt-free; adapt Russian and English dictionaries (`ru.json`, `en.json`) by vibe and cultural nuance rather than literal word-for-word translation (`X-06`).
-- **Do not:** use solemn fortune-teller clichés, mystical lecturing, generic AI self-help affirmations, or streak/guilt nudges.
+- **Do:** speak like a sharp, kind friend holding a sketchbook; keep the baseline copy calm so it respects heavy or quiet days; use rotating subtle micro-copy on empty states and Echo Flash moments; keep system tips (standalone-aware Home Screen install hint `FR-06.8` and monthly backup reminder `FR-06.4`) soft, dismissible, and guilt-free; adapt Russian and English dictionaries (`ru.json`, `en.json`) by vibe and cultural nuance rather than literal word-for-word translation (`X-06`).
+- **Do not:** use solemn fortune-teller clichés, mystical lecturing, generic AI self-help affirmations, repetitive jokes on every session, or streak/guilt nudges.
 
 ## 6. Change log
 
@@ -108,3 +104,4 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 | 2026-12-27 | Clarified the compact four-block structure of the `Classical ↗` sheet (`Essence`, `Keywords`, `Light`, `Shadow`) in `DS-06`. |
 | 2026-12-27 | Added gentle, dismissible tone rule for Home Screen install tip and monthly backup reminder (`DS-12`). |
 | 2026-12-27 | Marked IA and screen layouts (`DS-04`–`DS-10`, `DS-13`) open for from-scratch redesign per owner decision; kept visual direction, anti-overload principles, typography, and voice (`DS-01`–`DS-03`, `DS-11`, `DS-12`). |
+| 2026-12-27 | Adopted 3-orbit IA principle (`DS-04`), context-sensitive camp guardrail (`DS-03`, `DS-12`), and tightened typography from 4 families to 3 roles (`DS-11`: `Golos Text` + mono + 1 display serif to choose on mockup). |
