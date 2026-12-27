@@ -134,7 +134,7 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 - **`FR-06.1` Public-domain starter deck.** The app includes a verified public-domain Rider-Waite-Smith (1909/1910) deck so the app works immediately out of the box without copyright risk.
 - **`FR-06.2` Private local deck import.** The user can import their own deck images locally without uploading them anywhere (`X-03`).
 - **`FR-06.3` Batch import and layout presets.** Importing a custom deck supports batch image selection, filename/order auto-mapping, and reusable layout presets so the user never has to configure 78 cards manually one by one.
-- **`FR-06.4` Full backup and restore.** The user can export all personal records (draws, notes, personal meanings, symbol pins/notes, Feeling Shelves, and deck metadata) to a portable file and restore from it (`X-04`).
+- **`FR-06.4` One-click backup, restore, and monthly reminder.** The user can export all personal records (draws, notes, personal meanings, symbol pins/notes, Feeling Shelves, local deck photos, and optionally Markdown notes for Obsidian) into a single `.zip` archive in one click and restore from it (`X-04`). A gentle, dismissible monthly reminder nudges the user to save a fresh backup.
 - **`FR-06.5` Extra custom cards (79th, 80th, bonus cards).** Any deck supports `+ Add card` for extra author cards beyond the standard 78. Each added card acts as a first-class slot with its own Echo history, personal meanings, shelf memberships, and notes.
 - **`FR-06.6` Deck name translator (two-layer naming).** Deck settings provide a deck-level mapping table so indie decks with non-standard titles do not require renaming 56+ cards manually:
   - **Suits** (for example, *Swords → Moths*, *Cups → Vessels*);
@@ -142,6 +142,7 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
   - **Individual Major Arcana overrides** (for example, *The Fool → The Wanderer*).
   Classical card identities remain preserved underneath and can be shown or hidden as a subtle cheat-sheet hint (`≈ Page of Swords`).
 - **`FR-06.7` Unified bilingual and alias search.** Searching cards matches simultaneously across custom indie-deck titles, classical Russian titles, and classical English titles (`X-06`).
+- **`FR-06.8` One-time Home Screen install tip.** On mobile browsers (especially iOS Safari), the app shows a single gentle, dismissible tip suggesting adding the PWA to the Home Screen to keep offline data safer from browser storage cleanup.
 
 ### FR-07 Shareable spread collage *(Open — see `D6`)*
 
@@ -176,7 +177,7 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 | `D4` | Target platform for v1 | Mobile-first PWA with a clean path to native packaging via Capacitor | Decided | 2026-12-27 |
 | `D5` | Product UI language(s) | Bilingual RU / EN from v1 (UI, lenses, micro-copy, and `Classical ↗` dataset; personal notes stay in the author's language) | Decided | 2026-12-27 |
 | `D6` | Shareable spread collage (`FR-07`) | Include in v1 or defer to a post-v1 iteration | Open | — |
-| `D7` | Cross-device sync vs. local + file backup | Purely local with manual export/backup for v1, or optional private sync later | Open | — |
+| `D7` | Cross-device sync vs. local + file backup | v1 uses local-first on-device storage + one-click `.zip` backup (optional private sync remains post-v1 / Open) | Decided (v1) | 2026-12-27 |
 | `D8` | Starter symbol pin dataset | Ship starter RWS pin coordinates for key recurring symbols (such as Water, Mountains, Paths, Crowns) or start purely user-authored | Open | — |
 
 ## 8. Change log
@@ -186,3 +187,4 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 | 2026-12-27 | Created initial discovery-phase specification skeleton and open decision register (`D1`–`D5`). |
 | 2026-12-27 | Populated v0.1 product baseline from owner discovery notes: "Frame around the card" model, principles, `X-01`–`X-05`, `FR-01`–`FR-07`, `Q-01`–`Q-03`, `AC-01`–`AC-06`, decided `D1`–`D4`, and added `D6`–`D8`. |
 | 2026-12-27 | Added optional reversed cards (`FR-01.5`, `FR-02.5`, `AC-07`), indie deck extra cards and two-layer name translator (`FR-06.5`–`FR-06.7`, `AC-08`), and bilingual RU/EN parity (`X-06`, decided `D5`). |
+| 2026-12-27 | Updated `FR-06.4` for one-click `.zip` backup (with optional Obsidian `.md` notes and gentle monthly reminder), added `FR-06.8` (one-time Home Screen install tip), and decided `D7` for v1. |

@@ -33,7 +33,7 @@ Tarot Learn follows a specification-first workflow designed for collaboration be
 
 - [x] **Repository structure** — public-safe layout, local-only boundary, agent rules, OpenSpec 2.4 CLI + skills, and automated checks
 - [x] **Initial discovery synthesis** — English-language market analysis, positioning, and core loop ([docs/research/2026-12-27-competitor-landscape.md](docs/research/2026-12-27-competitor-landscape.md))
-- [ ] **Specifications baseline** — v0.1 product, design, and technical baselines drafted; open decisions (`D6`–`D8`, `TS-06`) pending
+- [ ] **Specifications baseline** — v0.1 product, design, and technical baselines drafted; open decisions (`D6`, `D8`, `TS-06`) pending
 - [ ] **Implementation** — stack scaffold, core learning experience, and verification
 
 ## Running checks locally

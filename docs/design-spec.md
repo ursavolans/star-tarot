@@ -93,7 +93,7 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 ## 5. Voice and copy
 
 - **`DS-12` Bilingual tone of voice (RU / EN).** Observant, warm, grounded in everyday life, and lightly self-ironic ("high cosmos × cozy everyday life").
-- **Do:** speak like a sharp, kind friend holding a sketchbook; use playful micro-copy on empty states and Echo Flash moments; adapt Russian and English dictionaries (`ru.json`, `en.json`) by vibe and cultural nuance rather than literal word-for-word translation (`X-06`).
+- **Do:** speak like a sharp, kind friend holding a sketchbook; use playful micro-copy on empty states and Echo Flash moments; keep system tips (one-time Home Screen install hint `FR-06.8` and monthly backup reminder `FR-06.4`) soft, dismissible, and guilt-free; adapt Russian and English dictionaries (`ru.json`, `en.json`) by vibe and cultural nuance rather than literal word-for-word translation (`X-06`).
 - **Do not:** use solemn fortune-teller clichés, mystical lecturing, generic AI self-help affirmations, or streak/guilt nudges.
 
 ## 6. Change log
@@ -104,3 +104,4 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 | 2026-12-27 | Populated v0.1 design baseline (`DS-01`–`DS-12`): lo-fi cosmic-camp visual direction, passe-partout anti-overload rules, six core screen definitions, and voice guidelines. |
 | 2026-12-27 | Added reversed-card rotation and control-panel toggle (`DS-06`, `DS-08`), lavender personal-note capsule, two-layer indie card header (`DS-13`), bilingual Cyrillic+Latin typography (`DS-11`), and RU/EN cultural adaptation rules (`DS-12`). |
 | 2026-12-27 | Clarified the compact four-block structure of the `Classical ↗` sheet (`Essence`, `Keywords`, `Light`, `Shadow`) in `DS-06`. |
+| 2026-12-27 | Added gentle, dismissible tone rule for Home Screen install tip and monthly backup reminder (`DS-12`). |
