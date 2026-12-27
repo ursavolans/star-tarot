@@ -1,12 +1,35 @@
-# macOS metadata
+# macOS / OS metadata
 .DS_Store
 Thumbs.db
 
-# Local secrets; keep example files trackable
+# ==============================================================================
+# LOCAL-ONLY MATERIAL — NEVER COMMIT TO GIT (EVEN AFTER PUBLISHING TO GITHUB)
+# ==============================================================================
+# Reference images, competitor screenshots, mood boards, design exports,
+# personal notes, real user/owner data, raw drafts, and private research stay
+# strictly on the local disk and must never be force-added (`git add -f`).
+local/
+docs/references/
+docs/drafts/
+docs/issue-*-screenshots/
+*.local.*
+*.local.md
+*.private.*
+*.private.md
+
+# Local secrets, keys, certificates, and database dumps
 .env
 .env.*
 !.env.example
 !.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.dump
 
 # Dependencies, caches, and build outputs
 node_modules/
@@ -20,9 +43,3 @@ test-results/
 playwright-report/
 **/playwright/.auth/
 **/playwright/.perf/
-
-# Local research drafts, reference images, mood boards, and PR screenshots stay out of git
-docs/references/
-docs/drafts/
-docs/issue-*-screenshots/
-*.local.md

@@ -13,7 +13,8 @@ context: |
   Read only the sections touched by the change, cite their IDs, and never contradict them.
   A decision requires the owner's explicit confirmation with a date. Mark unapproved values
   `(proposed)` and ask open product or design questions in the issue before coding.
-  Write clear, concise English. Keep all examples synthetic and public-safe.
+  Write clear, concise English. Keep all examples synthetic and public-safe: never include personal data,
+  secrets, copyrighted references, or local filesystem paths in specs or changes.
 
 rules:
   proposal:

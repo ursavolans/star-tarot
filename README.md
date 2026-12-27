@@ -9,8 +9,8 @@ An application for learning Tarot through structured practice rather than passiv
 Tarot Learn follows a specification-first workflow designed for collaboration between the project owner and AI coding agents:
 
 - **Specifications first.** Authoritative product, design, and technical specifications live in [docs/](docs/product-spec.md) with stable rule IDs (`FR-`, `X-`, `Q-`, `AC-`, `DS-`, `TS-`).
-- **Public-safe research.** Dated discovery reports and feasibility spikes live in [docs/research/](docs/research/README.md). Raw notes, mood boards, and competitor screenshots stay out of git in ignored local folders.
-- **OpenSpec for changes.** Once implementation starts, every feature or design issue gets one [OpenSpec](https://github.com/Fission-AI/OpenSpec) change in [openspec/](openspec/config.yaml), archived in the same pull request before merge.
+- **Public-safe research.** Dated discovery reports and feasibility spikes live in [docs/research/](docs/research/README.md). References, personal data, raw notes, mood boards, and competitor screenshots stay strictly on the local disk in gitignored folders (`local/`, `docs/drafts/`, `docs/references/`), even after publishing to GitHub.
+- **OpenSpec for changes.** Every feature or design issue gets one [OpenSpec](https://github.com/Fission-AI/OpenSpec) change in [openspec/](openspec/config.yaml) (CLI via `tooling/bin/openspec`), archived in the same pull request before merge.
 - **Small, reviewed steps.** Work is tracked in GitHub Issues and delivered through branches, automated checks, and pull requests.
 
 ## Repository layout
@@ -24,13 +24,14 @@ Tarot Learn follows a specification-first workflow designed for collaboration be
 | [docs/audits/drift-ledger.md](docs/audits/drift-ledger.md) | Drift ledger for periodic spec-to-code audits |
 | [docs/archive/retired-specs.md](docs/archive/retired-specs.md) | Retired specifications and superseded decisions |
 | [openspec/](openspec/config.yaml) | OpenSpec configuration, capability specs (`openspec/specs/`), and archived changes |
-| [tooling/check-repo.py](tooling/check-repo.py) | Repository hygiene check: Markdown links, anchors, allowed docs layout, image rules, and agent symlinks |
+| [tooling/bin/openspec](tooling/bin/openspec) | Bun wrapper for the pinned `@fission-ai/openspec` CLI (`OPENSPEC_TELEMETRY=0`) |
+| [tooling/check-repo.py](tooling/check-repo.py) | Repository hygiene and OpenSpec check: links, docs layout, local-only boundary, secrets/paths, symlinks, and `openspec validate` |
 | [AGENTS.md](AGENTS.md) | Guide for contributors and AI agents (`CLAUDE.md` symlinks here) |
 | [SECURITY.md](SECURITY.md) | Security policy and repository hygiene rules |
 
 ## Status
 
-- [x] **Repository structure** — public-safe layout, agent rules, OpenSpec skeleton, and automated doc checks
+- [x] **Repository structure** — public-safe layout, local-only boundary, agent rules, OpenSpec 2.4 CLI + skills, and automated checks
 - [ ] **Product discovery** — competitor landscape, learner pain points, pedagogy, and core loop ([docs/research/](docs/research/README.md))
 - [ ] **Specifications baseline** — v1 product, design, and technical specifications
 - [ ] **Implementation** — stack scaffold, core learning experience, and verification
@@ -38,14 +39,16 @@ Tarot Learn follows a specification-first workflow designed for collaboration be
 ## Running checks locally
 
 ```sh
-python3 tooling/check-repo.py
+bun install --frozen-lockfile   # installs @fission-ai/openspec tooling
+bun run check                   # docs, local-only hygiene, symlinks, and OpenSpec validation
+bun run check:ci                # same plus --require-archived gate
 ```
 
-## Security
+## Security and local-only data
 
 - Policy and private vulnerability reporting: [SECURITY.md](SECURITY.md).
 - Secrets live only in local `.env` files (ignored by git) or deployment secrets.
-- Reference images, personal notes, and draft research files stay in gitignored `docs/drafts/` and `docs/references/`.
+- Reference images, screenshots, personal notes, personal data, and raw drafts stay strictly on the local disk in gitignored `local/`, `docs/drafts/`, and `docs/references/` — never committed, even after publishing to GitHub.
 
 ## License
 

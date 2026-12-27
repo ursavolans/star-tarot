@@ -34,8 +34,8 @@ This document is the source of truth for Tarot Learn's technology stack, archite
 
 ## 5. Verification and quality gates
 
-- **Current gate:** `python3 tooling/check-repo.py` (enforced by `.github/workflows/docs-check.yml`).
-- **Future gates:** formatting, linting, typechecking, unit tests, end-to-end tests, and strict OpenSpec validation (`openspec validate --all --strict`) will be wired in when the application stack is initialized.
+- **Current gates:** `bun run check` (`tooling/check-repo.py` + `openspec validate --all --strict` + `openspec validate --archived`), enforced in CI by `.github/workflows/docs-check.yml` and `.github/workflows/openspec-check.yml`.
+- **Future gates:** formatting, linting, typechecking, unit tests, and end-to-end tests will be wired in when the application stack is selected.
 
 ## 6. Security and operations
 

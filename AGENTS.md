@@ -11,7 +11,23 @@ Roles:
 ## Project status
 
 - **Stage:** Discovery and specification (pre-implementation). The repository is structured to be published publicly at any time.
-- **Tech stack:** Not chosen yet. Do not scaffold application code, lockfiles, or runtime tooling until the stack decision is recorded in [docs/tech-spec.md](docs/tech-spec.md).
+- **Tech stack:** Not chosen yet. Do not scaffold application code or runtime frameworks until the stack decision is recorded in [docs/tech-spec.md](docs/tech-spec.md). Root `package.json` holds repository spec tooling (`@fission-ai/openspec`) only.
+
+## Local-only material and public-safe boundary
+
+This repository is designed to be public. Everything below **must stay strictly on the local disk and never enter git**, both now and after the repository is published to GitHub:
+
+- **References and visual research:** competitor screenshots, mood boards, reference images, copyrighted Tarot deck scans, design source files (`.fig`, `.sketch`, `.psd`, `.pdf`), and PR review screenshots. Store locally in `docs/references/` or `local/` (ignored by `.gitignore`).
+- **Personal and private data:** real names, emails, phone numbers, personal journals, real Tarot readings or user logs, private notes, interview transcripts, and raw unedited drafts. Store locally in `docs/drafts/`, `local/`, or `*.local.*` / `*.private.*` (ignored by `.gitignore`).
+- **Secrets and machine-specific data:** API keys, tokens, passwords, `.env*` files (except `.env.example`), certificates/keys, database dumps, and local absolute filesystem paths (for example, macOS/Linux/Windows home directory paths).
+- **Copyrighted third-party content:** paid books, proprietary card interpretations, or scraped app copy.
+
+Hard rules for every contributor and AI agent:
+
+1. **Never force-add ignored files** (`git add -f`) from `local/`, `docs/references/`, `docs/drafts/`, or `*.local.*` / `*.private.*`.
+2. **Never copy private content, personal details, copyrighted assets, or local filesystem paths** from local-only folders into tracked files, commit messages, GitHub issues, pull requests, or OpenSpec changes.
+3. **Use synthetic data only** in specifications, examples, seeds, fixtures, and tests.
+4. **Verify before every commit or push:** check `git status` and run `bun run check` (enforced in CI by `.github/workflows/docs-check.yml`).
 
 ## Sources of truth
 
@@ -36,28 +52,31 @@ If a specification and an issue disagree, stop and ask in the issue; do not choo
 - **Overwrite in place.** Active specs keep only the valid state (plus clearly marked *Open* or *Planned* items). Replace superseded decisions in place and move retired context to [docs/archive/retired-specs.md](docs/archive/retired-specs.md).
 - **Stable IDs.** Never renumber or reuse `FR-`, `X-`, `Q-`, `AC-`, `DS-`, or `TS-` IDs. List retired IDs in the spec's change log.
 - **What a decision is.** A decision is the owner's explicit choice with a date. Never present an assumption as a decision: mark unapproved suggestions `(proposed)` and list open questions for the owner before implementing.
-- **Self-contained and public-safe.** Write decisions directly without referencing local out-of-repo folders. Never commit secrets, personal data, copyrighted assets, or reference screenshots.
+- **Self-contained and public-safe.** Write decisions directly without referencing local out-of-repo folders or local-only files.
 - **Plain prose.** Follow [.agents/skills/plain-writing/SKILL.md](.agents/skills/plain-writing/SKILL.md) for docs, issues, PRs, and specs.
-- **Repository hygiene gate.** Run `python3 tooling/check-repo.py` before opening a PR (also enforced in `.github/workflows/docs-check.yml`).
+- **Repository hygiene gate.** Run `bun run check` (or `python3 tooling/check-repo.py`) before opening a PR.
 
 ## Research and spikes
 
 During discovery (and later for technical spikes):
 
 - **Public-safe reports** go in `docs/research/YYYY-MM-DD-<topic>.md` and are indexed in [docs/research/README.md](docs/research/README.md). Keep them factual, cited, and free of personal notes or copyrighted images.
-- **Local scratch material** (raw competitor screenshots, mood boards, unedited transcripts, personal drafts) stays out of git in `docs/drafts/`, `docs/references/`, or `*.local.md` (already ignored in `.gitignore`).
+- **Local-only scratch material** (raw competitor screenshots, mood boards, unedited transcripts, personal drafts) stays strictly on the local disk in `docs/drafts/`, `docs/references/`, `local/`, or `*.local.*` (ignored by `.gitignore`).
 - Once a research finding leads to an owner decision, record the decision in the appropriate authoritative spec (`product-spec.md`, `design-spec.md`, or `tech-spec.md`) rather than treating a research note as a live requirement.
 
 ## Skills and OpenSpec
 
 - `CLAUDE.md` is a symlink to `AGENTS.md` so all coding agents read the same rules.
-- All repository and OpenSpec skills live in `.agents/skills/` and are symlinked into `.claude/skills/` and `.grok/skills/`. `tooling/check-repo.py` checks that these symlinks stay in sync.
-- Once implementation starts, every `Feature` or `Design` GitHub issue gets one [OpenSpec](https://github.com/Fission-AI/OpenSpec) change under `openspec/changes/<name>/` with `x-issue: <n>` in its `.openspec.yaml`. `Bug`, `Chore`, `Docs`, and `Spike` issues get none.
+- All repository and OpenSpec skills live in `.agents/skills/` and are symlinked into `.claude/skills/` and `.grok/skills/`. `tooling/check-repo.py` verifies that these symlinks stay in sync.
+- The OpenSpec CLI is pinned in root `package.json` and runs on Bun via `tooling/bin/openspec` (`OPENSPEC_TELEMETRY=0`). `.claude/settings.json` adds `tooling/bin` to `PATH`; in other shells run `./tooling/bin/openspec`.
+- Do not edit generated `.agents/skills/openspec*` files by hand. After upgrading `@fission-ai/openspec`, run `./tooling/bin/openspec update` and keep the symlinks in `.claude/skills/` and `.grok/skills/` in sync.
+- Every `Feature` or `Design` GitHub issue gets one [OpenSpec](https://github.com/Fission-AI/OpenSpec) change under `openspec/changes/<name>/` with `x-issue: <n>` in its `.openspec.yaml`. `Bug`, `Chore`, `Docs`, and `Spike` issues get none.
 - Workflow for a feature change:
   1. `openspec-propose` — draft proposal, spec deltas, design, and tasks; settle open questions with the owner before coding.
   2. `openspec-apply-change` — implement tasks and update matching sections in `docs/`.
   3. `openspec-archive-change` — archive the change as the last commit of the same PR before merge. Never leave an unarchived change on `main`.
 - Rules for OpenSpec artifacts live in [openspec/config.yaml](openspec/config.yaml).
+- Validation: `bun run check:specs` runs `openspec validate --all --strict`, `openspec validate --archived`, `x-issue` verification, and symlink checks. `bun run check:specs:ci` adds `--require-archived` and runs on every PR in `.github/workflows/openspec-check.yml`.
 
 ## GitHub Issues, branches, and PRs
 
@@ -78,9 +97,9 @@ Before merging a PR, verify:
 
 - The task is complete and no unrelated files changed.
 - Specs in `docs/` were updated in place if behavior, design, or architecture changed.
-- For feature/design issues (once OpenSpec CLI is active), the OpenSpec change has `x-issue` and is archived in the final commit.
-- No secrets, no personal data, and no disallowed reference images or screenshots are in git.
-- `python3 tooling/check-repo.py` (and all code/test checks once code exists) pass locally and in CI.
+- For `Feature` and `Design` issues, the OpenSpec change has `x-issue` and is archived in the final commit (`bun run check:specs:ci` passes).
+- No secrets, no personal data, no local filesystem paths, and no local-only references or screenshots are in git.
+- `bun run check` (and all application code/test checks once code exists) pass locally and in CI.
 
 ## Actions that require the owner's approval
 

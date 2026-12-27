@@ -8,8 +8,9 @@ If you find a security vulnerability, do **not** open a public issue. Use **Repo
 
 There is no bug bounty.
 
-## Repository hygiene
+## Local-only boundary and repository hygiene
 
-- Secrets (API keys, tokens, passwords, credentials) are never committed to git. They belong only in local `.env` files (ignored by `.gitignore`) or deployment secrets.
-- Personal data, private notes, copyrighted reference images, and unredacted screenshots never enter git.
-- When the repository is published on GitHub, enable secret scanning, push protection, private vulnerability reporting, Dependabot alerts, and branch protection on `main`.
+- **Local disk only, even after publishing to GitHub:** reference images, competitor screenshots, mood boards, design source files, personal data, private notes, raw research drafts, and `.local.*` / `.private.*` files live exclusively in gitignored local folders (`local/`, `docs/drafts/`, `docs/references/`) and are never committed or force-added to git.
+- **Secrets:** API keys, tokens, passwords, private keys, and credentials never enter git. They live only in local `.env` files (ignored by `.gitignore`) or deployment secrets.
+- **Automated enforcement:** `tooling/check-repo.py` and `.github/workflows/docs-check.yml` block tracked files in local-only paths, disallowed image/design binaries, leaked private keys, and local home-directory paths.
+- **GitHub settings upon publishing:** enable secret scanning, push protection, private vulnerability reporting, Dependabot alerts, and branch protection on `main`.

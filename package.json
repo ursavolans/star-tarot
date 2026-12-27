@@ -1,0 +1,14 @@
+{
+  "name": "tarot-learn-tooling",
+  "private": true,
+  "description": "Repository-level spec and hygiene tooling for Tarot Learn (application stack undecided).",
+  "scripts": {
+    "check": "python3 tooling/check-repo.py && bun run check:specs",
+    "check:ci": "python3 tooling/check-repo.py && bun run check:specs:ci",
+    "check:specs": "python3 tooling/check-repo.py --openspec",
+    "check:specs:ci": "python3 tooling/check-repo.py --openspec --require-archived"
+  },
+  "devDependencies": {
+    "@fission-ai/openspec": "2.4.2"
+  }
+}
