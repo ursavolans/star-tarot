@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Working baseline v0.3 (Option B IA approved; visual tokens, theme palette, and display serif pending) |
+| Status | Working baseline v0.3 (Option B IA & 3-role typography approved; theme palette and secondary flow review pending) |
 | Updated | 2026-12-27 |
 | Companion documents | [Product spec](product-spec.md) · [Tech spec](tech-spec.md) · [Research](research/README.md) |
 | Change history | [Change log](#6-change-log) |
@@ -111,10 +111,10 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 ## 4. Design system and tokens
 
 - **`DS-11` Typography (3 roles, Cyrillic + Latin) and token discipline.**
-  - **Tightened 3-role typeface system (Approved, 2026-12-27):** limit the mobile interface to **3 distinct typographic voices** so typography never competes with card artwork or bloats PWA font payloads:
-    1. **Display serif (1 family — `Cormorant Garamond` leading after round 1 over `Yeseva One`; exploring additional Cyrillic + Latin candidates before final lock):** primary card titles and expressive headings;
-    2. **Clean sans (`Golos Text`):** body copy, UI controls, sheets, and personal note inputs;
-    3. **Monospace (`PT Mono` or `IBM Plex Mono`):** metadata, `≈` classical mapping hints, Echo rhythm counters, and dates.
+  - **Tightened 3-role typeface system (Approved, 2026-12-27):** limit the mobile interface to **3 distinct typographic voices** so typography never competes with card artwork or bloats PWA font payloads (bundled offline via `@fontsource`):
+    1. **Display serif — `Alice` (Approved, 2026-12-27):** primary card titles and expressive headings (warm, slightly vintage serif with native Cyrillic);
+    2. **Clean sans — `Golos Text`:** body copy, UI controls, sheets, and personal note inputs;
+    3. **Monospace — `PT Mono` (or `IBM Plex Mono`):** metadata, `≈` classical mapping hints, Echo rhythm counters, and dates.
   - **Signature surfaces:** personal notes use a soft **lavender capsule** surface (`DS-06`).
   - **Theme & color tokens (Open):** exact palette (warm archival paper light theme, dark cosmic twilight theme, or both), spacing scale, radii, film-grain/collage textures, and motion curves will be codified as semantic tokens once visual direction studies conclude.
 
@@ -137,3 +137,4 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 | 2026-12-27 | Adopted 3-orbit IA principle (`DS-04`), context-sensitive camp guardrail (`DS-03`, `DS-12`), and tightened typography from 4 families to 3 roles (`DS-11`: `Golos Text` + mono + 1 display serif to choose on mockup). |
 | 2026-12-27 | Approved Option B three-part IA ("Desk · Echo · Atlas" + Console in header) in `DS-04` and updated screen definitions (`DS-05`–`DS-10`, `DS-13`) in place with on-tap eye prompts, time-agnostic outcome reflection, and Card Portrait. |
 | 2026-12-27 | Recorded proposed secondary Option B flows (`DS-14`–`DS-17`) for later detailed review and noted `Cormorant Garamond` as leading display serif while additional Cyrillic+Latin serif exploration continues (`DS-11`). |
+| 2026-12-27 | Approved `Alice` as the display serif typeface in `DS-11`. |
