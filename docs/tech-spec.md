@@ -29,9 +29,10 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 | `TS-01` | Specification-first repository with OpenSpec 2.4 tooling and automated hygiene checks | Approved | 2026-12-27 |
 | `TS-02` | Mobile-first PWA target with Capacitor-compatible architecture | Approved | 2026-12-27 |
 | `TS-03` | Local-first on-device storage and privacy boundary (no mandatory backend/cloud) | Approved | 2026-12-27 |
-| `TS-04` | Normalized external deck model, batch import presets, and relative-coordinate symbol pins | Proposed | — |
+| `TS-04` | Canonical card IDs, deck-level name translator, extra custom cards, batch import, and relative pin coordinates | Approved (model) / Proposed (import presets) | 2026-12-27 |
 | `TS-05` | Portable backup/export format (structured archive + optional Markdown reading export) | Proposed | — |
 | `TS-06` | Application framework, local DB library, and test stack | Open | — |
+| `TS-07` | Bilingual RU / EN localization (`ru.json`, `en.json`), `{ ru, en }` classical dataset, and unified multilingual search | Approved | 2026-12-27 |
 
 ## 3. Architecture and package boundaries
 
@@ -41,15 +42,22 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 
 ## 4. Data model, deck assets, and portability
 
-- **`TS-04` External deck assets and symbol pin coordinates (Proposed).**
+- **`TS-04` Canonical card model, deck translator, extra cards, and symbol pins.**
+  - **Canonical card IDs (Approved, 2026-12-27):** Standard 78 cards use stable, language-independent canonical IDs (for example, `major_09_hermit`, `minor_swords_page`). Extra author cards (79th, 80th, bonus cards per `FR-06.5`) receive deck-scoped custom card IDs and participate identically in draws, Echo, Feeling Shelves, and personal notes.
+  - **Deck-level name translator (Approved, 2026-12-27):** Each deck stores optional translation overrides at three levels — `suits`, `courts`, and individual `majors` (`FR-06.6`) — computing deck display titles dynamically without overwriting canonical card IDs or classical metadata.
+  - **Orientation on draw records (Approved, 2026-12-27):** Every logged draw records `orientation: "upright" | "reversed"` (default `"upright"` when reversed tracking is disabled) so Echo queries can aggregate per card while detecting consecutive reversed streaks (`FR-01.5`, `FR-02.5`).
   - **Starter deck:** Bundle or cache a verified public-domain 1909/1910 Rider-Waite-Smith image set (`FR-06.1`).
   - **Private custom decks:** Store user-imported card images and physical card photos locally on device (e.g., IndexedDB blobs / OPFS on web, filesystem storage under Capacitor `(proposed)`). Never upload user deck images to a shared backend (`X-03`).
-  - **Batch import presets:** Support multi-file selection and reusable mapping presets (filename pattern, numeric order, Major/Minor suit folders) so importing 78 cards requires seconds rather than 78 manual forms (`FR-06.3`).
-  - **Tradition-agnostic card IDs:** Model cards so RWS, Tarot de Marseille, Thoth, and indie/oracle decks can coexist without forcing RWS-only text onto non-RWS decks `(proposed)`.
-  - **Relative symbol coordinates:** Store Detail Inspector pin locations and circular crop regions as normalized coordinates (`0.0–1.0` relative to image width/height) so pins stay aligned across screen densities and resized imports `(proposed)`.
+  - **Batch import presets (Proposed):** Support multi-file selection and reusable mapping presets (filename pattern, numeric order, Major/Minor suit folders) so importing 78 cards requires seconds rather than 78 manual forms (`FR-06.3`).
+  - **Relative symbol coordinates (Proposed):** Store Detail Inspector pin locations and circular crop regions as normalized coordinates (`0.0–1.0` relative to image width/height) so pins stay aligned across screen densities and resized imports.
 - **`TS-05` Backup and export portability (Proposed).**
   - Provide full lossless backup/restore of structured user data (JSON archive with schema version; optional inclusion or separate export of local deck images/photos depending on archive size).
   - Consider an additional human-readable Markdown export of journal entries and personal meanings for users migrating to or from Obsidian/Day One (`X-04`).
+- **`TS-07` Bilingual i18n, dataset schema, and unified search (Approved, 2026-12-27).**
+  - **UI localization:** Extract all interface labels, focus lenses, Comic connectors, and camp micro-copy into structured `ru.json` and `en.json` locale dictionaries (culturally adapted rather than auto-translated, `X-06`).
+  - **Classical dataset schema:** Key `Classical ↗` reference entries by canonical card ID (`major_09_hermit`) with `{ ru, en }` localized fields, including distinct upright and *Shadow* blocks so reversed cards can surface *Shadow* first (`FR-01.5`).
+  - **Unified multilingual search:** Index and query normalized strings across classical `ru` names, classical `en` names, and active deck translated/custom names simultaneously (`FR-06.7`).
+  - **Personal notes:** Store user notes and personal meanings verbatim in the language written by the author without translation.
 
 ## 5. Verification and quality gates
 
@@ -67,3 +75,4 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 | --- | --- |
 | 2026-12-27 | Created initial technical specification skeleton and recorded `TS-01`. |
 | 2026-12-27 | Recorded approved platform and privacy constraints (`TS-02`, `TS-03`), proposed deck/pin/backup architecture (`TS-04`, `TS-05`), and open stack decision (`TS-06`). |
+| 2026-12-27 | Added canonical card IDs, deck-level name translator, extra cards, orientation tracking (`TS-04`), and bilingual RU/EN i18n + unified search architecture (`TS-07`). |

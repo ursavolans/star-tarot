@@ -85,6 +85,7 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 - **`X-03` External card ownership.** User-imported deck artwork and photos of physical cards are never uploaded to a shared server or redistributed by the app.
 - **`X-04` Portable data ownership.** The user can export and restore their complete personal data (entries, Echo history, personal meanings, symbol annotations, shelves, and deck metadata) in a readable backup format.
 - **`X-05` Anti-overload density.** Each screen serves one clear action at a time; secondary tools stay tucked in capsules or sheets rather than permanently expanded panels.
+- **`X-06` Bilingual RU / EN parity.** All interface text, focus lenses, Comic connectors, camp micro-copy, and the `Classical ↗` reference dataset ship in both Russian and English (adapted by vibe and meaning rather than literal translation). User-authored personal notes remain stored verbatim in whichever language the author writes.
 
 ## 5. Functional requirements
 
@@ -98,6 +99,7 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
   - **Classical reference** (external or tucked reference view, never shown over the card by default);
   - **Echo** (past appearances and patterns for this card, `FR-02`);
   - **+ To my meanings** (saves a personal phrase or observation to the card's personal dictionary).
+- **`FR-01.5` Optional reversed card orientation.** A control-panel setting (*Use reversed cards*, off by default) enables orientation tracking. When enabled, logging or drawing a card exposes an `↑ Upright` / `↓ Reversed` switch; when a card is logged as reversed, opening `Classical ↗` automatically surfaces the *Shadow* section first.
 
 ### FR-02 Echo (recurrence and pattern memory)
 
@@ -105,6 +107,7 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 - **`FR-02.2` Pair and combination Echo.** In multi-card entries (such as Practice: Comic), the app detects whether the same card pair or triplet combination has appeared previously.
 - **`FR-02.3` Echo Flash trigger.** When a newly logged or drawn card triggers a notable recurrence, the app presents a dedicated Echo Flash moment showing the repeat signal and compact preview rows of prior entries (date and short takeaway).
 - **`FR-02.4` History inspection.** Selecting any prior Echo preview opens or displays the corresponding past entry so the user can compare contexts across time.
+- **`FR-02.5` Reversed orientation in Echo.** When reversed tracking is enabled (`FR-01.5`), Echo timeline rows display the card's orientation arrow (`↑` or `↓`) beside the date. Overall repeat counts aggregate across the card regardless of orientation, while consecutive reversed appearances are highlighted as a distinct sub-pattern.
 
 ### FR-03 Symbol Dictionary (visual detail analysis)
 
@@ -132,6 +135,13 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 - **`FR-06.2` Private local deck import.** The user can import their own deck images locally without uploading them anywhere (`X-03`).
 - **`FR-06.3` Batch import and layout presets.** Importing a custom deck supports batch image selection, filename/order auto-mapping, and reusable layout presets so the user never has to configure 78 cards manually one by one.
 - **`FR-06.4` Full backup and restore.** The user can export all personal records (draws, notes, personal meanings, symbol pins/notes, Feeling Shelves, and deck metadata) to a portable file and restore from it (`X-04`).
+- **`FR-06.5` Extra custom cards (79th, 80th, bonus cards).** Any deck supports `+ Add card` for extra author cards beyond the standard 78. Each added card acts as a first-class slot with its own Echo history, personal meanings, shelf memberships, and notes.
+- **`FR-06.6` Deck name translator (two-layer naming).** Deck settings provide a deck-level mapping table so indie decks with non-standard titles do not require renaming 56+ cards manually:
+  - **Suits** (for example, *Swords → Moths*, *Cups → Vessels*);
+  - **Court ranks** (for example, *Page → Brother*, *Knight → Herald*);
+  - **Individual Major Arcana overrides** (for example, *The Fool → The Wanderer*).
+  Classical card identities remain preserved underneath and can be shown or hidden as a subtle cheat-sheet hint (`≈ Page of Swords`).
+- **`FR-06.7` Unified bilingual and alias search.** Searching cards matches simultaneously across custom indie-deck titles, classical Russian titles, and classical English titles (`X-06`).
 
 ### FR-07 Shareable spread collage *(Open — see `D6`)*
 
@@ -153,6 +163,8 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 - **`AC-04` Comic triplet synthesis.** Selecting three cards, choosing connectors between them, and saving a one-sentence summary stores the entry and reports any pair/triplet Echo.
 - **`AC-05` Feeling Shelves filtering.** Assigning a card to two custom shelves makes it appear under both shelves in **My shelves**, while **All 78** and **Suit series** remain accessible from the same view.
 - **`AC-06` Batch deck import and backup round-trip.** Importing a local folder of card images maps cards via batch preset without 78 manual steps, and exporting/re-importing a backup restores entries, shelves, and symbol notes intact.
+- **`AC-07` Reversed card flow.** Enabling *Use reversed cards* reveals the `↑ Upright` / `↓ Reversed` switch; logging a reversed card rotates the artwork, opens *Shadow* first in `Classical ↗`, shows `↓` in Echo, and flags consecutive reversed repeats as a pattern.
+- **`AC-08` Indie deck translator, extra cards, and bilingual search.** Mapping *Swords → Moths* and *Page → Brother* displays *Brother of Moths* with a toggleable `≈ Page of Swords` hint; adding a 79th bonus card tracks its own Echo; searching finds cards by indie title, Russian classical name, or English classical name.
 
 ## 7. Open decisions
 
@@ -162,7 +174,7 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 | `D2` | Deck tradition and artwork model | "Frame around the card": public-domain RWS 1909/1910 starter set + photos of physical cards + private local user imports (batch/preset-assisted) | Decided | 2026-12-27 |
 | `D3` | Core learning method | Experience-first: Echo recurrence tracking, Symbol Dictionary detail pins, Practice: Comic triplet synthesis, and Feeling Shelves (no quizzes/flashcards) | Decided | 2026-12-27 |
 | `D4` | Target platform for v1 | Mobile-first PWA with a clean path to native packaging via Capacitor | Decided | 2026-12-27 |
-| `D5` | Product UI language(s) | Russian UI, English UI, or bilingual (early voice and shelf concepts were drafted in Russian) | Open | — |
+| `D5` | Product UI language(s) | Bilingual RU / EN from v1 (UI, lenses, micro-copy, and `Classical ↗` dataset; personal notes stay in the author's language) | Decided | 2026-12-27 |
 | `D6` | Shareable spread collage (`FR-07`) | Include in v1 or defer to a post-v1 iteration | Open | — |
 | `D7` | Cross-device sync vs. local + file backup | Purely local with manual export/backup for v1, or optional private sync later | Open | — |
 | `D8` | Starter symbol pin dataset | Ship starter RWS pin coordinates for key recurring symbols (such as Water, Mountains, Paths, Crowns) or start purely user-authored | Open | — |
@@ -173,3 +185,4 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 | --- | --- |
 | 2026-12-27 | Created initial discovery-phase specification skeleton and open decision register (`D1`–`D5`). |
 | 2026-12-27 | Populated v0.1 product baseline from owner discovery notes: "Frame around the card" model, principles, `X-01`–`X-05`, `FR-01`–`FR-07`, `Q-01`–`Q-03`, `AC-01`–`AC-06`, decided `D1`–`D4`, and added `D6`–`D8`. |
+| 2026-12-27 | Added optional reversed cards (`FR-01.5`, `FR-02.5`, `AC-07`), indie deck extra cards and two-layer name translator (`FR-06.5`–`FR-06.7`, `AC-08`), and bilingual RU/EN parity (`X-06`, decided `D5`). |

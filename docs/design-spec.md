@@ -43,7 +43,8 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 
 ### `DS-06` Card of the Day / Card Dossier
 
-- **Default state:** unobstructed card artwork framed in passe-partout space (`DS-02`, `X-01`), the anchor question/lens (when set), and a single lightweight input for the user's first personal thought (`FR-01.3`).
+- **Default state:** unobstructed card artwork framed in passe-partout space (`DS-02`, `X-01`), card title header (`DS-13`), the anchor question/lens (when set), and a single lightweight **lavender capsule** input for the user's first personal thought (`FR-01.3`).
+- **Reversed card presentation:** when *Use reversed cards* is enabled in the control panel (`🎛️`, `FR-01.5`), a compact `↑ Upright` / `↓ Reversed` switcher is available on card entry/dossier; switching to reversed smoothly rotates the card artwork 180° inside the passe-partout frame, and the `Classical ↗` sheet displays the *Shadow* block first.
 - **Tucked secondary controls:** compact capsules placed quietly outside the artwork for opt-in actions:
   - `Detail layer` (toggles visual pins, `DS-07`);
   - `Classical ↗` (opens classical reference without polluting the main view);
@@ -59,7 +60,7 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 ### `DS-08` Echo Flash (repeat-card trigger)
 
 - Triggered when a logged or drawn card repeats notably (`FR-02.3`).
-- Elevates the cosmic-camp tone slightly with a wry recognition headline (for example, *"Echo · 3rd time this month"* / *"Well hello again, Hermit"*), followed by compact preview rows of prior draws showing date and a short one-line takeaway.
+- Elevates the cosmic-camp tone slightly with a wry recognition headline (for example, *"Echo · 3rd time this month"* / *"Well hello again, Hermit"*), followed by compact preview rows of prior draws showing date, orientation arrow (`↑` or `↓` when reversed tracking is on), and a short one-line takeaway. Consecutive reversed appearances receive a distinct pattern highlight (`FR-02.5`).
 
 ### `DS-09` Practice: Comic (triplet synthesis)
 
@@ -70,18 +71,30 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 
 - Top filter control switches cleanly between **`My shelves`**, **`All 78`**, and **`Suit series`** (`FR-05.3`).
 - Shelves render as lightweight horizontal or grid rows of card thumbnails without heavy bordered boxes (`DS-02`).
-- Illustrative shelf mood titles from early discovery (final language pending `D5`): *In my office (portal)*, *Main character*, *Delulu again?*, *Quiet anchor*, *Fear of change*, *Creative block*, *Stop sign*.
+- Illustrative shelf mood titles (adapted by vibe in RU and EN, `DS-12`): *In my office (portal)*, *Main character*, *Delulu again?*, *Quiet anchor*, *Fear of change*, *Creative block*, *Stop sign*.
+
+### `DS-13` Two-layer indie card header
+
+- When an active deck uses custom suit, court, or Major Arcana name mappings (`FR-06.6`), the card header shows:
+  - **Primary title** in display serif (**Yeseva One**): the deck's own card name (for example, *Brother of Moths* / *Брат Мотыльков*).
+  - **Secondary cheat-sheet line** in fine monospace (**PT Mono**): the classical equivalent prefixed with `≈` (for example, `≈ Page of Swords` / `≈ Паж Мечей`), toggleable on or off by the user.
 
 ## 4. Design system and tokens
 
-- **`DS-11` Token discipline (pending visual studies).** Once visual exploration settles palette, typography, spacing, radii, film-grain/collage textures, and motion curves, every value will be codified as semantic tokens. Raw pixel measurements and color hex values will be restricted to the token layer.
+- **`DS-11` Typography and token discipline (bilingual Cyrillic + Latin).**
+  - **Approved typeface roles (2026-12-27):** all selected typefaces support both Cyrillic and Latin cleanly:
+    - **Yeseva One** — primary card titles and expressive display headings;
+    - **Cormorant Garamond** — editorial serif accents and classical/reflective highlights;
+    - **PT Mono / IBM Plex Mono** — metadata, `≈` classical mapping hints, dates, and Echo counters;
+    - **Golos Text** — body copy, UI controls, sheets, and personal note inputs.
+  - **Signature surfaces:** personal notes use a soft **lavender capsule** surface (`DS-06`).
+  - **Token rule:** once visual studies finalize the color palette, spacing scale, radii, film-grain/collage textures, and motion curves, every value will live as semantic tokens with no hardcoded pixels or hex values in components.
 
 ## 5. Voice and copy
 
-- **`DS-12` Tone of voice.** Observant, warm, grounded in everyday life, and lightly self-ironic ("high cosmos × cozy everyday life").
-- **Do:** speak like a sharp, kind friend holding a sketchbook; use playful micro-copy on empty states and Echo Flash moments.
+- **`DS-12` Bilingual tone of voice (RU / EN).** Observant, warm, grounded in everyday life, and lightly self-ironic ("high cosmos × cozy everyday life").
+- **Do:** speak like a sharp, kind friend holding a sketchbook; use playful micro-copy on empty states and Echo Flash moments; adapt Russian and English dictionaries (`ru.json`, `en.json`) by vibe and cultural nuance rather than literal word-for-word translation (`X-06`).
 - **Do not:** use solemn fortune-teller clichés, mystical lecturing, generic AI self-help affirmations, or streak/guilt nudges.
-- *Product UI language (Russian, English, or bilingual):* pending decision `D5` in [product-spec.md](product-spec.md#7-open-decisions).
 
 ## 6. Change log
 
@@ -89,3 +102,4 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 | --- | --- |
 | 2026-12-27 | Created initial design specification skeleton. |
 | 2026-12-27 | Populated v0.1 design baseline (`DS-01`–`DS-12`): lo-fi cosmic-camp visual direction, passe-partout anti-overload rules, six core screen definitions, and voice guidelines. |
+| 2026-12-27 | Added reversed-card rotation and control-panel toggle (`DS-06`, `DS-08`), lavender personal-note capsule, two-layer indie card header (`DS-13`), bilingual Cyrillic+Latin typography (`DS-11`), and RU/EN cultural adaptation rules (`DS-12`). |
