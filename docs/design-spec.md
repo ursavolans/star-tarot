@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Working baseline v0.2 (direction, typography, and voice locked; IA & layouts open for from-scratch design) |
+| Status | Working baseline v0.3 (Option B IA approved; visual tokens, theme palette, and display serif pending) |
 | Updated | 2026-12-27 |
 | Companion documents | [Product spec](product-spec.md) · [Tech spec](tech-spec.md) · [Research](research/README.md) |
 | Change history | [Change log](#6-change-log) |
@@ -13,80 +13,80 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 
 - Every design rule carries a stable `DS-NN` ID. Never renumber or reuse retired IDs.
 - Unapproved layout or component proposals are marked `(proposed)` until confirmed by the owner.
-- Raw mood boards, visual reference images, competitor screenshots, and design exports stay strictly outside git in `docs/references/` and `docs/drafts/`.
+- Raw mood boards, visual reference images, competitor screenshots, local HTML drafts, and design exports stay strictly outside git in `docs/references/` and `docs/drafts/`.
 
 ## 1. Visual direction and anti-overload principles
 
-- **`DS-01` Aesthetic direction ("high cosmos × cozy everyday life").** Lo-fi cosmic camp blended with analog film magic and gentle self-irony. The interface should feel intimate, calm, tactile, and alive — avoiding both solemn esoteric kitsch and sterile, generic App Store templates.
+- **`DS-01` Aesthetic direction ("high cosmos × cozy everyday life").** Lo-fi cosmic camp blended with analog film magic and gentle self-irony. The interface feels intimate, calm, tactile, and alive — avoiding both solemn esoteric kitsch and sterile App Store templates.
 - **`DS-02` Passe-partout frame around the card.** The interface acts as a quiet archival mount and study lab around external card artwork. Card art is presented cleanly by default without permanent text overlays, badges, or heavy nested card-in-card containers.
-- **`DS-03` Anti-overload and context-sensitive camp intensity.** Daily reading and study screens remain sparse and breathable so the user's attention stays on the artwork and their own thought. Playful camp and self-irony are calibrated carefully so humor never clashes with a heavy or vulnerable user day:
+- **`DS-03` Anti-overload and context-sensitive camp intensity.** Daily reading and study screens remain sparse and breathable so attention stays on the artwork and the user's own thought. Playful camp and self-irony are calibrated carefully so humor never clashes with a heavy or vulnerable day:
   - everyday writing and reflection surfaces stay warm, calm, and observant;
-  - personal humor shines primarily in user-named Feeling Shelves and rotating subtle micro-copy on deliberate peaks (**Empty Today** before drawing, capped **Echo Flash** milestones, and optional **Shareable spread collages** pending `D6`).
+  - personal humor lives primarily in user-named Feeling Shelves and rotating subtle micro-copy on deliberate peaks (**Empty Desk** before drawing, capped **Echo Flash** milestones, and optional **Shareable spread collages** pending `D6`).
 
-## 2. Information architecture and navigation *(Open — designing from scratch)*
+## 2. Information architecture and navigation
 
-- **`DS-04` Three-orbit structural principle (Approved, 2026-12-27; exact IA pending).** The from-scratch IA organizes all capabilities from [product-spec.md](product-spec.md) into three frequency orbits so occasional tools never crowd everyday study:
-  - **Orbit 1 — Daily core (≤3 taps):** fast draw or physical-card search log, anchor question + lens, Card Dossier with first thought and optional *"How it played out"* reflection, and capped Echo Flash (`FR-01`, `FR-02`).
-  - **Orbit 2 — Periodic depth:** Practice: Comic (pair/triplet), Feeling Shelves (`My shelves` / `All 78` / `Suit series`), Symbol Dictionary & Detail layer, and full card Echo history (`FR-02.4`, `FR-03`, `FR-04`, `FR-05`).
-  - **Orbit 3 — Occasional setup:** Deck manager, batch import & presets, RU/EN Deck Name Translator, 79+ extra cards, reversed-cards toggle, language switcher, and fast/full backups (`FR-06`).
-  - *Exact entry screen, tab count, and layout hierarchy are being designed from scratch.*
+- **`DS-04` Three-part IA — Option B ("Desk · Echo · Atlas" + Console in header) (Approved, 2026-12-27).** Capabilities are distributed across three frequency orbits so occasional tools never crowd daily study:
+  - **Bottom navigation (3 calm pillars):**
+    1. **Desk (`Стол`)** — *Orbit 1 (now):* quiet entry canvas, `Card of the Day | Comic` mode switcher, active Card Dossier resting on the desk until replaced, and capped Echo Flash on repeats (`FR-01`, `FR-02.3`, `FR-04`).
+    2. **Echo (`Эхо`)** — *Orbit 1–2 (time & memory):* active pattern strip (including cold-start suit/number echoes and entries open for a later outcome), quick filter pills, and month-collapsed chronological timeline of all draws and Comics (`FR-02`).
+    3. **Atlas (`Атлас`)** — *Orbit 2 (personal wiki):* top switcher `Shelves | Symbols | All 78`, unified RU/EN/indie search, and Card Portrait view (`FR-03`, `FR-05`, `FR-06.7`).
+  - **Header action — Console (*Orbit 3, rare setup*):** quiet top-right sliders icon opening Console (deck manager, batch import & presets, RU/EN Deck Name Translator, 79+ extra cards, *Use reversed cards* toggle, RU/EN language switcher, fast/full backups — `FR-01.5`, `FR-06`). Never occupies a bottom tab slot.
 
-## 3. Key screens, states, and flows *(Open — designing from scratch)*
+## 3. Key screens, states, and flows
 
-> **Note (2026-12-27):** Items `DS-05`–`DS-10` and `DS-13` below preserve early exploratory screen ideas from discovery as reference material only. Final screen structure, layout, and component composition will be designed from scratch and overwrite these entries in place once approved.
+### `DS-05` Desk — Empty state (before drawing or logging)
 
-### `DS-05` Today — Empty state (before drawing)
+- Calm entry stage with space for light cosmic-camp atmosphere and gentle self-irony (`DS-03`).
+- Presents a one-line anchor question input, compact focus lens chips (such as *Resource*, *Choice*, *Advice*, *Action*), and two clear actions: **Log from table** (2-second fuzzy search, optional photo, `FR-01.2`) and **Draw a card** (from the active deck).
 
-- Serves as the calm entry point with space for light cosmic-camp atmosphere, gentle self-irony, and subtle collage micro-accents (`DS-03`).
-- Presents a one-line anchor question field, a compact focus lens selector (such as *Resource*, *Choice*, *Advice*, *Action*), and a clear primary action to draw or log a physical card (`FR-01.1`, `FR-01.2`).
+### `DS-06` Desk — Card Dossier (Card of the Day)
 
-### `DS-06` Card of the Day / Card Dossier
-
-- **Default state:** unobstructed card artwork framed in passe-partout space (`DS-02`, `X-01`), card title header (`DS-13`), the anchor question/lens (when set), and a single lightweight **lavender capsule** input for the user's first personal thought (`FR-01.3`).
-- **Reversed card presentation:** when *Use reversed cards* is enabled in the control panel (`🎛️`, `FR-01.5`), a compact `↑ Upright` / `↓ Reversed` switcher is available on card entry/dossier; switching to reversed smoothly rotates the card artwork 180° inside the passe-partout frame, and the `Classical ↗` sheet displays the *Shadow* block first.
-- **Tucked secondary controls:** compact capsules placed quietly outside the artwork for opt-in actions:
-  - `Detail layer` (toggles visual pins, `DS-07`);
-  - `Classical ↗` (opens a compact anti-overload reference sheet with four short blocks — *Essence*, *Keywords*, *Light*, and *Shadow* — never shown over the card by default; *Shadow* moves first on reversed draws);
-  - `Echo` (opens recurrence history for the card, `DS-08`);
+- **Default state:** two-layer card header (`DS-13`), unobstructed card artwork framed in passe-partout space (`DS-02`, `X-01`), anchor question/lens line (when set), clean **lavender capsule** for the user's first thought (`FR-01.3`), and a quiet time-agnostic strip below for recording **Later: how did it play out?** (`FR-01.6`).
+- **On-tap observation prompt:** eye-training prompts stay hidden behind a small `? Prompt` trigger inside the lavender capsule header so the writing area stays clean when the user already knows what to write (`FR-01.3`).
+- **Reversed card presentation:** the `↑ Upright` / `↓ Reversed` switch appears only when *Use reversed cards* is enabled in Console (`FR-01.5`); switching to reversed smoothly rotates card artwork 180° inside the passe-partout frame.
+- **Tucked secondary capsules:** four quiet pills below the note strip for opt-in actions:
+  - `Detail layer` (toggles visual pins on card art, `DS-07`);
+  - `Classical ↗` (opens a mobile bottom sheet with four compact anti-overload blocks — *Essence*, *Keywords*, *Light*, *Shadow* — ordering *Shadow* first when reversed);
+  - `Echo` (opens capped Echo Flash / card recurrence view, `DS-08`);
   - `+ To my meanings` (adds a phrase to the user's personal card dictionary).
 
 ### `DS-07` Detail Inspector and Symbol Dictionary
 
-- **Pin layer:** symbol pins/hotspots appear on top of card artwork only when the user consciously activates `Detail layer` (`X-01`).
-- **Detail bottom sheet:** tapping a pin opens a bottom sheet featuring a **circular crop** of the artwork fragment, symbol tags, the user's personal impression input, and a direct jump to all cards sharing that symbol (`FR-03.2`, `FR-03.3`).
-- **Symbol Dictionary view:** lists a shared symbol (for example, *Water* across *The Star*, *Temperance*, and *The Moon*) with cropped fragment thumbnails, tags, and personal notes side by side.
+- **Pin layer:** symbol pins appear on top of card artwork only when `Detail layer` is activated (`X-01`).
+- **Detail bottom sheet:** tapping a pin opens a bottom sheet with a **circular crop** of the artwork fragment, symbol tags, the user's personal impression, and a direct jump to `Atlas → Symbols` for all cards sharing that symbol (`FR-03.2`, `FR-03.3`).
+- **Simple user pin creation:** tapping a point on any deck's artwork drops a circular loupe with three fixed sizes (`S`, `M`, `L`), tag picker, and one-line impression (`FR-03.4`).
 
-### `DS-08` Echo Flash (repeat-card trigger)
+### `DS-08` Echo Flash and Echo tab
 
-- Triggered when a logged or drawn card repeats notably (`FR-02.3`).
-- Elevates the cosmic-camp tone slightly with a wry recognition headline (for example, *"Echo · 3rd time this month"* / *"Well hello again, Hermit"*), followed by compact preview rows of prior draws showing date, orientation arrow (`↑` or `↓` when reversed tracking is on), and a short one-line takeaway. Consecutive reversed appearances receive a distinct pattern highlight (`FR-02.5`).
+- **Echo Flash (repeat trigger on Desk):** elevates the cosmic-camp tone slightly with a wry recognition headline and a strict cap of **2–3 highest-signal rows** (most recent appearance, pinned `★` Anchor Echo, or same-lens match), showing date, `↑/↓` when reversed mode is on, short takeaway, and *"How it played out"* outcome (`FR-02.3`). Includes a quiet `All N echoes →` link and an optional milestone nudge to distill one phrase into *My meanings* (`FR-02.4`).
+- **Echo tab (chronology & patterns):** top pattern strip surfaces cold-start suit/number echoes, monthly repeats, and draws open for a later outcome; filter capsules narrow by `All`, `★ Anchors`, `With outcome`, `Comics`, and `↓ Reversed`; older months collapse cleanly by default.
 
-### `DS-09` Practice: Comic (triplet synthesis)
+### `DS-09` Desk — Practice: Comic (2-card warm-up / 3-card triplet)
 
-- Displays three cards in sequence connected by tappable logical connector chips (for example, `but`, `through`, `so`) between adjacent cards (`FR-04.1`, `FR-04.2`).
-- Below the strip: a single-sentence story summary field and a quiet Echo indicator checking whether any pair or the full triplet appeared before (`FR-04.3`, `FR-04.4`).
+- Accessible directly via the `Card of the Day | Comic` segmented control at the top of **Desk** (`DS-04`).
+- Displays 2 or 3 cards in sequence connected by tappable logical connector chips (`but`, `through`, `so`, etc., `FR-04.1`, `FR-04.2`), a lavender capsule for the single-sentence story summary, and a quiet combination Echo badge (`FR-04.3`, `FR-04.4`).
 
-### `DS-10` Feeling Shelves
+### `DS-10` Atlas — Shelves, Symbols, All 78, and Card Portrait
 
-- Top filter control switches cleanly between **`My shelves`**, **`All 78`**, and **`Suit series`** (`FR-05.3`).
-- Shelves render as lightweight horizontal or grid rows of card thumbnails without heavy bordered boxes (`DS-02`).
-- Illustrative shelf mood titles (adapted by vibe in RU and EN, `DS-12`): *In my office (portal)*, *Main character*, *Delulu again?*, *Quiet anchor*, *Fear of change*, *Creative block*, *Stop sign*.
+- Top segmented control switches between **`Shelves`**, **`Symbols`**, and **`All 78`** (with **`Suit series`** view), paired with the unified RU/EN/indie search bar (`FR-05.3`, `FR-06.7`).
+- **Feeling Shelves** render as lightweight thumbnail rows without heavy bordered boxes (`DS-02`; illustrative mood names: *Quiet anchor*, *Delulu again?*, *Main character*, *Fear of change*, *Creative block*, *Stop sign*).
+- **Card Portrait** (opened by tapping any card in Atlas): places the user's distilled *My meanings* and pinned `★` Anchor Echoes at the top, followed by a calm rhythm summary and month-collapsed Echo history, plus entry into `Detail layer` and `Classical ↗`.
 
 ### `DS-13` Two-layer indie card header
 
 - When an active deck uses custom suit, court, or Major Arcana name mappings (`FR-06.6`), the card header shows:
-  - **Primary title** in display serif (**Yeseva One**): the deck's own card name (for example, *Brother of Moths* / *Брат Мотыльков*).
-  - **Secondary cheat-sheet line** in fine monospace (**PT Mono**): the classical equivalent prefixed with `≈` (for example, `≈ Page of Swords` / `≈ Паж Мечей`), toggleable on or off by the user.
+  - **Primary title** in the display serif (`DS-11`): the deck's own card name (for example, *Brother of Moths* / *Брат Мотыльков*).
+  - **Secondary cheat-sheet line** in fine monospace: the classical equivalent prefixed with `≈` (for example, `≈ Page of Swords` / `≈ Паж Мечей`), toggleable on or off.
 
 ## 4. Design system and tokens
 
 - **`DS-11` Typography (3 roles, Cyrillic + Latin) and token discipline.**
   - **Tightened 3-role typeface system (Approved, 2026-12-27):** limit the mobile interface to **3 distinct typographic voices** so typography never competes with card artwork or bloats PWA font payloads:
-    1. **Display serif (1 family — compare `Yeseva One` vs. `Cormorant Garamond` on first mockup):** primary card titles and expressive headings;
+    1. **Display serif (1 family — open choice between `Yeseva One` and `Cormorant Garamond`):** primary card titles and expressive headings;
     2. **Clean sans (`Golos Text`):** body copy, UI controls, sheets, and personal note inputs;
     3. **Monospace (`PT Mono` or `IBM Plex Mono`):** metadata, `≈` classical mapping hints, Echo rhythm counters, and dates.
   - **Signature surfaces:** personal notes use a soft **lavender capsule** surface (`DS-06`).
-  - **Token rule:** once visual studies finalize the color palette, spacing scale, radii, film-grain/collage textures, and motion curves, every value will live as semantic tokens with no hardcoded pixels or hex values in components.
+  - **Theme & color tokens (Open):** exact palette (warm archival paper light theme, dark cosmic twilight theme, or both), spacing scale, radii, film-grain/collage textures, and motion curves will be codified as semantic tokens once visual direction studies conclude.
 
 ## 5. Voice and copy
 
@@ -105,3 +105,4 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 | 2026-12-27 | Added gentle, dismissible tone rule for Home Screen install tip and monthly backup reminder (`DS-12`). |
 | 2026-12-27 | Marked IA and screen layouts (`DS-04`–`DS-10`, `DS-13`) open for from-scratch redesign per owner decision; kept visual direction, anti-overload principles, typography, and voice (`DS-01`–`DS-03`, `DS-11`, `DS-12`). |
 | 2026-12-27 | Adopted 3-orbit IA principle (`DS-04`), context-sensitive camp guardrail (`DS-03`, `DS-12`), and tightened typography from 4 families to 3 roles (`DS-11`: `Golos Text` + mono + 1 display serif to choose on mockup). |
+| 2026-12-27 | Approved Option B three-part IA ("Desk · Echo · Atlas" + Console in header) in `DS-04` and updated screen definitions (`DS-05`–`DS-10`, `DS-13`) in place with on-tap eye prompts, time-agnostic outcome reflection, and Card Portrait. |

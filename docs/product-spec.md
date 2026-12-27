@@ -60,7 +60,7 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 
 ### 3.1 First-version capabilities and delivery phasing
 
-All capabilities below share one unified information architecture structured by usage frequency (daily core, periodic depth, rare setup — see [design-spec.md](design-spec.md#2-information-architecture-and-navigation-open--designing-from-scratch)), while implementation can ship in focused milestones so a usable daily app reaches the owner's phone early:
+All capabilities below share one unified information architecture structured by usage frequency (Option B: Desk · Echo · Atlas + Console — see [design-spec.md](design-spec.md#2-information-architecture-and-navigation)), while implementation can ship in focused milestones so a usable daily app reaches the owner's phone early:
 
 | Capability | Requirements | Target milestone | Status |
 | --- | --- | --- | --- |
