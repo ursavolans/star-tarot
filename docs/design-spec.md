@@ -47,7 +47,7 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 - **Reversed card presentation:** when *Use reversed cards* is enabled in the control panel (`🎛️`, `FR-01.5`), a compact `↑ Upright` / `↓ Reversed` switcher is available on card entry/dossier; switching to reversed smoothly rotates the card artwork 180° inside the passe-partout frame, and the `Classical ↗` sheet displays the *Shadow* block first.
 - **Tucked secondary controls:** compact capsules placed quietly outside the artwork for opt-in actions:
   - `Detail layer` (toggles visual pins, `DS-07`);
-  - `Classical ↗` (opens classical reference without polluting the main view);
+  - `Classical ↗` (opens a compact anti-overload reference sheet with four short blocks — *Essence*, *Keywords*, *Light*, and *Shadow* — never shown over the card by default; *Shadow* moves first on reversed draws);
   - `Echo` (opens recurrence history for the card, `DS-08`);
   - `+ To my meanings` (adds a phrase to the user's personal card dictionary).
 
@@ -103,3 +103,4 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 | 2026-12-27 | Created initial design specification skeleton. |
 | 2026-12-27 | Populated v0.1 design baseline (`DS-01`–`DS-12`): lo-fi cosmic-camp visual direction, passe-partout anti-overload rules, six core screen definitions, and voice guidelines. |
 | 2026-12-27 | Added reversed-card rotation and control-panel toggle (`DS-06`, `DS-08`), lavender personal-note capsule, two-layer indie card header (`DS-13`), bilingual Cyrillic+Latin typography (`DS-11`), and RU/EN cultural adaptation rules (`DS-12`). |
+| 2026-12-27 | Clarified the compact four-block structure of the `Classical ↗` sheet (`Essence`, `Keywords`, `Light`, `Shadow`) in `DS-06`. |
