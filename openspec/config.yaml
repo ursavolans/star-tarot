@@ -1,0 +1,37 @@
+schema: spec-driven
+skillsScope: project
+
+# Keep this file short: point to authoritative docs instead of duplicating them.
+# Quote any rule containing ": " so YAML parses it as a plain string.
+context: |
+  Tarot Learn: an application for learning Tarot (currently in discovery and specification).
+  AGENTS.md defines the working rules.
+  Authoritative documents in docs/:
+  - docs/product-spec.md (FR-, X-, Q-, AC- IDs: purpose, pedagogy, scope, acceptance)
+  - docs/design-spec.md (DS- IDs: screens, flows, visual system, voice)
+  - docs/tech-spec.md (TS- IDs: stack, architecture, data model, operations)
+  Read only the sections touched by the change, cite their IDs, and never contradict them.
+  A decision requires the owner's explicit confirmation with a date. Mark unapproved values
+  `(proposed)` and ask open product or design questions in the issue before coding.
+  Write clear, concise English. Keep all examples synthetic and public-safe.
+
+rules:
+  proposal:
+    - Only Feature and Design GitHub issues get an OpenSpec change. Bug, Chore, Docs, and Spike issues get none.
+    - Name the GitHub issue (`#<n>`) and the rule IDs (`FR-`, `DS-`, `TS-`) the change implements.
+    - "Add `x-issue: <n>` to the change's .openspec.yaml. Use exactly that key so strict validation passes."
+    - State explicitly what is out of scope.
+    - In Impact, list the sections of `docs/` to update and whether data models or external integrations change.
+  specs:
+    - Reuse an existing capability under `openspec/specs/` or name a new one after a product area, never after the change.
+    - Start every new capability file with a concise `## Purpose` section (at least 50 characters).
+    - Keep one behavior per requirement, cite the originating `docs/` rule ID, and avoid raw visual sizes or colors.
+  tasks:
+    - Include automated test coverage for every requirement scenario once the codebase exists.
+    - Include updating every `docs/` section named in the proposal.
+    - Mark every tracked task `- [x]` before archiving.
+
+operations:
+  archive:
+    guidance:
+      - "Archive the change as the last commit of the same pull request that implements it. Never leave an unarchived change on `main`."

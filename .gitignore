@@ -1,0 +1,28 @@
+# macOS metadata
+.DS_Store
+Thumbs.db
+
+# Local secrets; keep example files trackable
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Dependencies, caches, and build outputs
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Browser and test artifacts
+test-results/
+playwright-report/
+**/playwright/.auth/
+**/playwright/.perf/
+
+# Local research drafts, reference images, mood boards, and PR screenshots stay out of git
+docs/references/
+docs/drafts/
+docs/issue-*-screenshots/
+*.local.md
