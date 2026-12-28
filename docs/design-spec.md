@@ -1,13 +1,13 @@
-# Design Specification — Tarot Learn
+# Design Specification — Star Tarot
 
 | | |
 | --- | --- |
-| Status | Working baseline v0.3 (Option B IA & 3-role typography approved; theme palette and secondary flow review pending) |
+| Status | Active specification (Option B IA, 3-role typography, custom decks, and card systems approved; visual refinements marked proposed) |
 | Updated | 2026-12-28 |
 | Companion documents | [Product spec](product-spec.md) · [Tech spec](tech-spec.md) · [Research](research/README.md) |
 | Change history | [Change log](#6-change-log) |
 
-This document is the source of truth for Tarot Learn's visual direction, anti-overload layout principles, information architecture, key screens, states, and voice (`DS-` IDs). Functional promises live in [product-spec.md](product-spec.md) (`FR-` IDs) and are not duplicated here. When visual studies produce approved screen geometry and code tokens, dedicated `docs/design-reference.md` and `docs/design-system.md` files may be added.
+This document is the source of truth for Star Tarot's visual direction, anti-overload layout principles, information architecture, key screens, states, and voice (`DS-` IDs). Functional promises live in [product-spec.md](product-spec.md) (`FR-` IDs) and are not duplicated here. When visual studies produce approved screen geometry and code tokens, dedicated `docs/design-reference.md` and `docs/design-system.md` files may be added.
 
 ## How to read this document
 
@@ -197,3 +197,4 @@ One interface serves every kind of deck (`FR-08.1`). A kind changes the words, t
 | 2026-12-28 | Updated `DS-05`, `DS-06`, `DS-08`, `DS-09`, and `DS-14` for approved question reframing & pinned question focus, question context and `Still open` filter in Echo, grounded Practice: Comic (roles, swap, contrast connectors, opt-in `Structure` capsule, self-check), and progressive custom-deck photo capture. |
 | 2026-12-28 | Added card systems, oracles, and mixed decks (`DS-21`), the *Mix decks* switch in `DS-04`, and the kind of deck in `DS-20`. |
 | 2026-12-28 | Approved the switch for reversed cards on the page of an own Lenormand or oracle deck (`DS-21`). |
+| 2026-12-28 | Renamed document header from working title Tarot Learn to Star Tarot and updated status header. |

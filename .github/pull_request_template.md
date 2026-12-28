@@ -12,5 +12,5 @@ OpenSpec change: <!-- change name archived in this PR for Feature/Design; "none 
 - [ ] Scope is focused on the issue with no unrelated changes
 - [ ] Relevant `docs/` specs updated in place (no duplicate facts or reference images)
 - [ ] OpenSpec change has `x-issue` and is archived in the final commit (`bun run check:specs:ci` passes; otherwise N/A)
-- [ ] No secrets, personal data, local filesystem paths, or local-only files (`local/`, `docs/drafts/`, `docs/references/`, screenshots)
-- [ ] Local checks pass (`bun run check:ci` plus stack checks once code exists)
+- [ ] No secrets, personal data, real deployment domains/IPs, local filesystem paths, or local-only files (`local/`, `docs/drafts/`, `docs/references/`, screenshots)
+- [ ] Local checks pass (`bun run check:ci` and `bun run build`)

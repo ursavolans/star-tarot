@@ -1,13 +1,13 @@
-# Technical Specification — Tarot Learn
+# Technical Specification — Star Tarot
 
 | | |
 | --- | --- |
-| Status | Approved v1.0 technical baseline (`TS-01`–`TS-07`) |
+| Status | Active technical baseline (`TS-01`–`TS-07`) |
 | Updated | 2026-12-28 |
 | Companion documents | [Product spec](product-spec.md) · [Design spec](design-spec.md) · [Research](research/README.md) |
 | Change history | [Change log](#7-change-log) |
 
-This document is the source of truth for Tarot Learn's platform constraints, architectural decision records (ADRs), local-first storage model, deck asset handling, verification gates, and security posture (`TS-` IDs).
+This document is the source of truth for Star Tarot's platform constraints, architectural decision records (ADRs), local-first storage model, deck asset handling, verification gates, and security posture (`TS-` IDs).
 
 ## How to read this document
 
@@ -58,7 +58,7 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
   - **Canonical card IDs (Approved, 2026-12-27):** Standard 78 cards use stable, language-independent canonical archetype IDs (for example, `major_00_fool`, `major_09_hermit`, `cups_03`). Extra author cards (79th, 80th, bonus cards per `FR-06.5`) receive deck-scoped custom card IDs and participate identically in draws, Echo, Feeling Shelves, and personal notes.
   - **Deck-level name translator (Approved, 2026-12-27):** Each deck stores optional translation overrides at three levels — `suits` (with `{ en, ruNom, ruGen }` so Russian cards render grammatically as *Брат Мотыльков* while suit headers use *Мотыльки*), `courts`, and individual `majors` / per-card overrides (`FR-06.6`) — computing display titles dynamically without overwriting canonical card IDs or classical metadata.
   - **Draw record fields (Approved, 2026-12-27):** Every logged draw stores `orientation: "upright" | "reversed"` (default `"upright"`), optional `outcomeText` (*"How it played out"*, `FR-01.6`), and `isAnchor: boolean` (`★` Anchor Echo pin, `FR-02.4`) so Echo queries can compute both cold-start suit/number echoes and capped high-signal Echo Flash rows (`FR-02.1`–`FR-02.5`).
-  - **Starter deck asset pipeline (Approved, 2026-12-27; verified source):** Source the authentic public-domain 1909 *Roses & Lilies* ("Pam A") scans from Wikimedia Commons (`Category:Rider-Waite tarot deck (Roses & Lilies)` — 78 cards + 1909 card back, `~825 × 1430 px`, see [2026-12-27-rws-1909-public-domain-sources.md](research/2026-12-27-rws-1909-public-domain-sources.md)). Refer to the deck as **Waite–Smith 1909** (avoiding the trademarked *"Rider-Waite"* name and 1971 recolored editions). Process images via a reproducible **Sharp** script resizing to `height = 900 px` while **preserving the authentic `~1:1.73` aspect ratio** (no destructive `2:3` crop that would clip Pamela Colman Smith's bottom titles), encoded as WebP (`q=80–82`) under canonical IDs (`major_00_fool.webp`, `cups_03.webp`, `card_back.webp`), targeting **~4–5 MB** total.
+  - **Starter deck asset pipeline (Approved, 2026-12-27; verified source):** Source the authentic public-domain 1909 *Roses & Lilies* ("Pam A") scans from Wikimedia Commons (`Category:Rider-Waite tarot deck (Roses & Lilies)` — 78 cards + 1909 card back, `~825 × 1430 px`, see [2026-12-27-rws-1909-public-domain-sources.md](research/2026-12-27-rws-1909-public-domain-sources.md)). Refer to the deck as **Waite–Smith 1909** (avoiding the trademarked *"Rider-Waite"* name and 1971 recolored editions). Process images via `tooling/fetch-waite-smith-1909.py` using `cwebp` (`libwebp`), resizing to `height = 900 px` while **preserving the authentic `~1:1.73` aspect ratio** (no destructive `2:3` crop that would clip Pamela Colman Smith's bottom titles), encoded as WebP (`q=80–82`) under canonical IDs (`major_00_fool.webp`, `cups_03.webp`, `card_back.webp`) in `apps/web/public/decks/waite-smith-1909/`, targeting **~4–5 MB** total.
   - **Card systems (Approved, 2026-12-28).** `deck.system` is `waite`, `marseille`, `thoth`, `lenormand`, or `oracle` (`FR-08.1`). The three tarot systems share the 78 card IDs. An ID names the archetype and not the printed number: `major_08_strength` is VIII in Waite–Smith and XI in the other two, and `wands_14` is the Waite–Smith King and the Thoth Knight. Names, numerals, order, and references come from the dataset of the system. Lenormand cards have IDs like `lenormand_01_rider`. Oracle cards are extra cards of their deck.
   - **Built-in decks (Approved, 2026-12-28; source: [public-domain decks report](research/2026-12-28-public-domain-decks-and-card-systems.md)).** `LIBRARY_DECKS` in `packages/domain` lists Waite–Smith 1909, Jean Dodal, and Petit Lenormand `(proposed)` in the same `Deck` shape as the user's decks. They have no database record. `tooling/fetch-bnf-decks.py` downloads the scans, trims the edge of the scan, brings the cards of a deck to one size (`900 px` high, WebP), and writes them to `apps/web/public/decks/<deckId>/`.
   - **Offline built-in decks (Approved, 2026-12-28).** Only Waite–Smith is precached with the app. The other two are cached at runtime. The app fetches a whole deck when the user chooses it, so it works offline from then on (`Q-01`).
@@ -72,7 +72,7 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 - **`TS-05` Split backup scopes and Obsidian Markdown export (Approved, 2026-12-27).**
   - To avoid iOS Safari WebView out-of-memory crashes when multiple custom decks (~30+ MB) are present, split backup into two explicit scopes (`FR-06.4`):
     1. **Fast Journal Backup (`<1 MB`):** `data.json` (schema-versioned entries, outcomes, Anchor pins, personal meanings, symbol annotations, Feeling Shelves, deck metadata) plus optional `.md` notes formatted for Obsidian (`X-04`). Default target for the gentle monthly backup reminder.
-    2. **Full Media Archive:** structured data plus local custom deck images and physical card photos, assembled using low-memory streaming zip packaging (such as **`fflate`** `(proposed)` instead of buffering an entire multi-deck `JSZip` archive in RAM) or per-deck media bundles.
+    2. **Full Media Archive:** structured data plus local custom deck images and physical card photos, assembled using low-memory streaming zip packaging (`fflate`, `TS-06`) instead of buffering an entire multi-deck archive in RAM.
   - Track the last backup timestamp locally to power the monthly reminder.
   - The fast backup carries Comics, shelves, pins, and custom symbols. Each new list or field has a default in the schema, so `schemaVersion` stays `1` and older archives restore without conversion.
   - **Archive layout (Approved, 2026-12-28):** the full archive has the layout of the fast one plus `decks/<deckId>/<cardId>.<type>`. Photos are read from the database and written to the zip one at a time with `fflate`. `lastBackupAt` and `lastMediaBackupAt` are separate. Restore drops links to photos that neither the file nor the device has.
@@ -121,6 +121,7 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 ## 6. Security and operations
 
 - Public repository hygiene, local-only data boundary, and vulnerability reporting: [SECURITY.md](../SECURITY.md).
+- Operational runbooks: [Local setup guide](guides/local-setup.md) and [Deployment guide](guides/deploy.md).
 - **iOS Safari storage eviction protection (Approved, 2026-12-27):** Because v1 is local-first with no mandatory cloud backend, protect on-device IndexedDB data through three layers:
   1. Request persistent storage at app startup via `navigator.storage.persist()`.
   2. Detect installed mode (`window.matchMedia("(display-mode: standalone)").matches` / `navigator.standalone`) and show the gentle Home Screen install prompt (`FR-06.8`) **only when running outside standalone mode** — especially when the user imports their first custom deck.
@@ -143,3 +144,4 @@ This document is the source of truth for Tarot Learn's platform constraints, arc
 | 2026-12-28 | Documented database version 3 in `TS-03`. Approved cropping and compression in one canvas step, the JPEG fallback, and card detection in `TS-04`, and the full archive layout in `TS-05`. Removed `browser-image-compression`. |
 | 2026-12-28 | Added approved progressive custom-deck card slot storage (`FR-06.9`) and pure `packages/domain` deterministic Comic structure engine (`FR-04.5`) to `TS-04`. |
 | 2026-12-28 | Documented card systems, built-in decks and their offline cache, mixed decks (`TS-04`), database version 4 (`TS-03`), and references by system (`TS-07`). |
+| 2026-12-28 | Renamed document header from working title Tarot Learn to Star Tarot, aligned starter deck pipeline note with `tooling/fetch-waite-smith-1909.py` (`cwebp`), aligned `TS-05` with approved `fflate` (`TS-06`), and linked operational guides in Section 6. |

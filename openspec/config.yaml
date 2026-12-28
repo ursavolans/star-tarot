@@ -4,18 +4,20 @@ skillsScope: project
 # Keep this file short: point to authoritative docs instead of duplicating them.
 # Quote any rule containing ": " so YAML parses it as a plain string.
 context: |
-  Tarot Learn: local-first, bilingual (RU/EN) mobile-first Tarot learning and reflection PWA (Capacitor-ready).
-  AGENTS.md defines the working rules.
+  Star Tarot: local-first, bilingual (RU/EN) mobile-first Tarot and card-deck journaling PWA (Capacitor-ready).
+  AGENTS.md defines the working rules and the public vs. local-only boundary.
   Authoritative documents in docs/:
   - docs/product-spec.md (FR-, X-, Q-, AC- IDs: purpose, pedagogy, scope, acceptance)
   - docs/design-spec.md (DS- IDs: Option B IA Desk/Echo/Atlas + Console, screens, Alice/Golos/PT Mono, voice)
   - docs/tech-spec.md (TS- IDs: Bun workspace packages/domain + packages/ui + apps/web, Vite, React 19,
     TanStack Router, Tailwind v4, Base UI, Zod 4, Dexie IndexedDB, minisearch, fflate, vite-plugin-pwa)
+  - docs/guides/ (enduring operational guides: local-setup.md, deploy.md)
   Read only the sections touched by the change, cite their IDs, and never contradict them.
   A decision requires the owner's explicit confirmation with a date. Mark unapproved values
   `(proposed)` and ask open product or design questions in the issue before coding.
   Write clear, concise English. Keep all examples synthetic and public-safe: never include personal data,
-  secrets, copyrighted references, or local filesystem paths in specs or changes.
+  real deployment domains/IPs, secrets, copyrighted references, local-only paths (`local/`, `docs/drafts/`,
+  `docs/references/`), or local filesystem paths in specs or changes.
 
 rules:
   proposal:
@@ -29,7 +31,7 @@ rules:
     - Start every new capability file with a concise `## Purpose` section (at least 50 characters).
     - Keep one behavior per requirement, cite the originating `docs/` rule ID, and avoid raw visual sizes or colors.
   tasks:
-    - Include automated test coverage for every requirement scenario once the codebase exists.
+    - Include automated test coverage for every requirement scenario.
     - Include updating every `docs/` section named in the proposal.
     - Mark every tracked task `- [x]` before archiving.
 
