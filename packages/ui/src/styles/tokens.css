@@ -14,37 +14,82 @@
   --surface-subtle: #efe9dd;
   --surface-mat: #faf8f3;
   --surface-nav: rgba(246, 242, 234, 0.94);
-  --surface-stage-start: #27203b;
-  --surface-stage-mid: #342b52;
-  --surface-stage-end: #45355d;
-  --surface-stage-ink: #f6f2ea;
-  --surface-stage-muted: rgba(246, 242, 234, 0.74);
+  --surface-mount: #fbf9f5;
+  --segment-track: #efe9dd;
+  --segment-thumb: #fdfcf9;
 
   --ink-primary: #221e2a;
-  --ink-secondary: #635d70;
-  --ink-muted: #958ea3;
+  --ink-secondary: #514a5d;
+  --ink-muted: #6f687c;
   --ink-on-accent: #f6f2ea;
 
   --accent-primary: #2b2442;
   --accent-gold: #c89b4b;
-  --accent-gold-surface: rgba(200, 155, 75, 0.16);
-  --accent-gold-ink: #7a591f;
-  --accent-terra: #b96b52;
+  --accent-gold-surface: rgba(200, 155, 75, 0.18);
+  --accent-gold-ink: #74531a;
+
+  /* Faded film sky behind the top of every screen (DS-18). Light stays decorative:
+   * text never sits on the prism, and all ink pairs keep 4.5:1 or better. */
+  --sky-top: #b3c1d1;
+  --sky-gradient: linear-gradient(
+    178deg,
+    #b3c1d1 0%,
+    #bfbbcf 32%,
+    #d9bfc6 60%,
+    #ecd6c3 82%,
+    #f6f2ea 100%
+  );
+  --sky-leak:
+    radial-gradient(58% 34% at 104% 62%, rgba(240, 142, 104, 0.3), transparent 72%),
+    radial-gradient(46% 26% at -6% 82%, rgba(244, 184, 120, 0.4), transparent 74%);
+  --sky-grain-opacity: 0.6;
+  --sky-star: #ffffff;
+  --sky-star-glow: rgba(255, 255, 255, 0.85);
+  --prism-opacity: 0.6;
 
   /* Signature personal-thought lavender capsule (DS-06, DS-11) */
   --capsule-lav-bg: #ece7fa;
   --capsule-lav-border: rgba(114, 93, 189, 0.24);
   --capsule-lav-ink: #3e3168;
   --capsule-lav-chip: rgba(255, 255, 255, 0.62);
+  --capsule-lav-placeholder: #6a5c96;
 
   --border-hairline: rgba(34, 30, 42, 0.1);
   --border-dashed: rgba(34, 30, 42, 0.18);
-  --shadow-card: 0 12px 26px rgba(18, 12, 30, 0.22);
+  --shadow-card: 0 1px 2px rgba(18, 12, 30, 0.2), 0 8px 18px rgba(18, 12, 30, 0.16);
+  --shadow-mount: 0 1px 1px rgba(60, 36, 48, 0.08), 0 18px 40px rgba(60, 36, 48, 0.16);
+  --mount-bevel: rgba(34, 30, 42, 0.16);
+  /* Pins sit on any artwork, so a light line always carries a dark edge. */
+  --pin-line: #ffffff;
+  --pin-edge: rgba(24, 18, 36, 0.75);
+  --pin-fill: rgba(24, 18, 36, 0.32);
+  --photo-shade: rgba(24, 18, 36, 0.55);
   --shadow-sheet: 0 -8px 30px rgba(24, 18, 38, 0.2);
   --backdrop-dim: rgba(24, 18, 38, 0.36);
 
+  /* Shared light materials (DS-18) */
+  --sky-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.6 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --prism-band: radial-gradient(
+    closest-side,
+    transparent 92.5%,
+    rgba(255, 104, 112, 0.55) 94%,
+    rgba(255, 190, 104, 0.7) 95.5%,
+    rgba(252, 246, 206, 0.8) 96.8%,
+    rgba(132, 214, 196, 0.6) 98%,
+    rgba(112, 160, 250, 0.5) 99%,
+    transparent 100%
+  );
+  --glint-sweep: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 214, 190, 0.35) 45%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(196, 220, 255, 0.35) 55%,
+    transparent 62%
+  );
+
   --app-max-width: 430px;
-  --radius-card: 10px;
+  --radius-card: 7px;
   --radius-mat: 22px;
   --radius-capsule: 18px;
   --radius-control: 14px;
@@ -52,35 +97,52 @@
 }
 
 [data-theme="cosmos"] {
-  --surface-canvas: #171323;
-  --surface-subtle: #231d35;
-  --surface-mat: #201a31;
-  --surface-nav: rgba(23, 19, 35, 0.94);
-  --surface-stage-start: #231c38;
-  --surface-stage-mid: #2f254b;
-  --surface-stage-end: #3d2e5c;
-  --surface-stage-ink: #f5f0e6;
-  --surface-stage-muted: rgba(245, 240, 230, 0.72);
+  --surface-canvas: #12131f;
+  --surface-subtle: #212337;
+  --surface-mat: #1a1c2c;
+  --surface-nav: rgba(18, 19, 31, 0.94);
+  --surface-mount: #242740;
+  --segment-track: rgba(0, 0, 0, 0.3);
+  --segment-thumb: #34385a;
 
   --ink-primary: #f5f0e6;
   --ink-secondary: #c7c0d6;
-  --ink-muted: #8f87a6;
-  --ink-on-accent: #171323;
+  --ink-muted: #a09db8;
+  --ink-on-accent: #12131f;
 
   --accent-primary: #e7cf9b;
   --accent-gold: #e7cf9b;
   --accent-gold-surface: rgba(231, 207, 155, 0.16);
   --accent-gold-ink: #e7cf9b;
-  --accent-terra: #e2957a;
+
+  --sky-top: #0c1326;
+  --sky-gradient: linear-gradient(
+    178deg,
+    #0c1326 0%,
+    #17213f 34%,
+    #3b2f57 62%,
+    #6d4157 80%,
+    #12131f 100%
+  );
+  --sky-leak:
+    radial-gradient(60% 30% at 106% 76%, rgba(255, 132, 88, 0.42), transparent 72%),
+    radial-gradient(44% 24% at -8% 88%, rgba(255, 170, 110, 0.3), transparent 74%);
+  --sky-grain-opacity: 0.5;
+  --sky-star: #fff3dc;
+  --sky-star-glow: rgba(255, 226, 178, 0.75);
+  --prism-opacity: 0.75;
 
   --capsule-lav-bg: rgba(169, 149, 235, 0.16);
   --capsule-lav-border: rgba(186, 169, 242, 0.28);
   --capsule-lav-ink: #e4dcf9;
   --capsule-lav-chip: rgba(255, 255, 255, 0.1);
+  --capsule-lav-placeholder: #b3a8d4;
 
   --border-hairline: rgba(245, 240, 230, 0.12);
   --border-dashed: rgba(245, 240, 230, 0.22);
-  --shadow-card: 0 14px 30px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 18px rgba(0, 0, 0, 0.4);
+  --shadow-mount: 0 1px 1px rgba(0, 0, 0, 0.4), 0 20px 44px rgba(0, 0, 0, 0.5);
+  --mount-bevel: rgba(245, 240, 230, 0.2);
   --shadow-sheet: 0 -10px 34px rgba(0, 0, 0, 0.5);
   --backdrop-dim: rgba(6, 4, 14, 0.62);
 }

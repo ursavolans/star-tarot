@@ -1,49 +1,65 @@
-import type { ReactNode } from "react";
+import { Drawer } from "@base-ui/react/drawer";
 import { X } from "lucide-react";
+import type { ReactNode, RefObject } from "react";
+import { IconButton } from "./controls.tsx";
+import { UndoBar } from "./UndoBar.tsx";
 
 interface BottomSheetProps {
   open: boolean;
   title: string;
+  closeLabel: string;
   onClose: () => void;
+  /** Keeps the height stable while the content changes, for example search results. */
+  full?: boolean;
+  initialFocus?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }
 
-export function BottomSheet({ open, title, onClose, children }: BottomSheetProps) {
-  if (!open) return null;
-
+export function BottomSheet({
+  open,
+  title,
+  closeLabel,
+  onClose,
+  full = false,
+  initialFocus,
+  children,
+}: BottomSheetProps) {
   return (
-    <div
-      className="sheet-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
+    <Drawer.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
       }}
     >
-      <div className="sheet-panel">
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <span
-            className="font-mono-meta text-[11px] uppercase tracking-wider"
-            style={{ color: "var(--ink-secondary)" }}
-          >
-            {title}
-          </span>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="flex h-7 w-7 items-center justify-center rounded-full"
-            style={{
-              background: "var(--surface-subtle)",
-              color: "var(--ink-secondary)",
-            }}
-          >
-            <X size={14} />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
+      <Drawer.VirtualKeyboardProvider>
+        <Drawer.Portal>
+          <Drawer.Backdrop className="sheet-backdrop" />
+          <Drawer.Viewport className="sheet-viewport">
+            <Drawer.Popup
+              className={`sheet-panel ${full ? "is-full" : ""}`}
+              initialFocus={initialFocus}
+            >
+              <div className="shrink-0 px-5 pt-2.5">
+                <div className="mx-auto h-1 w-9 rounded-full bg-rule" />
+                <div className="flex min-h-14 items-center justify-between gap-3">
+                  <Drawer.Title className="font-display text-[22px] leading-tight">
+                    {title}
+                  </Drawer.Title>
+                  <Drawer.Close
+                    render={
+                      <IconButton label={closeLabel} className="-mr-2">
+                        <X size={20} />
+                      </IconButton>
+                    }
+                  />
+                </div>
+              </div>
+              <Drawer.Content className="sheet-body">{children}</Drawer.Content>
+              <UndoBar />
+            </Drawer.Popup>
+          </Drawer.Viewport>
+        </Drawer.Portal>
+      </Drawer.VirtualKeyboardProvider>
+    </Drawer.Root>
   );
 }

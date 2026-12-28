@@ -30,6 +30,15 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,woff2,webp}"],
+        // Only the starter deck is installed with the app. Others come when they are used.
+        globIgnores: ["decks/!(waite-smith-1909)/**"],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith("/decks/"),
+            handler: "CacheFirst",
+            options: { cacheName: "decks", cacheableResponse: { statuses: [200] } },
+          },
+        ],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
       },
     }),

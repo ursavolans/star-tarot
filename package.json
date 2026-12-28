@@ -15,7 +15,7 @@
     "lint": "bun --bun oxlint",
     "lint:fix": "bun --bun oxlint --fix",
     "typecheck": "bun run --filter '*' typecheck",
-    "test": "bun test packages/domain/src",
+    "test": "bun test packages/domain/src packages/ui/src",
     "check:repo": "python3 tooling/check-repo.py",
     "check:specs": "python3 tooling/check-repo.py --openspec",
     "check:specs:ci": "python3 tooling/check-repo.py --openspec --require-archived",

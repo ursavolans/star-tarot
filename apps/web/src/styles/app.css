@@ -2,109 +2,563 @@
 @import "@tarot-learn/ui/fonts.css";
 @import "@tarot-learn/ui/tokens.css";
 
-* {
-  box-sizing: border-box;
+/* Semantic tokens as Tailwind utilities: `bg-mat`, `text-ink-muted`, `font-display`. */
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-canvas: var(--surface-canvas);
+  --color-subtle: var(--surface-subtle);
+  --color-mat: var(--surface-mat);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent-primary);
+  --color-on-accent: var(--ink-on-accent);
+  --color-gold: var(--accent-gold);
+  --color-gold-ink: var(--accent-gold-ink);
+  --color-gold-surface: var(--accent-gold-surface);
+  --color-lav: var(--capsule-lav-bg);
+  --color-lav-ink: var(--capsule-lav-ink);
+  --color-lav-chip: var(--capsule-lav-chip);
+  --color-lav-border: var(--capsule-lav-border);
+  --color-lav-placeholder: var(--capsule-lav-placeholder);
+  --color-hairline: var(--border-hairline);
+  --color-rule: var(--border-dashed);
+  --color-segment-track: var(--segment-track);
+  --color-segment-thumb: var(--segment-thumb);
+
+  --radius-control: var(--radius-control);
+  --radius-control-inner: max(0px, calc(var(--radius-control) - 3px));
+  --radius-capsule: var(--radius-capsule);
+  --radius-capsule-inner: max(0px, calc(var(--radius-capsule) - 6px));
+  --radius-pill: var(--radius-pill);
+  --radius-thumb: max(0px, calc(var(--radius-card) - 2px));
 }
 
-html,
-body,
-#root {
-  min-height: 100%;
-  margin: 0;
-  padding: 0;
-  background: var(--surface-canvas);
-  color: var(--ink-primary);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html {
+    background: var(--surface-canvas);
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  /* 16px keeps iOS Safari from zooming into a focused field. */
+  input,
+  textarea {
+    font-size: 16px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
 }
 
-input,
-textarea {
-  font-size: 16px;
+/* Component classes live in a layer so Tailwind utilities can still override them. */
+@layer components {
+  .app-shell {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    max-width: var(--app-max-width);
+    margin: 0 auto;
+    background: var(--surface-canvas);
+  }
+
+  /* ---------- Film sky (DS-18) ---------- */
+  .sky {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 250px;
+    pointer-events: none;
+  }
+
+  .sky.is-tall {
+    height: min(500px, 59dvh);
+  }
+
+  /* Full-bleed on wide screens, while the stars stay inside the column. */
+  .sky-film {
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    background: var(--sky-leak), var(--sky-gradient);
+    mask-image: linear-gradient(#000 30%, transparent);
+  }
+
+  .is-tall .sky-film {
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
+
+  .sky-film::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--sky-grain);
+    opacity: var(--sky-grain-opacity);
+    mix-blend-mode: overlay;
+  }
+
+  .star {
+    position: absolute;
+    fill: var(--sky-star);
+    filter: drop-shadow(0 0 5px var(--sky-star-glow));
+  }
+
+  .prism {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: var(--prism-band);
+    filter: blur(1.5px);
+    opacity: var(--prism-opacity);
+    mask-image: conic-gradient(from 10deg, transparent, #000 55deg, #000 85deg, transparent 150deg);
+  }
+
+  .prism.is-quiet {
+    opacity: calc(var(--prism-opacity) * 0.6);
+  }
+
+  /* ---------- Surfaces ---------- */
+  .card-scan {
+    display: block;
+    overflow: hidden;
+  }
+
+  .card-scan img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-scan.is-starter img {
+    transform: scale(1.028);
+  }
+
+  .card-art {
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .lavender-capsule {
+    background: var(--capsule-lav-bg);
+    border: 1px solid var(--capsule-lav-border);
+    color: var(--capsule-lav-ink);
+    border-radius: var(--radius-capsule);
+  }
+
+  /* Passe-partout: a mat board that hugs the artwork, with a cut bevel (DS-02). */
+  .mount {
+    padding: 16px;
+    background: var(--surface-mount);
+    border-radius: calc(var(--radius-card) + 7px);
+    box-shadow: var(--shadow-mount);
+  }
+
+  .mount-window {
+    position: relative;
+    border-radius: calc(var(--radius-card) + 3px);
+    padding: 3px;
+    box-shadow: 0 0 0 1px var(--mount-bevel);
+  }
+
+  /* ---------- Card up close, pins, and loupe fragments (DS-07) ---------- */
+  .close-up {
+    position: relative;
+    width: fit-content;
+  }
+
+  .close-up > img {
+    display: block;
+    height: min(50dvh, 520px);
+    width: auto;
+    border-radius: var(--radius-card);
+  }
+
+  .close-up.is-reversed {
+    transform: rotate(180deg);
+  }
+
+  /* 44 px target around a small mark, so the artwork stays visible. */
+  .pin {
+    position: absolute;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    margin: -22px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .pin::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--pin-line);
+    background: var(--pin-fill);
+    box-shadow: 0 0 0 1.5px var(--pin-edge);
+  }
+
+  .pin[aria-pressed="true"]::before {
+    opacity: 0;
+  }
+
+  .pin-ring {
+    position: absolute;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2.5px solid var(--pin-line);
+    box-shadow:
+      0 0 0 1.5px var(--pin-edge),
+      inset 0 0 0 1.5px var(--pin-edge);
+    pointer-events: none;
+  }
+
+  /* ---------- Photo of a card under its frame (FR-06.9) ---------- */
+  .photo-stage {
+    position: relative;
+    container-type: size;
+    height: 48dvh;
+    overflow: hidden;
+    border-radius: var(--radius-control);
+    background: var(--surface-subtle);
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .photo-stage > * {
+    --frame-unit: min(calc(90cqh / var(--frame-ratio)), 90cqw);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+  }
+
+  .photo-stage img {
+    max-width: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  /* The shade around the frame shows what will be cut off. */
+  .photo-frame {
+    width: var(--frame-unit);
+    height: calc(var(--frame-unit) * var(--frame-ratio));
+    transform: translate(-50%, -50%);
+    border-radius: var(--radius-card);
+    border: 2px solid var(--pin-line);
+    box-shadow: 0 0 0 100vmax var(--photo-shade);
+    pointer-events: none;
+  }
+
+  .zoom {
+    accent-color: var(--accent-primary);
+  }
+
+  .loupe-crop {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--surface-subtle);
+  }
+
+  .loupe-crop img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: none;
+  }
+
+  /* ---------- Card turn: plays once, only for a card drawn in the app ---------- */
+  .card-turn {
+    position: relative;
+    perspective: 1100px;
+  }
+
+  .card-turn-inner {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .card-turn-inner > * {
+    backface-visibility: hidden;
+  }
+
+  .card-turn-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card-face.is-reversed {
+    transform: rotate(180deg);
+  }
+
+  .card-turn.is-turning .card-turn-inner {
+    animation: card-turn 820ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+
+  .card-glint {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .card-glint::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--glint-sweep);
+    transform: translateX(-110%);
+    animation: glint 900ms 620ms ease-out forwards;
+  }
+
+  /* ---------- The deck on an empty Desk ---------- */
+  .deck-stage {
+    position: relative;
+    display: flex;
+    min-height: 160px;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    margin-block: 20px;
+  }
+
+  .deck {
+    position: relative;
+    display: block;
+    height: min(250px, 29dvh);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .deck .card-scan {
+    height: 100%;
+  }
+
+  .deck:has(.card-scan.is-starter) {
+    aspect-ratio: 464 / 800;
+    min-width: 0;
+  }
+
+  .deck .card-scan.is-starter {
+    width: 100%;
+  }
+
+  .comic-back {
+    width: 28%;
+    max-width: 104px;
+  }
+
+  /* On a short screen the pile gives its room to the buttons, so they need no scrolling. */
+  @media (max-height: 700px) {
+    .deck-stage {
+      min-height: 0;
+      margin-block: 12px 10px;
+    }
+
+    .deck {
+      height: clamp(96px, calc(100dvh - 490px), 29dvh);
+    }
+
+    .comic-back {
+      max-width: clamp(56px, calc((100dvh - 524px) / 1.71), 104px);
+    }
+  }
+
+  .deck .card-scan:not(:last-of-type) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .deck .card-scan:nth-of-type(1) {
+    transform: rotate(-5deg) translate(-5px, 3px);
+  }
+
+  .deck .card-scan:nth-of-type(2) {
+    transform: rotate(3deg) translate(4px, 2px);
+  }
+
+  .deck .card-scan:nth-of-type(3) {
+    position: relative;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .deck:active .card-scan:nth-of-type(3) {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+
+  @media (hover: hover) {
+    .deck:hover .card-scan:nth-of-type(3) {
+      transform: translateY(-6px);
+    }
+  }
+
+  /* A small copy of the card sits next to the field while writing, because the
+   * phone keyboard pushes the artwork off screen. */
+  .thought-card {
+    width: 0;
+    opacity: 0;
+    transition:
+      width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease-out;
+  }
+
+  .thought:has(textarea:focus) .thought-card {
+    width: 62px;
+    opacity: 1;
+  }
+
+  /* ---------- Navigation ---------- */
+  .bottom-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    background: var(--surface-nav);
+    border-top: 1px solid var(--border-hairline);
+    backdrop-filter: blur(12px);
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  /* ---------- Bottom sheet (Base UI Drawer) ---------- */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    min-height: 100dvh;
+    background: var(--backdrop-dim);
+    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    transition: opacity 320ms ease-out;
+  }
+
+  .sheet-backdrop[data-starting-style],
+  .sheet-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+
+  .sheet-viewport {
+    position: fixed;
+    inset: 0;
+    z-index: 41;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .sheet-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--app-max-width);
+    max-height: 88dvh;
+    background: var(--surface-mat);
+    color: var(--ink-primary);
+    border-radius: var(--radius-mat) var(--radius-mat) 0 0;
+    box-shadow: var(--shadow-sheet);
+    outline: none;
+    transform: translateY(var(--drawer-swipe-movement-y, 0));
+    transition: transform 360ms cubic-bezier(0.32, 0.72, 0, 1);
+    will-change: transform;
+  }
+
+  .sheet-panel.is-full {
+    height: 88dvh;
+  }
+
+  .sheet-panel[data-starting-style],
+  .sheet-panel[data-ending-style] {
+    transform: translateY(100%);
+  }
+
+  .sheet-backdrop[data-swiping],
+  .sheet-panel[data-swiping] {
+    transition-duration: 0ms;
+  }
+
+  .sheet-body {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    --sheet-end: max(24px, env(safe-area-inset-bottom));
+    padding: 0 20px var(--sheet-end);
+  }
+
+  /* An action that stays in reach while the content scrolls behind it. */
+  .sheet-footer {
+    position: sticky;
+    bottom: calc(-1 * var(--sheet-end));
+    margin-bottom: calc(-1 * var(--sheet-end));
+    padding-block: 8px var(--sheet-end);
+    background: var(--color-mat);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-.app-shell {
-  min-height: 100dvh;
-  max-width: var(--app-max-width);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  background: var(--surface-canvas);
-  position: relative;
+@keyframes card-turn {
+  from {
+    transform: translateY(-14px) rotateY(180deg) scale(0.9);
+  }
+  to {
+    transform: none;
+  }
 }
 
-.font-display {
-  font-family: var(--font-display);
+@keyframes glint {
+  to {
+    transform: translateX(110%);
+  }
 }
 
-.font-mono-meta {
-  font-family: var(--font-mono);
-}
-
-.passe-partout {
-  background: var(--surface-mat);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-mat);
-}
-
-.lavender-capsule {
-  background: var(--capsule-lav-bg);
-  border: 1px solid var(--capsule-lav-border);
-  color: var(--capsule-lav-ink);
-  border-radius: var(--radius-capsule);
-}
-
-.card-art-img {
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.card-art-img.is-reversed {
-  transform: rotate(180deg);
-}
-
-.cosmic-stage {
-  background: linear-gradient(
-    166deg,
-    var(--surface-stage-start) 0%,
-    var(--surface-stage-mid) 56%,
-    var(--surface-stage-end) 100%
-  );
-  color: var(--surface-stage-ink);
-  border-radius: var(--radius-mat);
-}
-
-.bottom-nav {
-  position: sticky;
-  bottom: 0;
-  z-index: 20;
-  background: var(--surface-nav);
-  border-top: 1px solid var(--border-hairline);
-  backdrop-filter: blur(12px);
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
-}
-
-.sheet-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  background: var(--backdrop-dim);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 10px;
-}
-
-.sheet-panel {
-  width: 100%;
-  max-width: var(--app-max-width);
-  max-height: 85dvh;
-  overflow-y: auto;
-  background: var(--surface-mat);
-  color: var(--ink-primary);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-mat);
-  box-shadow: var(--shadow-sheet);
-  padding: 16px 16px max(18px, env(safe-area-inset-bottom));
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
 }

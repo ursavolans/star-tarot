@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Status | Working baseline v0.3 (Option B IA & 3-role typography approved; theme palette and secondary flow review pending) |
-| Updated | 2026-12-27 |
+| Updated | 2026-12-28 |
 | Companion documents | [Product spec](product-spec.md) · [Tech spec](tech-spec.md) · [Research](research/README.md) |
 | Change history | [Change log](#6-change-log) |
 
@@ -19,6 +19,14 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 
 - **`DS-01` Aesthetic direction ("high cosmos × cozy everyday life").** Lo-fi cosmic camp blended with analog film magic and gentle self-irony. The interface feels intimate, calm, tactile, and alive — avoiding both solemn esoteric kitsch and sterile App Store templates.
 - **`DS-02` Passe-partout frame around the card.** The interface acts as a quiet archival mount and study lab around external card artwork. Card art is presented cleanly by default without permanent text overlays, badges, or heavy nested card-in-card containers.
+- **`DS-18` Film sky as one replaceable layer *(proposed, 2026-12-28)*.** The lo-fi cosmic mood of `DS-01` comes from a single background layer: a faded film gradient, grain, a few four-point glints, and a thin prism arc behind the card.
+  - The layer carries no information. Glints stay clear of text, and text over the sky keeps the `Q-03` contrast. Another art direction can replace it without changing screens.
+  - It is tall on the empty Desk and short everywhere else. It fades out before the writing area.
+  - Nothing in it moves. Motion belongs to the card: one turn with a glint after an in-app draw, and none when the system asks for reduced motion.
+- **`DS-19` What every visual language keeps *(proposed, 2026-12-28)*.** The art direction is still open (`DS-01`, `DS-18`). A new direction may change the look, but not the way the app is used.
+  - **May change:** colors, fonts, corner radii, shadows, surfaces, the prism, and the whole sky layer. These live in `packages/ui/src/styles/tokens.css` and `Sky.tsx`. Screens hold no raw colors or radii.
+  - **Must stay:** clean card artwork (`X-01`), the order question → card → thought → outcome, the place of every action, and the `Q-03` targets.
+  - **How it is checked:** every theme block in `tokens.css` must give at least `4.5:1` for each text and surface pair. A unit test in `packages/ui` reads the file and fails otherwise. Text over a decorated background is measured on rendered screenshots.
 - **`DS-03` Anti-overload and context-sensitive camp intensity.** Daily reading and study screens remain sparse and breathable so attention stays on the artwork and the user's own thought. Playful camp and self-irony are calibrated carefully so humor never clashes with a heavy or vulnerable day:
   - everyday writing and reflection surfaces stay warm, calm, and observant;
   - personal humor lives primarily in user-named Feeling Shelves and rotating subtle micro-copy on deliberate peaks (**Empty Desk** before drawing, capped **Echo Flash** milestones, and optional **Shareable spread collages** pending `D6`).
@@ -30,47 +38,60 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
     1. **Desk (`Стол`)** — *Orbit 1 (now):* quiet entry canvas, `Card of the Day | Comic` mode switcher, active Card Dossier resting on the desk until replaced, and capped Echo Flash on repeats (`FR-01`, `FR-02.3`, `FR-04`).
     2. **Echo (`Эхо`)** — *Orbit 1–2 (time & memory):* active pattern strip (including cold-start suit/number echoes and entries open for a later outcome), quick filter pills, and month-collapsed chronological timeline of all draws and Comics (`FR-02`).
     3. **Atlas (`Атлас`)** — *Orbit 2 (personal wiki):* top switcher `Shelves | Symbols | All 78`, unified RU/EN/indie search, and Card Portrait view (`FR-03`, `FR-05`, `FR-06.7`).
-  - **Header action — Console (*Orbit 3, rare setup*):** quiet top-right sliders icon opening Console (deck manager, batch import & presets, RU/EN Deck Name Translator, 79+ extra cards, *Use reversed cards* toggle, RU/EN language switcher, fast/full backups — `FR-01.5`, `FR-06`). Never occupies a bottom tab slot.
+  - **Header action — Console (*Orbit 3, rare setup*):** quiet top-right sliders icon opening Console (deck manager, batch import & presets, RU/EN Deck Name Translator, 79+ extra cards, *Use reversed cards* and *Mix decks* toggles, RU/EN language switcher, fast/full backups — `FR-01.5`, `FR-06`, `FR-08.2`). Never occupies a bottom tab slot.
 
 ## 3. Key screens, states, and flows
+
+### Surfaces hidden until they work *(proposed, 2026-12-28)*
+
+The interface does not show a control before it works, and it never opens a "coming soon" note. Comic, Shelves, Symbols, the detail layer, and custom decks with photos, names, import, and the full archive (`DS-20`) work, so they are visible. Collage export (`FR-07`) stays hidden for now.
 
 ### `DS-05` Desk — Empty state (before drawing or logging)
 
 - Calm entry stage with space for light cosmic-camp atmosphere and gentle self-irony (`DS-03`).
-- Presents a one-line anchor question input, compact focus lens chips (such as *Resource*, *Choice*, *Advice*, *Action*), and two clear actions: **Log from table** (2-second fuzzy search, optional photo, `FR-01.2`) and **Draw a card** (from the active deck).
+- Presents a one-line anchor question input (with an opt-in quiet `? Reframe` helper that surfaces active question templates matching the selected lens, `FR-01.1`), compact focus lens chips (such as *Resource*, *Choice*, *Advice*, *Action*), and two clear actions: **Log from table** (2-second fuzzy search, optional photo, `FR-01.2`) and **Draw a card** (from the active deck).
+- `(proposed, 2026-12-28)` No lens is preselected. Tapping the deck itself also draws a card. A half-typed question survives switching tabs.
+- `(proposed, 2026-12-28)` The `Card of the Day | Comic` switcher and `+ New` sit in the header on both Desk practices. The Desk tab returns to the practice used last.
 
 ### `DS-06` Desk — Card Dossier (Card of the Day)
 
-- **Default state:** two-layer card header (`DS-13`), unobstructed card artwork framed in passe-partout space (`DS-02`, `X-01`), anchor question/lens line (when set), clean **lavender capsule** for the user's first thought (`FR-01.3`), and a quiet time-agnostic strip below for recording **Later: how did it play out?** (`FR-01.6`).
-- **On-tap observation prompt:** eye-training prompts stay hidden behind a small `? Prompt` trigger inside the lavender capsule header so the writing area stays clean when the user already knows what to write (`FR-01.3`).
+- **Default state:** two-layer card header (`DS-13`), unobstructed card artwork framed in passe-partout space (`DS-02`, `X-01`), clean **lavender capsule** for the user's first thought with the active anchor question/lens pinned directly above it so interpretation stays tied to the question asked (`FR-01.1`, `FR-01.3`), and a quiet time-agnostic strip below for recording **Later: how did it play out?** (`FR-01.6`).
+- **On-tap observation prompt:** VTS eye-training prompts stay hidden behind a small `? Prompt` trigger inside the lavender capsule header so the writing area stays clean when the user already knows what to write (`FR-01.3`). When a focus lens is set, the quiet field cue aligns with that lens.
 - **Reversed card presentation:** the `↑ Upright` / `↓ Reversed` switch appears only when *Use reversed cards* is enabled in Console (`FR-01.5`); switching to reversed smoothly rotates card artwork 180° inside the passe-partout frame.
 - **Tucked secondary capsules:** four quiet pills below the note strip for opt-in actions:
   - `Detail layer` (toggles visual pins on card art, `DS-07`);
   - `Classical ↗` (opens a mobile bottom sheet with four compact anti-overload blocks — *Essence*, *Keywords*, *Light*, *Shadow* — ordering *Shadow* first when reversed);
   - `Echo` (opens capped Echo Flash / card recurrence view, `DS-08`);
   - `+ To my meanings` (adds a phrase to the user's personal card dictionary).
+- **While writing `(proposed, 2026-12-28)`:** a small copy of the card appears beside the first-thought field, because the phone keyboard pushes the artwork off screen. Fields grow with the text and confirm each save with a quiet *Saved* hint.
+- **Entry controls `(proposed, 2026-12-28)`:** the date of the entry stands under the card name. Below the capsules, one quiet row holds the `★` Anchor toggle and `Edit`, which opens correction and deletion (`FR-01.7`). After a deletion, an undo bar stays above the bottom navigation for `8 s`.
 
 ### `DS-07` Detail Inspector and Symbol Dictionary
 
 - **Pin layer:** symbol pins appear on top of card artwork only when `Detail layer` is activated (`X-01`).
 - **Detail bottom sheet:** tapping a pin opens a bottom sheet with a **circular crop** of the artwork fragment, symbol tags, the user's personal impression, and a direct jump to `Atlas → Symbols` for all cards sharing that symbol (`FR-03.2`, `FR-03.3`).
+- **Close-up sheet `(proposed, 2026-12-28)`:** the detail layer opens as a sheet with a large copy of the card, so the pins never cover the artwork on Desk. Tapping the artwork opens the same sheet without pins, for looking closely. The `Details` pill opens it with pins on.
 - **Simple user pin creation:** tapping a point on any deck's artwork drops a circular loupe with three fixed sizes (`S`, `M`, `L`), tag picker, and one-line impression (`FR-03.4`).
 
 ### `DS-08` Echo Flash and Echo tab
 
-- **Echo Flash (repeat trigger on Desk):** elevates the cosmic-camp tone slightly with a wry recognition headline and a strict cap of **2–3 highest-signal rows** (most recent appearance, pinned `★` Anchor Echo, or same-lens match), showing date, `↑/↓` when reversed mode is on, short takeaway, and *"How it played out"* outcome (`FR-02.3`). Includes a quiet `All N echoes →` link and an optional milestone nudge to distill one phrase into *My meanings* (`FR-02.4`).
-- **Echo tab (chronology & patterns):** top pattern strip surfaces cold-start suit/number echoes, monthly repeats, and draws open for a later outcome; filter capsules narrow by `All`, `★ Anchors`, `With outcome`, `Comics`, and `↓ Reversed`; older months collapse cleanly by default.
+- **Echo Flash (repeat trigger on Desk):** elevates the cosmic-camp tone slightly with a wry recognition headline and a strict cap of **2–3 highest-signal rows** (most recent appearance, pinned `★` Anchor Echo, or same-lens match), showing date, `↑/↓` when reversed mode is on, original anchor question/lens (when set), short takeaway, and *"How it played out"* outcome (`FR-02.3`). Includes a quiet `All N echoes →` link and an optional milestone nudge to distill one phrase into *My meanings* (`FR-02.4`). It opens after the card has turned and never interrupts a user who is already writing `(proposed, 2026-12-28)`.
+- **Echo tab (chronology & patterns):** top pattern strip surfaces cold-start suit/number echoes, monthly repeats, and draws open for a later outcome; filter capsules narrow by `All`, `★ Anchors`, `With outcome`, `Still open`, `Comics`, and `↓ Reversed`; timeline rows keep `Question → Reading → Outcome` readable together (`FR-02.4`); older months collapse cleanly by default. `(proposed, 2026-12-28)` A repeated card in the strip opens its Card Portrait, and the open-outcome pattern applies the `Still open` filter. A suit, element, or number pattern narrows the timeline to the entries it counts. The monthly backup reminder (`FR-06.4`) is a card in this tab with `Download` and `Later`, and never a pop-up.
 
-### `DS-09` Desk — Practice: Comic (2-card warm-up / 3-card triplet)
+### `DS-09` Desk — Practice: Comic (grounded pair/triplet synthesis)
 
 - Accessible directly via the `Card of the Day | Comic` segmented control at the top of **Desk** (`DS-04`).
-- Displays 2 or 3 cards in sequence connected by tappable logical connector chips (`but`, `through`, `so`, etc., `FR-04.1`, `FR-04.2`), a lavender capsule for the single-sentence story summary, and a quiet combination Echo badge (`FR-04.3`, `FR-04.4`).
+- Keeps the anchor question pinned at the top alongside an optional compact pre-draw role preset selector (*Free sequence*, *Situation → Friction → Step*, *Cause → Action → Outcome*, `FR-04.1`).
+- Displays 2 or 3 unobstructed cards in sequence with a tap control to swap adjacent card positions and tappable logical connector chips (`but`, `through`, `therefore`, `despite`, `FR-04.2`).
+- Provides a lavender capsule for the single-sentence story summary with an optional quiet self-check trigger (`? Check`) before saving (`FR-04.3`), a tucked opt-in `Structure` capsule (deterministic Major/Minor anchor weight, elemental chemistry, and suit/number repeats — collapsed by default per `X-01`, `FR-04.5`), a quiet combination Echo badge (`FR-04.4`), and later *"How it played out"* outcome support in Echo (`FR-01.6`).
+- `(proposed, 2026-12-28)` Tapping a connector opens one sheet for the gap between two cards: ready connectors, an own wording, and `Swap`. Tapping a card opens its close-up. `Edit` replaces or turns single cards without losing the story.
 
 ### `DS-10` Atlas — Shelves, Symbols, All 78, and Card Portrait
 
 - Top segmented control switches between **`Shelves`**, **`Symbols`**, and **`All 78`** (with **`Suit series`** view), paired with the unified RU/EN/indie search bar (`FR-05.3`, `FR-06.7`).
 - **Feeling Shelves** render as lightweight thumbnail rows without heavy bordered boxes (`DS-02`; illustrative mood names: *Quiet anchor*, *Delulu again?*, *Main character*, *Fear of change*, *Creative block*, *Stop sign*).
 - **Card Portrait** (opened by tapping any card in Atlas): places the user's distilled *My meanings* and pinned `★` Anchor Echoes at the top, followed by a calm rhythm summary and month-collapsed Echo history, plus entry into `Detail layer` and `Classical ↗`.
+- `(proposed, 2026-12-28)` Choosing a suit in `All 78` shows it as a two-column series with larger art. An empty `Shelves` tab offers the illustrative mood names as one-tap starters. A symbol opens a page of round crops, one per card, and a card may carry a quiet `×N` counter for past draws.
 
 ### `DS-13` Two-layer indie card header
 
@@ -83,7 +104,7 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 - Opens from **Desk** via **Log from table** (`DS-05`).
 - Top instant search field matches simultaneously across classical Russian names, classical English names, and active indie-deck translated titles (`FR-01.2`, `FR-06.7`).
 - Compact result rows display card thumbnail, primary title, bilingual/classical hint, and a subtle status badge (such as recent Echo count or `★` anchor).
-- Camera/gallery photo attachment stays strictly optional behind a lightweight pill (`Photo (opt.)`). One tap selects the card and opens Card Dossier on Desk.
+- One tap selects the card and opens Card Dossier on Desk. The picker has no photo control, so logging stays one tap. In a custom deck, a card without a photo then offers *Add a photo* on its blank card (`DS-20`, `FR-06.9`) (Approved, 2026-12-28).
 
 ### `DS-15` Card Portrait in Atlas *(proposed — pending detailed review)*
 
@@ -94,6 +115,7 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
   3. Pinned **`★` Anchor Echo** card (when present), showing the saved takeaway and *"How it played out"* outcome;
   4. Calm rhythm summary line (`14 times · 3 this month · 4 ↓ · last Dec 27`) and filter capsules (`All`, `★ Anchors`, `With outcome`, `↓ Reversed`);
   5. Month-grouped Echo history with older months collapsed by default.
+- (Approved, 2026-12-28) A row *In other decks* shows the same archetype in every deck where it has a picture. A tap opens that picture in the close-up.
 
 ### `DS-16` Tap-loupe user pin creation *(proposed — pending detailed review)*
 
@@ -101,12 +123,42 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 - Tapping anywhere on the card artwork places a circular loupe at normalized `(x, y)` coordinates with a live cropped circle preview below.
 - Three fixed loupe size buttons (`S`, `M`, `L`) avoid fiddly pinch/drag crop handles on mobile.
 - Compact tag chips (`#lantern`, `#water`, `+ new tag`) and a single-line personal impression input save the pin bound to `(deckId, cardId)` while linking cross-deck via the shared symbol tag.
+- Creation has two steps, so the phone keyboard never covers the artwork: first place and size the loupe, then name the symbol and write the impression.
 
-### `DS-17` Console — Deck Name Translator and Batch Import *(proposed — pending detailed review)*
+### `DS-17` Deck Name Translator and Batch Import *(Approved, 2026-12-28)*
 
-- Lives inside **Console** (*Orbit 3*, top-right sliders icon, `DS-04`), split into two clean views:
-  1. **Deck Name Translator:** deck-level inputs for Suits (English plus Russian nominative and genitive plural, e.g., `Мотыльки` / `Мотыльков`), Court ranks (`Page → Brother` / `Брат`), and individual Major/card overrides, paired with a live preview block showing generated titles (`Брат Мотыльков`, `Тройка Мотыльков`, `≈ Паж Мечей`) before saving (`FR-06.6`).
-  2. **Batch Import (78+):** multi-file picker with filename/order auto-mapping summary (matched standard slots out of 78, auto-WebP size estimate), dedicated extra-card slots (`#79`, `#80`, `+ Add card`, `FR-06.5`), and a single save-to-device action.
+Both views belong to one deck, so they open from its page (`DS-20`). Console (`DS-04`) leads there through its *Deck* row.
+
+- **Deck Name Translator (`FR-06.6`):** inputs for Suits (English, plus Russian nominative and genitive plural, e.g., `Мотыльки` / `Мотыльков`), Court ranks (`Page → Brother` / `Брат`), and Major Arcana. Any single card can also be renamed on its own sheet. Names save while typing. An example from the real deck stands under each field group (`Тройка Мотыльков`, `Паж Мотыльков`), so wrong endings show at once.
+- **Batch Import (`FR-06.3`, `FR-06.5`):** photos are shrunk one by one with visible progress. The review is a grid of photos with the guessed card under each and a count of matched photos. A tap on a photo opens the card picker with that photo in sight; the picker also offers *New card* (an extra card beyond 78), *Card back*, and *Do not add*. When file names say nothing, the app switches to *In order* and offers three suit orders. One action saves everything to the device.
+
+### `DS-20` Custom decks *(Approved, 2026-12-28)*
+
+A deck grows out of the practice, so its controls appear where the deck is used and not only in Console.
+
+- **Deck name as the way in.** The name of the active deck stands under the pile on the empty Desk, under the empty Comic, and in the Atlas header. A tap opens *Which deck today?*: the user's decks with their progress, the built-in decks, and *My own deck*, which asks for the kind of deck (`DS-21`) and a name.
+- **Blank card.** A place without a photo is a card with a dashed edge and its number or rank. On Desk and in the close-up it carries *Add a photo*. It is never an error state, and it never covers the writing field.
+- **Photo frame.** The card sits in a fixed frame and the photo moves under it, so the frame shows exactly what will be saved. The app looks for the card in the photo and straightens it first; the user only corrects. Drag, pinch, twist, a zoom slider, a quarter turn, and arrow keys all work. The first photo sets the shape of the deck: *Tall*, *Wide*, or *Square*.
+- **Deck page** (inside Atlas). Name, progress, *To the Desk*, *Add photos*, *Names*, then all places by suit with a *No photo* filter, the author's extra cards, and the card back. A place opens a sheet with its photo and its name in this deck. The page never asks the user to fill the deck.
+- **Card back.** A deck without a photo of its back gets a neutral drawn back, so it is never mistaken for the starter deck.
+- **Echo across decks.** When a past entry came from another deck, Echo Flash shows a small picture of that card, so two artists can be compared.
+- **Quiet start.** Echo Flash does not open when the user has already tapped something after logging, for example the photo.
+
+### `DS-21` Card systems, oracles, and mixed decks *(Approved, 2026-12-28; details marked proposed are still open)*
+
+One interface serves every kind of deck (`FR-08.1`). A kind changes the words, the numbers, and the order of cards. It never adds a screen.
+
+- **Choosing the kind.** *My own deck* shows five short choices: *Waite–Smith*, *Marseille*, *Thoth*, *Lenormand*, *Oracle*. One line under them says what the choice means. Each deck in the list says how many cards it has, and the scans from the BnF name their source.
+- **Logging an oracle card.** The search field asks for the name on the card. When the name is new, the first row shows it as *New card*. One tap creates the card and puts it on the Desk (`FR-08.3`). The empty Desk of an oracle offers *Log from table* only. *Draw a card* appears after *The whole deck is here* is on.
+- **The author's words.** A card without a classical reference has *Guidebook* in the place of `Classical ↗`. It opens an empty field with a note that the text stays on the device. The user's own first thought always comes first on the screen (`FR-08.4`).
+- **Deck page by kind.** Tarot keeps the four suits. Lenormand is one grid in number order. An oracle is one grid in name order, without empty places and without "of 78". Its page has the switch *The whole deck is here*.
+- **Names by system `(proposed)`.** Suit headers, court names, numerals, and the order of the Major Arcana follow the system of the active deck. A numbered Thoth card keeps its rank and suit as the name, with its title in the line under it: *Two of Wands*, then *Dominion*.
+- **Changing the system `(proposed)`.** The *Names* view of a tarot deck has the switch *Waite–Smith | Marseille | Thoth*, because the 78 places stay the same.
+- **Mixing is off by default (`FR-08.2`).** Console has the switch *Mix decks*. With it on:
+  - Card Dossier shows a quiet *Card from another deck* under the main card. The added card takes its place there in a small capsule with its picture, its name, and its deck. The first deck offered is of another kind: Lenormand or an oracle beside tarot. A tap opens its picture and its reference. It can be replaced or removed in *Correct the entry*.
+  - The card picker of a Comic shows the decks as chips, so each card can come from its own deck `(proposed)`.
+  - Echo shows such an entry with both names: *The Hermit + Lighthouse*.
+- **Reversals.** When *Use reversed cards* is on, the page of the user's own Lenormand or oracle deck has its own switch for reversed cards (`FR-08.9`).
 
 ## 4. Design system and tokens
 
@@ -116,7 +168,7 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
     2. **Clean sans — `Golos Text`:** body copy, UI controls, sheets, and personal note inputs;
     3. **Monospace — `PT Mono` (or `IBM Plex Mono`):** metadata, `≈` classical mapping hints, Echo rhythm counters, and dates.
   - **Signature surfaces:** personal notes use a soft **lavender capsule** surface (`DS-06`).
-  - **Theme & color tokens (Approved baseline, 2026-12-27):** ship both **Warm Film Paper** (light, default) and **Cosmic Twilight** (dark, toggleable in Console) through semantic CSS variables in `packages/ui/src/styles/tokens.css`, keeping raw hex values strictly inside the token layer. Exact palette refinements remain tunable through visual review.
+  - **Theme & color tokens (Approved baseline, 2026-12-27):** ship both **Warm Film Paper** (light, default) and **Cosmic Twilight** (dark, toggleable in Console) through semantic CSS variables in `packages/ui/src/styles/tokens.css`, keeping raw hex values strictly inside the token layer. Exact palette refinements remain tunable through visual review. The 2026-12-28 tuning `(proposed)` moves Cosmic Twilight from violet to ink blue and darkens muted text on Warm Film Paper to meet `Q-03`. Corner radii, the prism strength, and pin colors are tokens too `(proposed)`, so a theme controls them (`DS-19`).
 
 ## 5. Voice and copy
 
@@ -139,3 +191,9 @@ This document is the source of truth for Tarot Learn's visual direction, anti-ov
 | 2026-12-27 | Recorded proposed secondary Option B flows (`DS-14`–`DS-17`) for later detailed review and noted `Cormorant Garamond` as leading display serif while additional Cyrillic+Latin serif exploration continues (`DS-11`). |
 | 2026-12-27 | Approved `Alice` as the display serif typeface in `DS-11`. |
 | 2026-12-27 | Enabled dual-theme semantic token baseline in `DS-11` (Warm Film Paper default + Cosmic Twilight dark mode via `packages/ui/src/styles/tokens.css`). |
+| 2026-12-28 | Added proposed film sky layer (`DS-18`), proposed Desk, dossier, Echo Flash, and Echo tab behavior (`DS-05`, `DS-06`, `DS-08`), palette tuning (`DS-11`), and the rule to hide later-milestone surfaces until they work. |
+| 2026-12-28 | Added the proposed contract for every visual language (`DS-19`) and proposed details of the built screens: header switcher, entry controls with undo, close-up sheet, connector sheet, suit series, symbol page, two-step pin creation, backup reminder (`DS-05`–`DS-11`, `DS-16`). Comic, Shelves, and Symbols are no longer hidden. |
+| 2026-12-28 | Approved custom decks (`DS-20`) and their details in `DS-14`, `DS-15`, and `DS-17`; the translator and import open from the deck page instead of Console. Photos, custom decks, names, batch import, and the full archive are no longer hidden. |
+| 2026-12-28 | Updated `DS-05`, `DS-06`, `DS-08`, `DS-09`, and `DS-14` for approved question reframing & pinned question focus, question context and `Still open` filter in Echo, grounded Practice: Comic (roles, swap, contrast connectors, opt-in `Structure` capsule, self-check), and progressive custom-deck photo capture. |
+| 2026-12-28 | Added card systems, oracles, and mixed decks (`DS-21`), the *Mix decks* switch in `DS-04`, and the kind of deck in `DS-20`. |
+| 2026-12-28 | Approved the switch for reversed cards on the page of an own Lenormand or oracle deck (`DS-21`). |

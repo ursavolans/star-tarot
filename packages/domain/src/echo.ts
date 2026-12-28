@@ -1,5 +1,14 @@
 import { getCardById } from "./cards.ts";
-import type { DrawEntry, FocusLens, Locale, Suit } from "./types.ts";
+import { getSuitMeta } from "./systems.ts";
+import type {
+  CanonicalCard,
+  Comic,
+  DrawEntry,
+  FocusLens,
+  Locale,
+  Suit,
+  TarotSystem,
+} from "./types.ts";
 
 export interface EchoFlashItem {
   entry: DrawEntry;
@@ -24,27 +33,43 @@ export interface CardRhythm {
 }
 
 export interface PatternChip {
-  kind: "card-repeat" | "suit-echo" | "number-echo" | "open-outcome";
+  kind: "card-repeat" | "suit-echo" | "element-echo" | "number-echo" | "open-outcome";
   label: { ru: string; en: string };
   tag: { ru: string; en: string };
   cardId?: string;
+  /** The entries behind the pattern, so the Echo tab can show exactly these. */
+  entryIds: string[];
 }
 
 const DISTILL_MILESTONES = new Set([3, 5, 10, 15, 20]);
 
-const SUIT_LABELS: Record<Suit, { ru: string; en: string }> = {
-  cups: { ru: "Кубки", en: "Cups" },
-  pentacles: { ru: "Пентакли", en: "Pentacles" },
-  swords: { ru: "Мечи", en: "Swords" },
-  wands: { ru: "Жезлы", en: "Wands" },
+export const ELEMENT_LABELS: Record<CanonicalCard["element"], { ru: string; en: string }> = {
+  water: { ru: "Вода", en: "Water" },
+  earth: { ru: "Земля", en: "Earth" },
+  air: { ru: "Воздух", en: "Air" },
+  fire: { ru: "Огонь", en: "Fire" },
+  spirit: { ru: "Дух", en: "Spirit" },
 };
 
+/** YYYY-MM in the user's own time zone, so an entry near midnight stays in its month. */
 function monthKey(iso: string): string {
-  return iso.slice(0, 7); // YYYY-MM
+  const date = new Date(iso);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
 }
 
-function sortNewestFirst(draws: readonly DrawEntry[]): DrawEntry[] {
-  return draws.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt));
+export function sortNewestFirst<T extends { createdAt: string }>(items: readonly T[]): T[] {
+  return items.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+/** Every card of an entry: its own card and the one laid beside it from another deck (FR-08.2). */
+export function entryCardIds(draw: DrawEntry): string[] {
+  const added = draw.companion?.cardId;
+  return added && added !== draw.cardId ? [draw.cardId, added] : [draw.cardId];
+}
+
+/** The card laid beside is always upright, so only the main card can be reversed. */
+function isReversed(draw: DrawEntry, cardId: string): boolean {
+  return draw.cardId === cardId && draw.orientation === "reversed";
 }
 
 export function computeCardRhythm(
@@ -53,14 +78,14 @@ export function computeCardRhythm(
   nowIso: string = new Date().toISOString(),
 ): CardRhythm {
   const currentMonth = monthKey(nowIso);
-  const matching = sortNewestFirst(draws.filter((d) => d.cardId === cardId));
+  const matching = sortNewestFirst(draws.filter((d) => entryCardIds(d).includes(cardId)));
   let thisMonth = 0;
   let reversedCount = 0;
   let anchorCount = 0;
 
   for (const d of matching) {
     if (monthKey(d.createdAt) === currentMonth) thisMonth += 1;
-    if (d.orientation === "reversed") reversedCount += 1;
+    if (isReversed(d, cardId)) reversedCount += 1;
     if (d.isAnchor) anchorCount += 1;
   }
 
@@ -90,13 +115,13 @@ export function computeEchoFlash(
   } = {},
 ): EchoFlashSummary {
   const nowIso = options.nowIso ?? new Date().toISOString();
-  const allForCard = sortNewestFirst(draws.filter((d) => d.cardId === cardId));
+  const allForCard = sortNewestFirst(draws.filter((d) => entryCardIds(d).includes(cardId)));
   const currentMonth = monthKey(nowIso);
   const thisMonthCount = allForCard.filter((d) => monthKey(d.createdAt) === currentMonth).length;
 
   let consecutiveReversed = 0;
   for (const d of allForCard) {
-    if (d.orientation === "reversed") {
+    if (isReversed(d, cardId)) {
       consecutiveReversed += 1;
     } else {
       break;
@@ -146,6 +171,9 @@ export function computeEchoFlash(
 export function computeColdStartEchoes(
   draws: readonly DrawEntry[],
   nowIso: string = new Date().toISOString(),
+  comics: readonly Comic[] = [],
+  /** Suits are called as in this tarot. */
+  system: TarotSystem = "waite",
 ): PatternChip[] {
   const chips: PatternChip[] = [];
   const nowMs = Date.parse(nowIso);
@@ -158,8 +186,8 @@ export function computeColdStartEchoes(
 
   // 1. Exact card repeats this month (>= 2)
   const monthCardCounts = new Map<string, number>();
-  for (const d of monthDraws) {
-    monthCardCounts.set(d.cardId, (monthCardCounts.get(d.cardId) ?? 0) + 1);
+  for (const cardId of monthDraws.flatMap(entryCardIds)) {
+    monthCardCounts.set(cardId, (monthCardCounts.get(cardId) ?? 0) + 1);
   }
   const topRepeat = [...monthCardCounts.entries()]
     .filter(([, count]) => count >= 2)
@@ -167,27 +195,22 @@ export function computeColdStartEchoes(
 
   if (topRepeat) {
     const [cardId, count] = topRepeat;
-    const card = getCardById(cardId);
-    if (card) {
-      chips.push({
-        kind: "card-repeat",
-        cardId,
-        label: {
-          ru: `${card.name.ru} ×${count}`,
-          en: `${card.name.en} ×${count}`,
-        },
-        tag: { ru: "за месяц", en: "this month" },
-      });
-    }
+    // Only a tarot card has a name here; the screen names the others from their decks.
+    const name = getCardById(cardId)?.name ?? { ru: cardId, en: cardId };
+    chips.push({
+      kind: "card-repeat",
+      cardId,
+      label: { ru: `${name.ru} ×${count}`, en: `${name.en} ×${count}` },
+      tag: { ru: "за месяц", en: "this month" },
+      entryIds: monthDraws.filter((d) => entryCardIds(d).includes(cardId)).map((d) => d.id),
+    });
   }
 
   // 2. Cold-start suit echo over the last 7 days (>= 2 minor cards of same suit)
   const suitCounts = new Map<Suit, number>();
-  for (const d of weekDraws) {
-    const card = getCardById(d.cardId);
-    if (card?.suit) {
-      suitCounts.set(card.suit, (suitCounts.get(card.suit) ?? 0) + 1);
-    }
+  for (const cardId of weekDraws.flatMap(entryCardIds)) {
+    const suit = getCardById(cardId)?.suit;
+    if (suit) suitCounts.set(suit, (suitCounts.get(suit) ?? 0) + 1);
   }
   const topSuit = [...suitCounts.entries()]
     .filter(([, count]) => count >= 2)
@@ -195,14 +218,42 @@ export function computeColdStartEchoes(
 
   if (topSuit) {
     const [suit, count] = topSuit;
+    const names = getSuitMeta(suit, system);
     chips.push({
       kind: "suit-echo",
       label: {
-        ru: `${SUIT_LABELS[suit].ru} ×${count} за неделю`,
-        en: `${SUIT_LABELS[suit].en} ×${count} this week`,
+        ru: `${names.ruNom} ×${count}`,
+        en: `${names.en} ×${count}`,
       },
-      tag: { ru: "эхо масти", en: "suit echo" },
+      tag: { ru: "масть, за неделю", en: "suit, this week" },
+      entryIds: weekDraws
+        .filter((d) => entryCardIds(d).some((cardId) => getCardById(cardId)?.suit === suit))
+        .map((d) => d.id),
     });
+  } else {
+    // Majors have no suit, so an element can still connect them with the minors.
+    const byElement = new Map<CanonicalCard["element"], string[]>();
+    for (const d of weekDraws) {
+      const elements = new Set(entryCardIds(d).map((cardId) => getCardById(cardId)?.element));
+      for (const element of elements) {
+        if (element) byElement.set(element, [...(byElement.get(element) ?? []), d.id]);
+      }
+    }
+    const topElement = [...byElement.entries()]
+      .filter(([, ids]) => ids.length >= 3)
+      .toSorted((a, b) => b[1].length - a[1].length)[0];
+    if (topElement) {
+      const [element, entryIds] = topElement;
+      chips.push({
+        kind: "element-echo",
+        label: {
+          ru: `${ELEMENT_LABELS[element].ru} ×${entryIds.length}`,
+          en: `${ELEMENT_LABELS[element].en} ×${entryIds.length}`,
+        },
+        tag: { ru: "стихия, за неделю", en: "element, this week" },
+        entryIds,
+      });
+    }
   }
 
   // 3. Cold-start consecutive minor/major number echo (last 2 draws share same number)
@@ -223,49 +274,46 @@ export function computeColdStartEchoes(
           ru: `Две «${first.number}» подряд`,
           en: `Two ${first.number}s in a row`,
         },
-        tag: { ru: "эхо числа", en: "number echo" },
+        tag: { ru: "разные масти", en: "different suits" },
+        entryIds: [sorted[0]!.id, sorted[1]!.id],
       });
     }
   }
 
   // 4. Open-outcome reminder (pressure-free, time-agnostic)
-  const openOutcomeCount = sorted.filter((d) => d.outcomeText.trim().length === 0).length;
+  const openEntries = [...sorted, ...comics].filter((d) => d.outcomeText.trim().length === 0);
+  const openOutcomeCount = openEntries.length;
   if (openOutcomeCount > 0) {
     chips.push({
       kind: "open-outcome",
       label: {
-        ru: `${openOutcomeCount} без итога «Как проигралось»`,
-        en: `${openOutcomeCount} open for outcome`,
+        ru: `Ждут итога: ${openOutcomeCount}`,
+        en: `Still open: ${openOutcomeCount}`,
       },
-      tag: { ru: "позже", en: "later" },
+      tag: { ru: "когда захочешь", en: "whenever you like" },
+      entryIds: openEntries.map((d) => d.id),
     });
   }
 
   return chips;
 }
 
-export function groupDrawsByMonth(
-  draws: readonly DrawEntry[],
+export function groupByMonth<T extends { createdAt: string }>(
+  items: readonly T[],
   locale: Locale,
-): Array<{ key: string; label: string; entries: DrawEntry[] }> {
+): Array<{ key: string; label: string; entries: T[] }> {
   const formatter = new Intl.DateTimeFormat(locale === "ru" ? "ru-RU" : "en-US", {
     month: "long",
     year: "numeric",
   });
-  const sorted = sortNewestFirst(draws);
-  const buckets = new Map<string, DrawEntry[]>();
-
-  for (const d of sorted) {
-    const key = monthKey(d.createdAt);
-    const list = buckets.get(key) ?? [];
-    list.push(d);
-    buckets.set(key, list);
+  const buckets = new Map<string, T[]>();
+  for (const item of sortNewestFirst(items)) {
+    const key = monthKey(item.createdAt);
+    buckets.set(key, [...(buckets.get(key) ?? []), item]);
   }
 
   return [...buckets.entries()].map(([key, entries]) => {
-    const sampleDate = new Date(`${key}-15T12:00:00Z`);
-    const rawLabel = formatter.format(sampleDate);
-    const label = rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1);
-    return { key, label, entries };
+    const rawLabel = formatter.format(new Date(entries[0]!.createdAt));
+    return { key, label: rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1), entries };
   });
 }

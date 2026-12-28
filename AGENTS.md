@@ -11,7 +11,7 @@ Roles:
 ## Project status
 
 - **Stage:** `v1.0` core-loop implementation (local-first PWA, Option B IA: Desk · Echo · Atlas + Console). The repository is structured to be published publicly at any time.
-- **Tech stack (`TS-06`):** Bun workspace (`packages/domain`, `packages/ui`, `apps/web`) — Vite, React 19, TypeScript, TanStack Router (SPA), Tailwind CSS v4, `@base-ui/react`, Zod 4, Dexie.js (IndexedDB), `minisearch`, `fflate`, `browser-image-compression`, `vite-plugin-pwa`, Capacitor-ready, `oxlint`, `oxfmt`, `bun test`. Use **Bun only** for scripts and package management.
+- **Tech stack (`TS-06`):** Bun workspace (`packages/domain`, `packages/ui`, `apps/web`) — Vite, React 19, TypeScript, TanStack Router (SPA), Tailwind CSS v4, `@base-ui/react`, Zod 4, Dexie.js (IndexedDB), `minisearch`, `fflate`, `vite-plugin-pwa`, Capacitor-ready, `oxlint`, `oxfmt`, `bun test`. Use **Bun only** for scripts and package management.
 - **Layering:** `packages/domain` holds pure, framework-free logic and unit tests (`*.test.ts`) with zero React, DOM, or IndexedDB imports. `packages/ui` holds semantic tokens and shared UI styles/primitives. `apps/web` wires Dexie storage, routing, i18n, and screens.
 
 ## Local-only material and public-safe boundary
@@ -59,11 +59,17 @@ If a specification and an issue disagree, stop and ask in the issue; do not choo
 
 ## Research and spikes
 
-During discovery (and later for technical spikes):
+During product discovery, visual exploration, and technical spikes:
 
 - **Public-safe reports** go in `docs/research/YYYY-MM-DD-<topic>.md` and are indexed in [docs/research/README.md](docs/research/README.md). Keep them factual, cited, and free of personal notes or copyrighted images.
-- **Local-only scratch material** (raw competitor screenshots, mood boards, unedited transcripts, personal drafts) stays strictly on the local disk in `docs/drafts/`, `docs/references/`, `local/`, or `*.local.*` (ignored by `.gitignore`).
-- Once a research finding leads to an owner decision, record the decision in the appropriate authoritative spec (`product-spec.md`, `design-spec.md`, or `tech-spec.md`) rather than treating a research note as a live requirement.
+- **Local-only scratch material** (raw competitor screenshots, mood boards, unedited transcripts, exploratory briefs, interactive prototypes, and personal drafts) stays strictly on the local disk in `docs/drafts/`, `docs/references/`, `local/`, or `*.local.*` (ignored by `.gitignore`). Keep `docs/guides/` for enduring operational guides only, never temporary working briefs.
+- **One living draft per topic.** Update an existing working note in `docs/drafts/` instead of creating parallel documents for each iteration.
+- **Decision capture protocol.** Agents do not promote a draft to an authoritative spec without explicit owner approval, and do not leave an approved direction stranded in `docs/drafts/`. As soon as the owner approves a finding, direction, or prototype:
+  1. Propose (or immediately apply, if requested) the spec update in order: [docs/product-spec.md](docs/product-spec.md) first when user-visible behavior changes, then [docs/design-spec.md](docs/design-spec.md) and [docs/tech-spec.md](docs/tech-spec.md), with the decision date and change-log entry.
+  2. Move superseded context to [docs/archive/retired-specs.md](docs/archive/retired-specs.md).
+  3. Run `bun run check` to confirm no local-only paths or drafts leaked into tracked files.
+  4. List superseded files in `docs/drafts/` and ask the owner before deleting them.
+- **Hold implementation while exploration is open.** When a product or visual direction is actively being reconsidered, mark the affected spec section `Open` or `(proposed)` instead of writing new code against unconfirmed assumptions.
 
 ## Skills and OpenSpec
 

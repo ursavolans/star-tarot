@@ -1,7 +1,9 @@
 import MiniSearch from "minisearch";
-import { CANONICAL_CARDS, getCardById } from "./cards.ts";
-import { translateCardTitle } from "./translator.ts";
-import type { CanonicalCard, DeckTranslation } from "./types.ts";
+import { getCardById } from "./cards.ts";
+import { deckCardIds, nameCard } from "./decks.ts";
+import { STARTER_DECK } from "./library.ts";
+import { getCard } from "./systems.ts";
+import type { Deck } from "./types.ts";
 
 interface IndexedCardDoc {
   id: string;
@@ -9,7 +11,8 @@ interface IndexedCardDoc {
   enClassical: string;
   ruIndie: string;
   enIndie: string;
-  roman: string;
+  number: string;
+  other: string;
   keywords: string;
 }
 
@@ -18,51 +21,44 @@ function normalizeQuery(input: string): string {
 }
 
 /**
- * Builds a unified bilingual (RU + EN) + active indie-deck search index (FR-06.7, TS-07).
+ * Builds a unified bilingual (RU + EN) and own-deck search index (FR-06.7, TS-07). The search
+ * answers with card ids; an empty query lists every card of the deck.
  */
 export function createCardSearchIndex(
-  cards: readonly CanonicalCard[] = CANONICAL_CARDS,
-  translation?: DeckTranslation,
-): (query: string) => CanonicalCard[] {
+  deck: Pick<Deck, "system" | "translation" | "extraCards"> = STARTER_DECK,
+): (query: string) => string[] {
   const mini = new MiniSearch<IndexedCardDoc>({
-    fields: ["ruClassical", "enClassical", "ruIndie", "enIndie", "roman", "keywords"],
+    fields: ["ruClassical", "enClassical", "ruIndie", "enIndie", "number", "other", "keywords"],
     storeFields: ["id"],
     processTerm: (term) => normalizeQuery(term),
     searchOptions: {
       prefix: true,
       fuzzy: 0.2,
-      boost: { ruIndie: 3, enIndie: 3, ruClassical: 2.5, enClassical: 2.5, roman: 1.5 },
+      boost: { ruIndie: 3, enIndie: 3, ruClassical: 2.5, enClassical: 2.5, number: 1.5 },
     },
   });
 
-  const docs: IndexedCardDoc[] = cards.map((card) => {
-    const ruT = translateCardTitle(card, "ru", translation);
-    const enT = translateCardTitle(card, "en", translation);
-    return {
-      id: card.id,
-      ruClassical: card.name.ru,
-      enClassical: card.name.en,
-      ruIndie: ruT.primaryTitle,
-      enIndie: enT.primaryTitle,
-      roman: card.roman ?? String(card.number),
-      keywords: [...card.keywords.ru, ...card.keywords.en].join(" "),
-    };
-  });
+  const cardIds = deckCardIds(deck);
+  mini.addAll(
+    cardIds.map((id): IndexedCardDoc => {
+      const card = getCard(id, deck.system);
+      const shared = getCardById(id);
+      return {
+        id,
+        ruClassical: `${card?.name.ru ?? ""} ${card?.epithet?.ru ?? ""}`,
+        enClassical: `${card?.name.en ?? ""} ${card?.epithet?.en ?? ""}`,
+        ruIndie: nameCard(id, "ru", deck)?.title ?? "",
+        enIndie: nameCard(id, "en", deck)?.title ?? "",
+        number: card ? (card.roman ?? String(card.number)) : "",
+        // Someone who knows the Waite–Smith names still finds the card in another tarot.
+        other: [shared?.name.ru, shared?.name.en, ...(card?.aliases ?? [])].join(" "),
+        keywords: card ? [...card.keywords.ru, ...card.keywords.en].join(" ") : "",
+      };
+    }),
+  );
 
-  mini.addAll(docs);
-
-  return (query: string): CanonicalCard[] => {
+  return (query) => {
     const trimmed = normalizeQuery(query);
-    if (!trimmed) {
-      return [...cards];
-    }
-
-    const hits = mini.search(trimmed);
-    const found: CanonicalCard[] = [];
-    for (const hit of hits) {
-      const card = getCardById(String(hit.id));
-      if (card) found.push(card);
-    }
-    return found;
+    return trimmed ? mini.search(trimmed).map((hit) => String(hit.id)) : cardIds;
   };
 }

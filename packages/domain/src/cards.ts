@@ -531,7 +531,7 @@ const MAJOR_CARDS: CanonicalCard[] = [
   },
 ];
 
-interface SuitMeta {
+export interface SuitMeta {
   suit: Suit;
   element: "water" | "earth" | "air" | "fire";
   ruNom: string;
@@ -541,7 +541,7 @@ interface SuitMeta {
   domainEn: string;
 }
 
-const SUIT_META: SuitMeta[] = [
+export const WAITE_SUITS: readonly SuitMeta[] = [
   {
     suit: "cups",
     element: "water",
@@ -580,7 +580,7 @@ const SUIT_META: SuitMeta[] = [
   },
 ];
 
-interface RankTemplate {
+export interface RankTemplate {
   number: number;
   courtRank?: CourtRank;
   ru: string;
@@ -595,7 +595,7 @@ interface RankTemplate {
   shadowEn: string;
 }
 
-const RANK_TEMPLATES: RankTemplate[] = [
+export const WAITE_RANKS: readonly RankTemplate[] = [
   {
     number: 1,
     ru: "Туз",
@@ -784,10 +784,13 @@ const RANK_TEMPLATES: RankTemplate[] = [
   },
 ];
 
-function buildMinorCards(): CanonicalCard[] {
+export function buildMinorCards(
+  suits: readonly SuitMeta[],
+  ranks: readonly RankTemplate[],
+): CanonicalCard[] {
   const result: CanonicalCard[] = [];
-  for (const s of SUIT_META) {
-    for (const r of RANK_TEMPLATES) {
+  for (const s of suits) {
+    for (const r of ranks) {
       result.push({
         id: `${s.suit}_${String(r.number).padStart(2, "0")}`,
         arcana: "minor",
@@ -815,7 +818,11 @@ function buildMinorCards(): CanonicalCard[] {
   return result;
 }
 
-export const CANONICAL_CARDS: readonly CanonicalCard[] = [...MAJOR_CARDS, ...buildMinorCards()];
+/** The Waite–Smith deck. Its card ids stand for the same archetype in every tarot system. */
+export const CANONICAL_CARDS: readonly CanonicalCard[] = [
+  ...MAJOR_CARDS,
+  ...buildMinorCards(WAITE_SUITS, WAITE_RANKS),
+];
 
 export const CARDS_BY_ID: ReadonlyMap<string, CanonicalCard> = new Map(
   CANONICAL_CARDS.map((card) => [card.id, card]),
@@ -823,12 +830,4 @@ export const CARDS_BY_ID: ReadonlyMap<string, CanonicalCard> = new Map(
 
 export function getCardById(cardId: string): CanonicalCard | undefined {
   return CARDS_BY_ID.get(cardId);
-}
-
-export function getSuitMeta(suit: Suit): SuitMeta {
-  const found = SUIT_META.find((item) => item.suit === suit);
-  if (!found) {
-    throw new Error(`Unknown suit: ${suit}`);
-  }
-  return found;
 }

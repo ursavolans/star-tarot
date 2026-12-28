@@ -14,7 +14,6 @@
     "@tanstack/react-router": "1.171.0",
     "@tarot-learn/domain": "workspace:*",
     "@tarot-learn/ui": "workspace:*",
-    "browser-image-compression": "2.0.2",
     "dexie": "4.2.1",
     "dexie-react-hooks": "4.2.0",
     "fflate": "0.8.4",
