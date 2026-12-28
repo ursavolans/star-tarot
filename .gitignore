@@ -33,6 +33,8 @@ docs/issue-*-screenshots/
 
 # Dependencies, caches, and build outputs
 node_modules/
+__pycache__/
+*.py[cod]
 dist/
 build/
 coverage/

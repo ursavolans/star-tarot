@@ -1,4 +1,4 @@
-# Agent and Contributor Guide — Tarot Learn
+# Agent and Contributor Guide — Star Tarot
 
 Every contributor, human or AI agent, reads this file before taking a task.
 
@@ -10,25 +10,52 @@ Roles:
 
 ## Project status
 
-- **Stage:** `v1.0` core-loop implementation (local-first PWA, Option B IA: Desk · Echo · Atlas + Console). The repository is structured to be published publicly at any time.
+- **Repository:** Public GitHub repository (`ursavolans/star-tarot`).
+- **Stage:** Local-first PWA implementation (`apps/web`) covering Desk, Card Dossier, Echo, Practice: Comic, Atlas (Feeling Shelves, Symbol Dictionary, All 78), custom decks, and five card systems (Waite–Smith, Marseille, Thoth, Lenormand, Oracle).
 - **Tech stack (`TS-06`):** Bun workspace (`packages/domain`, `packages/ui`, `apps/web`) — Vite, React 19, TypeScript, TanStack Router (SPA), Tailwind CSS v4, `@base-ui/react`, Zod 4, Dexie.js (IndexedDB), `minisearch`, `fflate`, `vite-plugin-pwa`, Capacitor-ready, `oxlint`, `oxfmt`, `bun test`. Use **Bun only** for scripts and package management.
-- **Layering:** `packages/domain` holds pure, framework-free logic and unit tests (`*.test.ts`) with zero React, DOM, or IndexedDB imports. `packages/ui` holds semantic tokens and shared UI styles/primitives. `apps/web` wires Dexie storage, routing, i18n, and screens.
+- **Layering:** `packages/domain` holds pure, framework-free logic and unit tests (`*.test.ts`) with zero React, DOM, or IndexedDB imports. `packages/ui` holds semantic tokens, offline fonts, and contrast tests. `apps/web` wires Dexie storage, routing, i18n, and screens.
+
+### Code map
+
+| Path | Owns |
+| --- | --- |
+| `packages/domain/src/` | Canonical card catalogs, card systems (`waite`, `marseille`, `thoth`, `lenormand`, `oracle`), Echo, Comic, Deck Translator, batch import matching, photo framing, search, backup, and unit tests |
+| `packages/ui/src/` | Semantic theme tokens (`styles/tokens.css`), offline fonts, and token contrast tests (`tokens.test.ts`) |
+| `apps/web/src/db/` | Dexie IndexedDB schema (`tarot-db.ts`) |
+| `apps/web/src/components/` | Screens (`DeskScreen`, `EchoScreen`, `AtlasScreen`, `ConsoleSheet`) and feature slices (`desk/`, `atlas/`, `comic/`, `decks/`) |
+| `apps/web/src/i18n/` | Culturally adapted Russian and English dictionaries (`ru.json`, `en.json`) |
+| `apps/web/public/decks/` | Normalized WebP artwork for built-in public-domain decks (`waite-smith-1909`, `dodal-1701`, `petit-lenormand-1895`) |
+| `tooling/` | Repository hygiene checker (`check-repo.py`), OpenSpec wrapper (`bin/openspec`), and public-domain deck fetch scripts (`fetch-waite-smith-1909.py`, `fetch-bnf-decks.py`) |
+| `deploy/` | Nginx SPA/PWA configuration (`nginx.conf`) paired with root `Dockerfile` |
 
 ## Local-only material and public-safe boundary
 
-This repository is designed to be public. Everything below **must stay strictly on the local disk and never enter git**, both now and after the repository is published to GitHub:
+This repository is public on GitHub. Everything below **must stay strictly on the local disk and never enter git**:
 
-- **References and visual research:** competitor screenshots, mood boards, reference images, copyrighted Tarot deck scans, design source files (`.fig`, `.sketch`, `.psd`, `.pdf`), and PR review screenshots. Store locally in `docs/references/` or `local/` (ignored by `.gitignore`).
+- **References and visual research:** competitor screenshots, mood boards, reference images, copyrighted deck scans, design source files (`.fig`, `.sketch`, `.psd`, `.pdf`), and PR review screenshots. Store locally in `docs/references/`, `docs/issue-*-screenshots/`, or `local/` (ignored by `.gitignore`).
 - **Personal and private data:** real names, emails, phone numbers, personal journals, real Tarot readings or user logs, private notes, interview transcripts, and raw unedited drafts. Store locally in `docs/drafts/`, `local/`, or `*.local.*` / `*.private.*` (ignored by `.gitignore`).
-- **Secrets and machine-specific data:** API keys, tokens, passwords, `.env*` files (except `.env.example`), certificates/keys, database dumps, and local absolute filesystem paths (for example, macOS/Linux/Windows home directory paths).
+- **Secrets, private infrastructure, and machine-specific data:** API keys, tokens, passwords, `.env*` files (except `.env.example`), certificates/keys, database dumps, personal deployment domains, server IPs, hosting account IDs, and local absolute filesystem paths (for example, macOS/Linux/Windows home directory paths).
 - **Copyrighted third-party content:** paid books, proprietary card interpretations, or scraped app copy.
+
+### Public vs. local-only folders
+
+| Location | In git? | Allowed contents |
+| --- | --- | --- |
+| `docs/*.md` | Public | Authoritative specs (`product-spec.md`, `design-spec.md`, `tech-spec.md`) |
+| `docs/guides/*.md` | Public | Enduring operational runbooks (`local-setup.md`, `deploy.md`) |
+| `docs/research/YYYY-MM-DD-*.md` | Public | Factual, cited, public-safe research reports indexed in `docs/research/README.md` |
+| `docs/audits/`, `docs/archive/` | Public | Drift ledger and superseded spec history |
+| `docs/drafts/` | Local-only (gitignored) | Working briefs, exploration notes, unedited drafts |
+| `docs/references/` | Local-only (gitignored) | Visual references, competitor screenshots, mood boards, design source files |
+| `local/` | Local-only (gitignored) | Raw deck downloads, local prototypes, UI review captures, scratch exports |
 
 Hard rules for every contributor and AI agent:
 
-1. **Never force-add ignored files** (`git add -f`) from `local/`, `docs/references/`, `docs/drafts/`, or `*.local.*` / `*.private.*`.
-2. **Never copy private content, personal details, copyrighted assets, or local filesystem paths** from local-only folders into tracked files, commit messages, GitHub issues, pull requests, or OpenSpec changes.
-3. **Use synthetic data only** in specifications, examples, seeds, fixtures, and tests.
-4. **Verify before every commit or push:** check `git status` and run `bun run check` (enforced in CI by `.github/workflows/docs-check.yml`).
+1. **Never force-add ignored files** (`git add -f`) from `local/`, `docs/references/`, `docs/drafts/`, `docs/issue-*-screenshots/`, or `*.local.*` / `*.private.*`.
+2. **Never copy private content, personal details, real deployment domains/IPs, copyrighted assets, or local filesystem paths** from local-only folders into tracked files, commit messages, GitHub issues, pull requests, or OpenSpec changes.
+3. **Never link from tracked docs to local-only paths** (`local/`, `docs/drafts/`, `docs/references/`).
+4. **Use synthetic data only** in specifications, examples, seeds, fixtures, and tests.
+5. **Verify before every commit or push:** check `git status` and run `bun run check:ci` (enforced in CI by `.github/workflows/docs-check.yml`, `.github/workflows/openspec-check.yml`, and `.github/workflows/app-ci.yml`).
 
 ## Sources of truth
 
@@ -39,8 +66,9 @@ Read only the specification relevant to your task:
 | Product behavior, scope, pedagogy, quality targets | [docs/product-spec.md](docs/product-spec.md) | `FR-NN.M`, `X-NN`, `Q-NN`, `AC-NN`, `D1–DN` |
 | Design system, screens, flows, voice | [docs/design-spec.md](docs/design-spec.md) | `DS-NN` |
 | Architecture, stack, data model, operations | [docs/tech-spec.md](docs/tech-spec.md) | `TS-NN` |
+| Local setup and deployment runbooks | [docs/guides/local-setup.md](docs/guides/local-setup.md) · [docs/guides/deploy.md](docs/guides/deploy.md) | Local workflow, deck scripts, Docker/Dokploy deployment |
 | Dated product research and feasibility spikes | [docs/research/](docs/research/README.md) | Public-safe research reports (`YYYY-MM-DD-<topic>.md`) |
-| Spec/code drift ledger and audits | [docs/audits/drift-ledger.md](docs/audits/drift-ledger.md) | Dated audit findings once code exists |
+| Spec/code drift ledger and audits | [docs/audits/drift-ledger.md](docs/audits/drift-ledger.md) | Dated audit findings (`DRIFT-NNN`) |
 | Retired specifications and superseded history | [docs/archive/retired-specs.md](docs/archive/retired-specs.md) | Skip unless explicitly asked for history |
 | Capability specs and planned changes | [openspec/](openspec/config.yaml) | Testable requirements in `openspec/specs/`, active changes in `openspec/changes/` |
 
@@ -48,7 +76,7 @@ If a specification and an issue disagree, stop and ask in the issue; do not choo
 
 ## Documentation rules
 
-- **One owner per fact.** Do not duplicate functional requirements into `design-spec.md`, raw tokens into `product-spec.md`, or live task checklists into `docs/`. Live task status belongs in GitHub Issues.
+- **One owner per fact.** Do not duplicate functional requirements into `design-spec.md`, raw tokens into `product-spec.md`, or live task checklists into `docs/` or `README.md`. Live task status belongs in GitHub Issues.
 - **Change promises in the product spec first.** When user-visible behavior changes, update [docs/product-spec.md](docs/product-spec.md) first (with a change-log entry), then `design-spec.md` and `tech-spec.md`.
 - **Overwrite in place.** Active specs keep only the valid state (plus clearly marked *Open* or *Planned* items). Replace superseded decisions in place and move retired context to [docs/archive/retired-specs.md](docs/archive/retired-specs.md).
 - **Stable IDs.** Never renumber or reuse `FR-`, `X-`, `Q-`, `AC-`, `DS-`, or `TS-` IDs. List retired IDs in the spec's change log.
@@ -87,8 +115,6 @@ During product discovery, visual exploration, and technical spikes:
 
 ## GitHub Issues, branches, and PRs
 
-Once the repository is connected to GitHub:
-
 - **Issues as the work queue.** Use GitHub Issue Types (`Feature`, `Design`, `Bug`, `Chore`, `Spike`) and labels:
   - Status: `status: ready`, `status: in progress`, `status: in review`, `needs owner`
   - Priority: `priority: high`, `priority: medium`, `priority: low`
@@ -105,8 +131,8 @@ Before merging a PR, verify:
 - The task is complete and no unrelated files changed.
 - Specs in `docs/` were updated in place if behavior, design, or architecture changed.
 - For `Feature` and `Design` issues, the OpenSpec change has `x-issue` and is archived in the final commit (`bun run check:specs:ci` passes).
-- No secrets, no personal data, no local filesystem paths, and no local-only references or screenshots are in git.
-- `bun run check` (and all application code/test checks once code exists) pass locally and in CI.
+- No secrets, no personal data, no real deployment domains/IPs, no local filesystem paths, and no local-only references or screenshots are in git.
+- `bun run check:ci` and `bun run build` pass locally and in CI.
 
 ## Actions that require the owner's approval
 

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Repository hygiene and OpenSpec check for Tarot Learn.
+"""Repository hygiene and OpenSpec check for Star Tarot.
 
 Verifies:
 1. Local-only boundary: no tracked/staged files in local-only paths (`local/`,
    `docs/references/`, `docs/drafts/`, `docs/issue-*-screenshots/`, `*.local.*`,
    `*.private.*`), no disallowed image/design binaries, no private keys, and no
    local machine home-directory paths leaked into text files.
-2. Relative Markdown links and local #anchors resolve to real files and headings.
+2. Relative Markdown links and local #anchors resolve to real public files and
+   headings, and never link into local-only paths.
 3. Files under docs/ follow the allowed layout.
 4. CLAUDE.md symlinks to AGENTS.md, and .claude/skills/* and .grok/skills/*
    mirror .agents/skills/*.
@@ -256,14 +257,26 @@ def check_markdown_links(repo_files: list[str], errors: list[str]) -> int:
 
                 resolved = (md_path.parent / target).resolve()
                 try:
-                    resolved.relative_to(ROOT)
+                    rel_target = resolved.relative_to(ROOT).as_posix()
                 except ValueError:
                     errors.append(f"{rel_file}: {raw_target} escapes repository root")
                     continue
 
+                target_name = resolved.name
+                is_local_prefix = (rel_target + "/").startswith(LOCAL_ONLY_PREFIXES)
+                is_local_pattern = any(p.search(rel_target) for p in LOCAL_ONLY_PATTERNS) and not (
+                    target_name in ALLOWED_ENV_EXAMPLES or target_name.endswith(".example")
+                )
+                if is_local_prefix or is_local_pattern:
+                    errors.append(
+                        f"{rel_file}: {raw_target} links into local-only path '{rel_target}' "
+                        "(tracked docs must stay self-contained and public-safe)"
+                    )
+                    continue
+
                 if not resolved.exists():
                     errors.append(
-                        f"{rel_file}: {raw_target} -> {resolved.relative_to(ROOT)} does not exist"
+                        f"{rel_file}: {raw_target} -> {rel_target} does not exist"
                     )
                     continue
 
@@ -393,7 +406,7 @@ def check_openspec(require_archived: bool, errors: list[str]) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run Tarot Learn repository hygiene and OpenSpec checks.")
+    parser = argparse.ArgumentParser(description="Run Star Tarot repository hygiene and OpenSpec checks.")
     parser.add_argument(
         "--openspec",
         action="store_true",

@@ -1,13 +1,13 @@
-# Product Specification — Tarot Learn
+# Product Specification — Star Tarot
 
 | | |
 | --- | --- |
-| Status | Working baseline v0.1 (discovery synthesis) |
+| Status | Active specification (v1.0–v1.2 scope) |
 | Updated | 2026-12-28 |
 | Companion documents | [Design spec](design-spec.md) · [Tech spec](tech-spec.md) · [Research](research/README.md) |
 | Change history | [Change log](#8-change-log) |
 
-This document is the source of truth for **what** Tarot Learn is and **why**: audience, learning principles, scope, user-visible behavior, quality targets, acceptance checks, and product decisions. Visual direction, screens, states, and copy belong to [design-spec.md](design-spec.md) (`DS-` IDs). Architecture, storage, and tooling belong to [tech-spec.md](tech-spec.md) (`TS-` IDs).
+This document is the source of truth for **what** Star Tarot is and **why**: audience, learning principles, scope, user-visible behavior, quality targets, acceptance checks, and product decisions. Visual direction, screens, states, and copy belong to [design-spec.md](design-spec.md) (`DS-` IDs). Architecture, storage, and tooling belong to [tech-spec.md](tech-spec.md) (`TS-` IDs).
 
 ## How to read this document
 
@@ -32,7 +32,7 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 
 **Audience and validation ladder (`D1`).** Built first from lived practice as a personal, local-first Tarot learning and reflection tool (`Level 0`), then validated outward in stages without server overhead: closed beta with 5–15 learners and indie-deck owners (`Level 1`), public local-first indie PWA (`Level 2`), and optional native packaging via Capacitor (`Level 3`) only when proven demand justifies store overhead.
 
-**Product statement.** Tarot Learn is a mobile-first Tarot journal and observation lab built around a four-step experiential method — framing and holding a clear question, observing visual details before consulting books, reading card combinations without projection, and verifying readings over time (Echo) — so learners build their own personal card codex and visual symbol library, including for indie decks absent from mainstream databases.
+**Product statement.** Star Tarot is a mobile-first Tarot journal and observation lab built around a four-step experiential method — framing and holding a clear question, observing visual details before consulting books, reading card combinations without projection, and verifying readings over time (Echo) — so learners build their own personal card codex and visual symbol library, including for indie decks absent from mainstream databases.
 
 **Core model ("Frame around the card").** The application does not author or sell proprietary Tarot decks. It acts as an interactive passe-partout frame and reflection notebook around external card artifacts: public-domain classics (Waite–Smith 1909, an early Marseille tarot, `FR-06.1`), photographs of physical cards, or private user-imported decks.
 
@@ -40,7 +40,7 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 
 ## 2. Principles
 
-**What Tarot Learn does:**
+**What Star Tarot does:**
 
 - **Experience over memorization:** learning grows from noticing real-life events, personal associations, and patterns across time rather than memorizing textbook keywords.
 - **Artwork first, metadata second:** the card image is presented cleanly by default; symbol breakdowns, classical notes, and history stay opt-in.
@@ -48,7 +48,7 @@ This document is the source of truth for **what** Tarot Learn is and **why**: au
 - **Local-first ownership:** works offline, keeps custom decks and journals private on device, and exports/restores the user's data without lock-in.
 - **Calm, lightly self-ironic atmosphere:** intimate and grounded rather than solemn or clinical (visual and voice rules live in [design-spec.md](design-spec.md)).
 
-**What Tarot Learn must not do:**
+**What Star Tarot must not do:**
 
 - Use flashcard quizzes, multiple-choice drills, streak pressure, or guilt mechanics.
 - Overload the card view with encyclopedic walls of text or stacked metadata containers.
@@ -243,3 +243,4 @@ All capabilities below share one unified information architecture structured by 
 | 2026-12-28 | Approved pedagogy and product-strategy decisions: question reframing & pinned question focus (`FR-01.1`, `FR-01.3`), question context & `Still open` filter in Echo (`FR-02.3`, `FR-02.4`), grounded Practice: Comic with optional roles, card swap, deterministic structure check, self-check, and outcomes (`FR-04.1`–`FR-04.5`), progressive one-card custom deck capture (`FR-06.9`), `AC-10`–`AC-11`, updated `D1`–`D3` with Level 0–3 validation ladder, and re-sequenced `v1.1` around Symbols + progressive custom decks + grounded Comic (superseded phasing archived). |
 | 2026-12-28 | Approved card systems and mixed decks (`FR-08`, `D9`, `AC-12`–`AC-14`): oracles that grow by themselves, the author's words, Lenormand, Marseille, and Thoth; one deck at a time by default with mixing as a setting. Added two built-in public-domain decks (`FR-06.1`) and adjusted `FR-06.10` and `FR-06.11` for them. |
 | 2026-12-28 | Approved the shared archetype across tarot systems (`FR-08.8`) and reversals per deck outside tarot (`FR-08.9`). Decided not to seek a licence for the Thoth artwork now (`FR-08.7`). |
+| 2026-12-28 | Renamed document header from working title Tarot Learn to Star Tarot and updated status header. |
