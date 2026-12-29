@@ -6,6 +6,14 @@ Contributors and agents should skip this file unless a task explicitly asks for 
 
 ## Retired entries
 
+### 2026-12-29 — Indigo v1 Moth backdrop, dense pollen shimmer, cyan accent, and side-margin ornaments
+
+Superseded by the 2027 Smoked Midnight Indigo optical direction (`#0b1020`, warm alabaster `#f3ead8`, champagne gold `#e8c78a`, top-lit smoked glass) and **Prism Butterfly Caustics** (`DS-18`, `TS-08`):
+
+- Replaced the `396 × 793` blue-morpho crop (`100% 100%` stretched framing and 9-point `#cool-film` LUT) with the `756 × 1344` original 35mm darkroom prism butterfly caustics (`cover` framing, quadratic `#0b1020` shadow-floor pull).
+- Retired the dense `seed 17531` pollen confetti (`445 × 5` candidates, `11 × 8` sparkles) and 8-stop rainbow wing sweep in favor of sparse perimeter optical lens pinpoints (`seed 20271`) and a subtle `14%` alabaster-champagne Living Light sheen (`≤ 3.5 px` backdrop shift).
+- Retired the hanging `✧ |` side-margin Desk actions, `#c2ebff` baby-blue primary accent, `32 px` pill writing capsule, and `#7af2ff` cyan navigation glow in favor of the floating 4-slot smoked-glass action rail below the card, `20 px` smoked writing sheet, warm alabaster primary controls, and quiet champagne-gold dock indicator.
+
 ### 2026-12-29 — Alice as display serif
 
 `Spectral` replaced `Alice` as the display serif in `DS-11` (`docs/design-spec.md`) and `TS-06` (`docs/tech-spec.md`). `Alice` ships only an upright weight and lacked a true Cyrillic/Latin italic face required by the approved Desk, Echo, and Atlas headings.
