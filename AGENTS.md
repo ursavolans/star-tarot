@@ -65,6 +65,8 @@ Read only the specification relevant to your task:
 | --- | --- | --- |
 | Product behavior, scope, pedagogy, quality targets | [docs/product-spec.md](docs/product-spec.md) | `FR-NN.M`, `X-NN`, `Q-NN`, `AC-NN`, `D1–DN` |
 | Design system, screens, flows, voice | [docs/design-spec.md](docs/design-spec.md) | `DS-NN` |
+| Implementation tokens, typography scale, rendering math | [docs/design-system.md](docs/design-system.md) | Unified CSS tokens, Canvas/Living Light constants, WebP background budget |
+| Screen-by-screen transfer contracts and DOM hooks | [docs/design-reference.md](docs/design-reference.md) | Per-screen geometry, copy deltas, theme fallbacks, verification checklist |
 | Architecture, stack, data model, operations | [docs/tech-spec.md](docs/tech-spec.md) | `TS-NN` |
 | Local setup and deployment runbooks | [docs/guides/local-setup.md](docs/guides/local-setup.md) · [docs/guides/deploy.md](docs/guides/deploy.md) | Local workflow, deck scripts, Docker/Dokploy deployment |
 | Dated product research and feasibility spikes | [docs/research/](docs/research/README.md) | Public-safe research reports (`YYYY-MM-DD-<topic>.md`) |
@@ -92,11 +94,12 @@ During product discovery, visual exploration, and technical spikes:
 - **Public-safe reports** go in `docs/research/YYYY-MM-DD-<topic>.md` and are indexed in [docs/research/README.md](docs/research/README.md). Keep them factual, cited, and free of personal notes or copyrighted images.
 - **Local-only scratch material** (raw competitor screenshots, mood boards, unedited transcripts, exploratory briefs, interactive prototypes, and personal drafts) stays strictly on the local disk in `docs/drafts/`, `docs/references/`, `local/`, or `*.local.*` (ignored by `.gitignore`). Keep `docs/guides/` for enduring operational guides only, never temporary working briefs.
 - **One living draft per topic.** Update an existing working note in `docs/drafts/` instead of creating parallel documents for each iteration.
-- **Decision capture protocol.** Agents do not promote a draft to an authoritative spec without explicit owner approval, and do not leave an approved direction stranded in `docs/drafts/`. As soon as the owner approves a finding, direction, or prototype:
-  1. Propose (or immediately apply, if requested) the spec update in order: [docs/product-spec.md](docs/product-spec.md) first when user-visible behavior changes, then [docs/design-spec.md](docs/design-spec.md) and [docs/tech-spec.md](docs/tech-spec.md), with the decision date and change-log entry.
-  2. Move superseded context to [docs/archive/retired-specs.md](docs/archive/retired-specs.md).
-  3. Run `bun run check` to confirm no local-only paths or drafts leaked into tracked files.
-  4. List superseded files in `docs/drafts/` and ask the owner before deleting them.
+- **Decision capture protocol.** Agents do not promote a draft to an authoritative spec without explicit owner approval, and do not leave an approved direction stranded in `docs/drafts/` or `local/`. Follow [.agents/skills/design-handoff/SKILL.md](.agents/skills/design-handoff/SKILL.md) during visual prototyping and immediately upon owner approval:
+  1. Prepare clean WebP assets in `apps/web/public/backgrounds/` (if public-safe) and record exact tokens, rendering constants, DOM hooks, and copy deltas in [docs/design-system.md](docs/design-system.md) and [docs/design-reference.md](docs/design-reference.md).
+  2. Propose (or immediately apply, if requested) the spec update in order: [docs/product-spec.md](docs/product-spec.md) first when user-visible behavior changes, then [docs/design-spec.md](docs/design-spec.md) and [docs/tech-spec.md](docs/tech-spec.md), with the decision date and change-log entry.
+  3. Move superseded context to [docs/archive/retired-specs.md](docs/archive/retired-specs.md).
+  4. Run `bun run check:ci` to confirm no local-only paths, broken links, or drafts leaked into tracked files.
+  5. List superseded files in `docs/drafts/` and ask the owner before deleting them.
 - **Hold implementation while exploration is open.** When a product or visual direction is actively being reconsidered, mark the affected spec section `Open` or `(proposed)` instead of writing new code against unconfirmed assumptions.
 
 ## Skills and OpenSpec
