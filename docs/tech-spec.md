@@ -2,9 +2,9 @@
 
 | | |
 | --- | --- |
-| Status | Active technical baseline (`TS-01`–`TS-07`) |
-| Updated | 2026-12-28 |
-| Companion documents | [Product spec](product-spec.md) · [Design spec](design-spec.md) · [Research](research/README.md) |
+| Status | Active technical baseline (`TS-01`–`TS-07`) and visual reference (`TS-08`) |
+| Updated | 2026-12-29 |
+| Companion documents | [Product spec](product-spec.md) · [Design spec](design-spec.md) · [Design system](design-system.md) · [Design reference](design-reference.md) · [Research](research/README.md) |
 | Change history | [Change log](#7-change-log) |
 
 This document is the source of truth for Star Tarot's platform constraints, architectural decision records (ADRs), local-first storage model, deck asset handling, verification gates, and security posture (`TS-` IDs).
@@ -23,7 +23,7 @@ This document is the source of truth for Star Tarot's platform constraints, arch
 - **`TS-06` Application stack and Bun workspace layering (Approved, 2026-12-27; aligned with `zunh-dev/tonaris` static PWA slice).**
   - **Runtime & tooling:** Bun (`1.4.5+`, sole runtime for dev/build/test scripts), TypeScript (native/strict `tsc --noEmit`), `oxlint` + `oxfmt`, Playwright (`webkit` at `390 px` for e2e once added).
   - **Web app (`apps/web`):** Vite + React 19 + TanStack Router (client-side SPA, static `dist/` output ready for PWA hosting and Capacitor WebView) + `vite-plugin-pwa` (Workbox offline precaching).
-  - **Design system (`packages/ui`):** Tailwind CSS v4 + semantic `tokens.css` (Light Paper default + Dark Cosmos) + `@base-ui/react` + `lucide-react` + offline self-hosted `@fontsource` fonts (`Alice`, `Golos Text`, `PT Mono`).
+  - **Design system (`packages/ui`):** Tailwind CSS v4 + semantic `tokens.css` (Light Paper default + Indigo Dark Cosmos) + `@base-ui/react` + `lucide-react` + offline self-hosted `@fontsource` fonts (`Spectral`, `Golos Text`, `PT Mono`).
   - **Domain (`packages/domain`):** Pure framework-free TypeScript + Zod 4 schemas + `minisearch` (bilingual + indie fuzzy search) + `fflate` (low-memory `.zip` backup/restore + Obsidian `.md` export) + `bun test` unit suites.
   - **Local persistence (`apps/web/src/db`):** Dexie.js (`dexie` + `dexie-react-hooks`) over IndexedDB. Photos are cropped and compressed with the browser's own canvas (`TS-04`).
   - **Layering rule:** `apps/web → packages/domain, packages/ui`; `packages/ui →` no DB/domain; `packages/domain →` zero React, DOM, IndexedDB, or Node/Bun runtime imports.
@@ -51,6 +51,23 @@ This document is the source of truth for Star Tarot's platform constraints, arch
   - Database version 4 adds no tables. It fills the new fields of existing records: `system`, `isWhole`, and `hasReversed` of a deck, `text` of an extra card, and `companion` of a draw (`FR-08`).
   - Deletion removes the record at once and keeps it in memory for the undo period (`FR-01.7`) `(proposed)`.
   - Autosaving text fields own their text while focused. Binding them directly to an asynchronous IndexedDB query moves the caret during mid-text edits.
+
+### TS-08 Moth and screen background rendering reference
+
+Recorded 2026-12-28 and updated 2026-12-29 for the approved single-card Desk (`DS-18`) and provisional Echo and Atlas screens (`DS-01`). Exact CSS tokens, coordinates, path strings, and formulas live in [design-system.md](design-system.md); per-screen DOM contracts live in [design-reference.md](design-reference.md). Production UI integration is pending.
+
+- **Background assets (`apps/web/public/backgrounds/`).** Store each section background as an individual, aspect-ratio-clean WebP image so Workbox (`vite.config.ts`, `**/*.webp`) precaches it offline (`Q-01`) without runtime multi-panel cropping or heavy PNG downloads:
+  - `desk-moth-indigo.webp` (`396 × 793`, ~19 KB) — isolated central Moth frame with the Indigo 9-point sRGB color transfer baked in (no runtime SVG `feComponentTransfer` filter required; the exact table values are archived in [design-system.md](design-system.md#4-baked-indigo-color-transfer-cool-film)).
+  - `echo-ripple-indigo.webp` (`1080 × 720`, ~24 KB) — Echo water reflection source.
+  - `atlas-fern-indigo.webp` (`860 × 1290`, ~35 KB) — Atlas night herbarium background, rendered with `background-size: cover; background-position: center top` (never `100% 100%`).
+- **Layer order.** Place the offline WebP photograph behind a transparent Canvas 2D layer with screen blending on Desk. Draw the original scan, action labels, and inputs above both. Hide the canvas and decorative depth layers from assistive technology (`aria-hidden="true"`) and ignore pointer events. Never composite effects into deck images, stored photos, or backups.
+- **Geometry.** The Moth Canvas uses a `390 × 800` logical coordinate space inside the `430 px` max-width shell (`--app-max-width`, without any prototype toolbar offset). Center the card horizontally and vertically on the resting screen with height `min(78cqw, 38svh)`. Scale the backing buffer for display density (`clamp(2, devicePixelRatio, 3)`) and test wing `Path2D` membership in buffer coordinates.
+- **Distribution.** Use seed `17531`, three wing `Path2D` masks, five pollen sampling regions, five motion-blur trail vectors, 11 main four-point glints, and a heading exclusion box. Exact coordinates and parameter tables live in [design-system.md](design-system.md#5-moth-shimmer-and-living-light-specification-ds-18-ts-08).
+- **Timing.** Cache stationary flecks on an offscreen canvas. Animate ~13% of pollen and ~22% of trail flecks, plus glints, with independent phases. Space redraws at least `30 ms` apart when Living Light is active (reconciled from the `48 ms` static-shimmer study). Stop the loop off Desk, in a hidden document, or when shimmer is set to `off`. For reduced motion, draw one static frame at rest and respond to preference changes.
+- **Settings persistence (`FR-06.12`, `FR-06.13`).** Store `backgroundDepth: boolean` (default `true`) and `shimmerMode: "together" | "trail" | "off"` (default `"together"`) in `AppSettingsSchema` (`packages/domain/src/types.ts`) and Dexie `settings` (not ad-hoc `localStorage`), with defaults so `schemaVersion` stays `1` and older backups restore cleanly (`TS-05`).
+- **Living Light shutdown (`FR-06.12`).** Check `backgroundDepth` before requesting or listening for `DeviceOrientationEvent`. On disable, discard pending permission results via request token, detach listeners, clear calibration, and reset layer offsets (`--dx`, `--dy`, `x = y = 0`). Ignore tilt and pointer input while disabled. Respect `prefers-reduced-motion: reduce`. Verify the off state after reload and after leaving and returning to Desk.
+- **Echo and Atlas rendering (`DS-01`).** Keep filters and masks strictly on background layers. Echo keeps a sharp top ripple crop behind a `94 px` sticky header (fading to `111 px`), two blurred lower depth layers (`4 px`, `17 px`), and scroll-linked `--ripple` opacity reduction (`1 → 0.23` over `145 px`); if mobile Safari scroll jank appears during integration, pre-bake the blurred lower band into a companion WebP. Atlas uses a fixed viewport fern layer with `cover` sizing and a protective indigo gradient scrim.
+- **Verification.** Check `Together`, `Trail`, and `Off` with the same card at `320`, `390`, and `430` CSS pixels in both `ru` and `en` locales, plus `paper` and `cosmos` themes. Confirm centerline alignment, unchanged card scan pixels, rendered contrast (`Q-03` over brightest reflections at top and scrolled positions), `≥44 px` tap targets, `≥12 px` text, pause/off states, and reduced motion. Switching shimmer or depth settings must leave the draw, note, focus, and scroll position intact.
 
 ## 4. Data model, deck assets, and portability
 
@@ -145,3 +162,8 @@ This document is the source of truth for Star Tarot's platform constraints, arch
 | 2026-12-28 | Added approved progressive custom-deck card slot storage (`FR-06.9`) and pure `packages/domain` deterministic Comic structure engine (`FR-04.5`) to `TS-04`. |
 | 2026-12-28 | Documented card systems, built-in decks and their offline cache, mixed decks (`TS-04`), database version 4 (`TS-03`), and references by system (`TS-07`). |
 | 2026-12-28 | Renamed document header from working title Tarot Learn to Star Tarot, aligned starter deck pipeline note with `tooling/fetch-waite-smith-1909.py` (`cwebp`), aligned `TS-05` with approved `fflate` (`TS-06`), and linked operational guides in Section 6. |
+| 2026-12-28 | Recorded the Moth rendering reference, particle parameters and checks for Together and Trail (`TS-08`). |
+| 2026-12-29 | Added the Living Light input and shutdown rules to `TS-08`. |
+| 2026-12-29 | Recorded Indigo color values and layer boundaries in `TS-08`. |
+| 2026-12-29 | Recorded the Echo and Atlas background studies alongside the Desk reference (`TS-08`). |
+| 2026-12-29 | Reconciled `TS-08` with baked offline WebP backgrounds in `apps/web/public/backgrounds/`, `30 ms` Living Light frame cadence, `AppSettingsSchema` fields (`backgroundDepth`, `shimmerMode`), updated `TS-06` display font to `Spectral`, and linked [design-system.md](design-system.md) and [design-reference.md](design-reference.md). |

@@ -2,12 +2,12 @@
 
 | | |
 | --- | --- |
-| Status | Active specification (Option B IA, 3-role typography, custom decks, and card systems approved; visual refinements marked proposed) |
-| Updated | 2026-12-28 |
-| Companion documents | [Product spec](product-spec.md) · [Tech spec](tech-spec.md) · [Research](research/README.md) |
+| Status | Active specification (Option B IA, 3-role typography, custom decks, card systems, Moth Desk, Indigo dark theme, and photographic screen direction approved) |
+| Updated | 2026-12-29 |
+| Companion documents | [Product spec](product-spec.md) · [Design system](design-system.md) · [Design reference](design-reference.md) · [Tech spec](tech-spec.md) · [Research](research/README.md) |
 | Change history | [Change log](#6-change-log) |
 
-This document is the source of truth for Star Tarot's visual direction, anti-overload layout principles, information architecture, key screens, states, and voice (`DS-` IDs). Functional promises live in [product-spec.md](product-spec.md) (`FR-` IDs) and are not duplicated here. When visual studies produce approved screen geometry and code tokens, dedicated `docs/design-reference.md` and `docs/design-system.md` files may be added.
+This document is the source of truth for Star Tarot's visual direction, anti-overload layout principles, information architecture, key screens, states, and voice (`DS-` IDs). Functional promises live in [product-spec.md](product-spec.md) (`FR-` IDs) and are not duplicated here. Concrete code tokens, effect parameters, and screen-by-screen transfer contracts live in [design-system.md](design-system.md) and [design-reference.md](design-reference.md).
 
 ## How to read this document
 
@@ -18,13 +18,23 @@ This document is the source of truth for Star Tarot's visual direction, anti-ove
 ## 1. Visual direction and anti-overload principles
 
 - **`DS-01` Aesthetic direction ("high cosmos × cozy everyday life").** Lo-fi cosmic camp blended with analog film magic and gentle self-irony. The interface feels intimate, calm, tactile, and alive — avoiding both solemn esoteric kitsch and sterile App Store templates.
-- **`DS-02` Passe-partout frame around the card.** The interface acts as a quiet archival mount and study lab around external card artwork. Card art is presented cleanly by default without permanent text overlays, badges, or heavy nested card-in-card containers.
-- **`DS-18` Film sky as one replaceable layer *(proposed, 2026-12-28)*.** The lo-fi cosmic mood of `DS-01` comes from a single background layer: a faded film gradient, grain, a few four-point glints, and a thin prism arc behind the card.
-  - The layer carries no information. Glints stay clear of text, and text over the sky keeps the `Q-03` contrast. Another art direction can replace it without changing screens.
-  - It is tall on the empty Desk and short everywhere else. It fades out before the writing area.
-  - Nothing in it moves. Motion belongs to the card: one turn with a glint after an in-app draw, and none when the system asks for reduced motion.
-- **`DS-19` What every visual language keeps *(proposed, 2026-12-28)*.** The art direction is still open (`DS-01`, `DS-18`). A new direction may change the look, but not the way the app is used.
-  - **May change:** colors, fonts, corner radii, shadows, surfaces, the prism, and the whole sky layer. These live in `packages/ui/src/styles/tokens.css` and `Sky.tsx`. Screens hold no raw colors or radii.
+- **Screen backgrounds (approved 2026-12-29, DS-01).** Give each main section its own photographic subject. Choose it for the activity on that screen. Keep the sections related through indigo shadows, analog grain, selective focus and refracted light. Preserve a recognizable silhouette or reflection near the focal point. Let detail fall out of focus behind text. Keep original card art sharp and true to color.
+  - Place glints where the subject catches light. Use lines and marks to indicate a selection, connect entries or frame a detail. Avoid scattered decorative stars and recolored copies of another section’s image.
+  - **Current screen references (provisional, 2026-12-29).** Desk uses the moths in `DS-18`. Echo uses ripples on water to suggest recurrence. Keep the ripple and title visible as the timeline scrolls. Atlas uses a fern in double exposure, like a specimen viewed through a prism. Carry the same fern across Shelves, Symbols and All 78. A fine ring frames each symbol crop. A short warm line marks the selected tab.
+- **`DS-02` Passe-partout frame around the card.** Use negative space around the original scan. On the single-card Desk, keep the card centered and sharp against the soft background. Card art is presented cleanly by default without permanent text overlays, badges, or heavy nested card-in-card containers.
+- **`DS-18` Moth (Мотылёк) · single-card Desk. Approved 2026-12-28.** Use the same composition before and after the draw. Keep the deck or card on the centerline. The artwork is the sharpest element. Preserve its colors, aspect ratio and orientation.
+  - **Photograph.** A grainy midnight-indigo double exposure fills the first viewport. A large blurred blue wing enters from the lower left. Two smaller moths catch cyan and lilac light on the right. Keep one recognizable edge on each wing and let the opposite edge dissolve into a prismatic streak. Leave the center dark. Fade the photograph into the writing surface.
+  - **Indigo dark palette (Approved, 2026-12-29).** Indigo is the dark theme (`data-theme="cosmos"`) in Console; Warm Film Paper (`data-theme="paper"`) remains the default theme (`DS-11`). Use deep indigo shadows across the dark interface, translucent periwinkle surfaces, warm ivory text and icy cyan highlights. Preserve the warm edges of the wings and the full spectrum of the glints. Keep the original deck colors.
+  - **Hierarchy.** Center the italic serif title and smaller date and card metadata above the scan (`DS-13`). Place the `Details` and `Anchor` actions exclusively in the side margins (`≥12 px` labels, `≥44 px` tap targets per `Q-03`) and remove their duplicate buttons below the note field (Approved, 2026-12-29). A thin vertical line connects each small diamond to its labeled icon. A filled star marks an anchor. Below the card, use a translucent lavender note field with a fine pale outline and rounded corners. Keep the three navigation labels visible below their icons.
+  - **Light.** Follow the contours of the wings and the direction of the photographic blur. Leave dark gaps between clusters. Use mostly fine warm white and cool blue flecks, with occasional rose, mint and gold. Reserve four-point flashes for a few bright edges. Keep the artwork, labels and input free of glitter. Avoid a field of evenly scattered dots, physical props and ornamental frames.
+  - **Together (Вместе, default, Approved 2026-12-29).** Dense pollen follows the lit wing surfaces. A few larger glints and short, faint trails pick out their edges.
+  - **Trail (Шлейф).** Leave the wings mostly clear. Stretch the sparse flecks along the motion blur and taper their brightness with distance. Keep only a few points of light on the wings.
+  - **Shimmer selector (Approved, 2026-12-29).** Console offers a three-way selector — `Together | Trail | Off` (`Вместе | Шлейф | Без`) — beside Background depth (`FR-06.13`), defaulting to `Together`.
+  - **Motion.** Flecks stay in place when depth is off. Individual glints brighten and fade at different times. With reduced motion, show the same composition at rest. The background conveys no state. See [design-system.md](design-system.md) and [TS-08](tech-spec.md#ts-08-moth-and-screen-background-rendering-reference).
+  - **Living Light (Approved, 2026-12-29).** Place the background depth switch beside theme settings in Console (`FR-06.12`). Wing highlights and pollen move together. Near glints shift farther. Keep the card, labels and controls fixed. With depth off, return the layers to their neutral positions. Independent shimmer still follows the motion preference.
+  - **Open.** Photographic light-theme adaptation for Warm Film Paper remains open; Warm Film Paper retains its clean paper canvas while sharing the same layout geometry and action placement (`DS-19`). Empty Desk composition over Moth in Indigo requires a visual verification pass before release. The study controls and isolated effect tests are outside the approved design.
+- **`DS-19` Visual constraints *(proposed, 2026-12-28)*.** Apply these checks when adapting `DS-18` to a new photograph or theme.
+  - **May change:** the background crop, light masks, palette and surface tokens. Keep raw colors and radii in the token layer.
   - **Must stay:** clean card artwork (`X-01`), the order question → card → thought → outcome, the place of every action, and the `Q-03` targets.
   - **How it is checked:** every theme block in `tokens.css` must give at least `4.5:1` for each text and surface pair. A unit test in `packages/ui` reads the file and fails otherwise. Text over a decorated background is measured on rendered screenshots.
 - **`DS-03` Anti-overload and context-sensitive camp intensity.** Daily reading and study screens remain sparse and breathable so attention stays on the artwork and the user's own thought. Playful camp and self-irony are calibrated carefully so humor never clashes with a heavy or vulnerable day:
@@ -58,13 +68,13 @@ The interface does not show a control before it works, and it never opens a "com
 - **Default state:** two-layer card header (`DS-13`), unobstructed card artwork framed in passe-partout space (`DS-02`, `X-01`), clean **lavender capsule** for the user's first thought with the active anchor question/lens pinned directly above it so interpretation stays tied to the question asked (`FR-01.1`, `FR-01.3`), and a quiet time-agnostic strip below for recording **Later: how did it play out?** (`FR-01.6`).
 - **On-tap observation prompt:** VTS eye-training prompts stay hidden behind a small `? Prompt` trigger inside the lavender capsule header so the writing area stays clean when the user already knows what to write (`FR-01.3`). When a focus lens is set, the quiet field cue aligns with that lens.
 - **Reversed card presentation:** the `↑ Upright` / `↓ Reversed` switch appears only when *Use reversed cards* is enabled in Console (`FR-01.5`); switching to reversed smoothly rotates card artwork 180° inside the passe-partout frame.
-- **Tucked secondary capsules:** four quiet pills below the note strip for opt-in actions:
-  - `Detail layer` (toggles visual pins on card art, `DS-07`);
-  - `Classical ↗` (opens a mobile bottom sheet with four compact anti-overload blocks — *Essence*, *Keywords*, *Light*, *Shadow* — ordering *Shadow* first when reversed);
+- **Tucked secondary capsules:** below the note strip, keep opt-in actions without duplicating the side-margin controls (`DS-18`, Approved 2026-12-29):
+  - `Detail layer` and `★ Anchor` sit in the side margins beside the card artwork (`DS-18`, `DS-07`);
+  - `Classical ↗` (or `Guidebook` for cards without a classical reference — opens a mobile bottom sheet with four compact anti-overload blocks: *Essence*, *Keywords*, *Light*, *Shadow*, ordering *Shadow* first when reversed);
   - `Echo` (opens capped Echo Flash / card recurrence view, `DS-08`);
   - `+ To my meanings` (adds a phrase to the user's personal card dictionary).
 - **While writing `(proposed, 2026-12-28)`:** a small copy of the card appears beside the first-thought field, because the phone keyboard pushes the artwork off screen. Fields grow with the text and confirm each save with a quiet *Saved* hint.
-- **Entry controls `(proposed, 2026-12-28)`:** the date of the entry stands under the card name. Below the capsules, one quiet row holds the `★` Anchor toggle and `Edit`, which opens correction and deletion (`FR-01.7`). After a deletion, an undo bar stays above the bottom navigation for `8 s`.
+- **Entry controls `(proposed, 2026-12-28; updated 2026-12-29)`:** the date of the entry stands under the card name. Below the capsules, a quiet `Edit` action opens correction and deletion (`FR-01.7`; `★ Anchor` lives in the card side margin per `DS-18`). After a deletion, an undo bar stays above the bottom navigation for `8 s`.
 
 ### `DS-07` Detail Inspector and Symbol Dictionary
 
@@ -76,6 +86,7 @@ The interface does not show a control before it works, and it never opens a "com
 ### `DS-08` Echo Flash and Echo tab
 
 - **Echo Flash (repeat trigger on Desk):** elevates the cosmic-camp tone slightly with a wry recognition headline and a strict cap of **2–3 highest-signal rows** (most recent appearance, pinned `★` Anchor Echo, or same-lens match), showing date, `↑/↓` when reversed mode is on, original anchor question/lens (when set), short takeaway, and *"How it played out"* outcome (`FR-02.3`). Includes a quiet `All N echoes →` link and an optional milestone nudge to distill one phrase into *My meanings* (`FR-02.4`). It opens after the card has turned and never interrupts a user who is already writing `(proposed, 2026-12-28)`.
+- **Echo timeline (approved 2026-12-29).** Place card thumbnails beside a vertical line within each month. Highlight anchored entries on the line. Set the question in a larger italic serif, with the card name and date as quiet context. If there is no question, give the first impression the same emphasis. Keep the outcome with its entry and mark it with a short blue rule.
 - **Echo tab (chronology & patterns):** top pattern strip surfaces cold-start suit/number echoes, monthly repeats, and draws open for a later outcome; filter capsules narrow by `All`, `★ Anchors`, `With outcome`, `Still open`, `Comics`, and `↓ Reversed`; timeline rows keep `Question → Reading → Outcome` readable together (`FR-02.4`); older months collapse cleanly by default. `(proposed, 2026-12-28)` A repeated card in the strip opens its Card Portrait, and the open-outcome pattern applies the `Still open` filter. A suit, element, or number pattern narrows the timeline to the entries it counts. The monthly backup reminder (`FR-06.4`) is a card in this tab with `Download` and `Later`, and never a pop-up.
 
 ### `DS-09` Desk — Practice: Comic (grounded pair/triplet synthesis)
@@ -164,11 +175,11 @@ One interface serves every kind of deck (`FR-08.1`). A kind changes the words, t
 
 - **`DS-11` Typography (3 roles, Cyrillic + Latin) and token discipline.**
   - **Tightened 3-role typeface system (Approved, 2026-12-27):** limit the mobile interface to **3 distinct typographic voices** so typography never competes with card artwork or bloats PWA font payloads (bundled offline via `@fontsource`):
-    1. **Display serif — `Alice` (Approved, 2026-12-27):** primary card titles and expressive headings (warm, slightly vintage serif with native Cyrillic);
+    1. **Display serif — `Spectral` (Approved, 2026-12-29):** primary card titles, Echo questions, and expressive headings (screen-tuned serif with native Cyrillic and Latin upright and italic faces via `@fontsource/spectral`; replaces `Alice`, which lacked an italic face);
     2. **Clean sans — `Golos Text`:** body copy, UI controls, sheets, and personal note inputs;
     3. **Monospace — `PT Mono` (or `IBM Plex Mono`):** metadata, `≈` classical mapping hints, Echo rhythm counters, and dates.
   - **Signature surfaces:** personal notes use a soft **lavender capsule** surface (`DS-06`).
-  - **Theme & color tokens (Approved baseline, 2026-12-27):** ship both **Warm Film Paper** (light, default) and **Cosmic Twilight** (dark, toggleable in Console) through semantic CSS variables in `packages/ui/src/styles/tokens.css`, keeping raw hex values strictly inside the token layer. Exact palette refinements remain tunable through visual review. The 2026-12-28 tuning `(proposed)` moves Cosmic Twilight from violet to ink blue and darkens muted text on Warm Film Paper to meet `Q-03`. Corner radii, the prism strength, and pin colors are tokens too `(proposed)`, so a theme controls them (`DS-19`).
+  - **Theme & color tokens (Approved baseline, 2026-12-27; dark palette updated 2026-12-29):** ship both **Warm Film Paper** (`data-theme="paper"`, light, default) and **Indigo** (`data-theme="cosmos"`, dark, toggleable in Console) through semantic CSS variables in `packages/ui/src/styles/tokens.css`, keeping raw hex values strictly inside the token layer. Concrete unified tokens and contrast-checked values live in [design-system.md](design-system.md). Corner radii, refracted light, and pin colors remain tokenized so themes control them (`DS-19`).
 
 ## 5. Voice and copy
 
@@ -198,3 +209,9 @@ One interface serves every kind of deck (`FR-08.1`). A kind changes the words, t
 | 2026-12-28 | Added card systems, oracles, and mixed decks (`DS-21`), the *Mix decks* switch in `DS-04`, and the kind of deck in `DS-20`. |
 | 2026-12-28 | Approved the switch for reversed cards on the page of an own Lenormand or oracle deck (`DS-21`). |
 | 2026-12-28 | Renamed document header from working title Tarot Learn to Star Tarot and updated status header. |
+| 2026-12-28 | Approved Moth for the single-card Desk and both glitter treatments (`DS-02`, `DS-18`). Updated the scope of `DS-19`. |
+| 2026-12-29 | Recorded Living Light and the depth switch in `DS-18`. |
+| 2026-12-29 | Approved Indigo for the dark palette across screens (`DS-18`). |
+| 2026-12-29 | Paired the Echo timeline with diary typography (`DS-08`). |
+| 2026-12-29 | Recorded the shared photographic direction and provisional Desk, Echo and Atlas references (`DS-01`). |
+| 2026-12-29 | Locked Warm Film Paper as default theme with Indigo as dark theme (`DS-11`, `DS-18`), removed duplicate Details/Anchor buttons below Desk note (`DS-06`, `DS-18`), approved `Together` default with Console `Together \| Trail \| Off` selector (`DS-18`, `FR-06.13`), approved `Spectral` as display serif with true Cyrillic italic (`DS-11`), and added companion [design-system.md](design-system.md) and [design-reference.md](design-reference.md). |

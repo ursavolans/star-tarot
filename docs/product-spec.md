@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Status | Active specification (v1.0–v1.2 scope) |
-| Updated | 2026-12-28 |
+| Updated | 2026-12-29 |
 | Companion documents | [Design spec](design-spec.md) · [Tech spec](tech-spec.md) · [Research](research/README.md) |
 | Change history | [Change log](#8-change-log) |
 
@@ -168,6 +168,8 @@ All capabilities below share one unified information architecture structured by 
   - `(Approved, 2026-12-28)` The deck shell needs only a name. A new deck becomes the active deck at once, because it is the one in the user's hands.
 - **`FR-06.10` One entry, one deck (Approved, 2026-12-28).** Every draw and Comic remembers the deck it came from and always shows the art and names of that deck. The deck of a draw can be corrected later (`FR-01.7`). Echo counts a card across all decks, because the archetype is the same. When mixing is on (`FR-08.2`), an entry still has one main card and its deck; the added card remembers its own deck.
 - **`FR-06.11` Deleting a deck (Approved, 2026-12-28).** Deletion asks for confirmation, removes the deck's photos, names, and symbol pins, and can be undone for a short time. Entries always stay: standard cards then appear in the art of a built-in deck, and a card that existed only in that deck appears as a deleted card.
+- **`FR-06.12` Background depth (Approved, 2026-12-29).** Users can turn off the single-card Desk’s response to device tilt and pointer movement in Console. The choice persists on the device. Reading and writing work without sensor access.
+- **`FR-06.13` Background shimmer mode (Approved, 2026-12-29).** Users can select the single-card Desk shimmer treatment in Console beside Background depth: *Together* (default), *Trail*, or *Off*. The choice persists on the device and follows the system reduced-motion setting.
 
 ### FR-07 Shareable spread collage *(Open — see `D6`)*
 
@@ -244,3 +246,4 @@ All capabilities below share one unified information architecture structured by 
 | 2026-12-28 | Approved card systems and mixed decks (`FR-08`, `D9`, `AC-12`–`AC-14`): oracles that grow by themselves, the author's words, Lenormand, Marseille, and Thoth; one deck at a time by default with mixing as a setting. Added two built-in public-domain decks (`FR-06.1`) and adjusted `FR-06.10` and `FR-06.11` for them. |
 | 2026-12-28 | Approved the shared archetype across tarot systems (`FR-08.8`) and reversals per deck outside tarot (`FR-08.9`). Decided not to seek a licence for the Thoth artwork now (`FR-08.7`). |
 | 2026-12-28 | Renamed document header from working title Tarot Learn to Star Tarot and updated status header. |
+| 2026-12-29 | Added Console preferences for background depth (`FR-06.12`) and background shimmer mode (`FR-06.13`: Together default, Trail, Off). |
