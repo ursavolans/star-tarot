@@ -20,7 +20,7 @@ This document is the source of truth for Star Tarot's visual direction, anti-ove
 - **`DS-01` Aesthetic direction ("high cosmos × cozy everyday life").** Lo-fi cosmic camp blended with analog film magic and gentle self-irony. The interface feels intimate, calm, tactile, and alive — avoiding both solemn esoteric kitsch and sterile App Store templates.
 - **Screen backgrounds (approved 2026-12-29, DS-01).** Give each main section its own photographic subject. Choose it for the activity on that screen. Keep the sections related through indigo shadows, analog grain, selective focus and refracted light. Preserve a recognizable silhouette or reflection near the focal point. Let detail fall out of focus behind text. Keep original card art sharp and true to color.
   - Place glints where the subject catches light. Use lines and marks to indicate a selection, connect entries or frame a detail. Avoid scattered decorative stars and recolored copies of another section’s image.
-  - **Current screen references (provisional, 2026-12-29).** Desk uses the moths in `DS-18`. Echo uses ripples on water to suggest recurrence. Keep the ripple and title visible as the timeline scrolls. Atlas uses a fern in double exposure, like a specimen viewed through a prism. Carry the same fern across Shelves, Symbols and All 78. A fine ring frames each symbol crop. A short warm line marks the selected tab.
+  - **Current screen references (provisional, 2026-12-29).** Desk uses the moths in `DS-18`. Echo uses ripples on water to suggest recurrence. Keep the ripple and title visible as the timeline scrolls. Atlas uses a fern in double exposure, like a specimen viewed through a prism. Carry the same fern across Shelves, Symbols and All 78. A fine ring frames each symbol crop. A short warm line marks the selected tab. Card Portrait uses a faceted glass prism casting soft rainbow caustics across midnight indigo above the card hero, scrolling naturally into deep indigo behind meanings, anchors, and history.
 - **`DS-02` Passe-partout frame around the card.** Use negative space around the original scan. On the single-card Desk, keep the card centered and sharp against the soft background. Card art is presented cleanly by default without permanent text overlays, badges, or heavy nested card-in-card containers.
 - **`DS-18` Moth (Мотылёк) · single-card Desk. Approved 2026-12-28.** Use the same composition before and after the draw. Keep the deck or card on the centerline. The artwork is the sharpest element. Preserve its colors, aspect ratio and orientation.
   - **Photograph.** A grainy midnight-indigo double exposure fills the first viewport. A large blurred blue wing enters from the lower left. Two smaller moths catch cyan and lilac light on the right. Keep one recognizable edge on each wing and let the opposite edge dissolve into a prismatic streak. Leave the center dark. Fade the photograph into the writing surface.
@@ -117,16 +117,17 @@ The interface does not show a control before it works, and it never opens a "com
 - Compact result rows display card thumbnail, primary title, bilingual/classical hint, and a subtle status badge (such as recent Echo count or `★` anchor).
 - One tap selects the card and opens Card Dossier on Desk. The picker has no photo control, so logging stays one tap. In a custom deck, a card without a photo then offers *Add a photo* on its blank card (`DS-20`, `FR-06.9`) (Approved, 2026-12-28).
 
-### `DS-15` Card Portrait in Atlas *(proposed — pending detailed review)*
+### `DS-15` Card Portrait in Atlas *(Provisionally accepted, 2026-12-29)*
 
 - Opens when tapping any card inside **Atlas** (`Shelves`, `Symbols`, or `All 78`, `DS-10`).
-- Vertical order prioritizes distilled insight over raw logs:
-  1. Compact hero row with card artwork, two-layer title (`DS-13`), and quick pills (`Pins`, `Classical ↗`, `+ To shelf`);
-  2. **My meanings** lavender capsule (distilled user phrases + `+ add`);
-  3. Pinned **`★` Anchor Echo** card (when present), showing the saved takeaway and *"How it played out"* outcome;
-  4. Calm rhythm summary line (`14 times · 3 this month · 4 ↓ · last Dec 27`) and filter capsules (`All`, `★ Anchors`, `With outcome`, `↓ Reversed`);
-  5. Month-grouped Echo history with older months collapsed by default.
-- (Approved, 2026-12-28) A row *In other decks* shows the same archetype in every deck where it has a picture. A tap opens that picture in the close-up.
+- Vertical order prioritizes distilled insight over raw logs (Approved, 2026-12-29):
+  1. Compact hero row with unobstructed card artwork, two-layer title (`DS-13`), quiet rhythm line, `Log for today`, quick glass pills (`Details`, `Classical ↗` / `Guidebook`, `To shelf`), and inline shelf links;
+  2. **My meanings** lavender glass capsule (distilled user phrases + inline `+` input);
+  3. Pinned **`★` Anchor Echo** warm-bordered cards (when present), showing date, italic question/thought, and *"How it played out"* outcome;
+  4. **In other decks** horizontal row showing the same archetype in every deck where it has artwork (tapping opens close-up, Approved 2026-12-28);
+  5. **In comics** entries featuring this card (when present);
+  6. **Card history** with calm rhythm summary line (`14 times · 3 this month · 4 ↓`), filter capsules (`All`, `Still open`, `With outcome`, `Reversed`, lenses), and month-grouped timeline inheriting Echo's vertical thread, diamond anchor nodes, and diary typography (`DS-08`).
+- Detailed framing, tokens, and DOM hooks live in [design-reference.md](design-reference.md#6-card-portrait-data-pageatlas-data-detailtrue--provisionally-accepted-2026-12-29).
 
 ### `DS-16` Tap-loupe user pin creation *(proposed — pending detailed review)*
 
@@ -215,3 +216,4 @@ One interface serves every kind of deck (`FR-08.1`). A kind changes the words, t
 | 2026-12-29 | Paired the Echo timeline with diary typography (`DS-08`). |
 | 2026-12-29 | Recorded the shared photographic direction and provisional Desk, Echo and Atlas references (`DS-01`). |
 | 2026-12-29 | Locked Warm Film Paper as default theme with Indigo as dark theme (`DS-11`, `DS-18`), removed duplicate Details/Anchor buttons below Desk note (`DS-06`, `DS-18`), approved `Together` default with Console `Together \| Trail \| Off` selector (`DS-18`, `FR-06.13`), approved `Spectral` as display serif with true Cyrillic italic (`DS-11`), and added companion [design-system.md](design-system.md) and [design-reference.md](design-reference.md). |
+| 2026-12-29 | Provisionally accepted Card Portrait prism direction and section order (`DS-01`, `DS-15`: `My meanings` and `Anchor echoes` above `In other decks`). |

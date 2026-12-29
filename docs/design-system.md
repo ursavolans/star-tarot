@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Active implementation token and rendering contract (Spectral display serif, Indigo dark theme, Moth Canvas/Living Light, and WebP background assets frozen) |
+| Status | Active implementation token and rendering contract (Spectral display serif, Indigo dark theme, Moth Canvas/Living Light, and 4 WebP background assets frozen) |
 | Updated | 2026-12-29 |
 | Companion documents | [Design spec](design-spec.md) · [Design reference](design-reference.md) · [Tech spec](tech-spec.md) · [Product spec](product-spec.md) |
 
@@ -64,6 +64,8 @@ All pairs verified programmatically against the `packages/ui/src/tokens.test.ts`
 | `--echo-line` | `rgba(152, 190, 232, 0.42)` | Echo vertical timeline thread (`1 px`) |
 | `--echo-node-border` | `#acdbff` | Default timeline diamond border (`7 × 7 px`, rotated `45deg`) |
 | `--echo-anchor-fill` | `#ffdfaf` | Anchored timeline diamond fill (`border-color: #ffe7c9`, `box-shadow: 0 0 10px #ffd288`) |
+| `--echo-anchor-bg` | `rgba(20, 29, 56, 0.82)` | Card Portrait Anchor Echo glass card fill (light theme: `rgba(200, 155, 75, 0.09)`) |
+| `--echo-anchor-card-border` | `rgba(255, 218, 152, 0.32)` | Card Portrait Anchor Echo warm hairline border (light theme: `rgba(161, 118, 40, 0.28)`) |
 | `--echo-outcome-rule` | `#75bddc` | Echo outcome left accent rule (`1 px`, `padding-left: 9px`) |
 | `--echo-outcome-ink` | `#bcedf9` | Echo outcome text (`13.86:1` on `#101832`) |
 | `--atlas-tab-bar` | `#ffe4ad` | Active Atlas tab underline (`2 px`, `50%` width, `box-shadow: 0 0 9px #ffcd8b`) |
@@ -107,6 +109,8 @@ Three font roles bundled offline via `@fontsource` (zero network font dependenci
 | Echo entry question (or first thought if no question) | `--font-display` | Italic | `22px / 1.14` (`color: --capsule-lav-ink`) | `-0.02em` |
 | Echo entry body / outcome | `--font-sans` | Regular | `15px / 1.38` / `14px / 1.38` | `0` |
 | Atlas top tabs / section headings | `--font-display` | Regular (`italic` on active tab & `h2/h3`) | `18px` tabs / `24px` headings / `19px` symbol labels | `0` |
+| Card Portrait title (`h1`) / section `h2` | `--font-display` | Italic | `clamp(25px, 7.6cqw, 33px) / 1.06` / `22px / 1.15` | `-0.015em` / `0` |
+| Card Portrait entry headline | `--font-display` | Italic | `20px / 1.16` (`color: --capsule-lav-ink` on Indigo, `--ink-primary` on Paper) | `-0.015em` |
 | Bottom navigation labels | `--font-sans` | Regular (`500` active) | `13px / 1.2` | `0` |
 
 ## 4. Baked Indigo color transfer (`#cool-film`)
@@ -120,6 +124,16 @@ The approved Indigo Desk photograph is produced by cropping the central Moth fra
 | Blue (`feFuncB`) | `0.105, 0.216, 0.355, 0.485, 0.596, 0.690, 0.800, 0.896, 1.000` |
 
 Baking this transfer into `apps/web/public/backgrounds/desk-moth-indigo.webp` maps the original `#1c091b` shadows directly to `#101832` (`--surface-canvas`) and eliminates runtime SVG filter overhead on mobile Safari.
+
+### Baked Indigo prism grade (`portrait-prism-indigo.webp`)
+
+The Card Portrait prism photograph (`832 × 1248`) uses a 5-point piecewise-linear sRGB LUT that lifts deep shadows to the `#101832` Indigo floor while capping crystal specular peaks at `~0.80` so white ivory hero text stays legible over the caustics:
+
+| Channel | 5-point sRGB table values (`0/4` to `4/4`) |
+| --- | --- |
+| Red | `0.058, 0.190, 0.410, 0.620, 0.780` |
+| Green | `0.090, 0.240, 0.450, 0.650, 0.800` |
+| Blue | `0.192, 0.360, 0.560, 0.740, 0.860` |
 
 ## 5. Moth shimmer and Living Light specification (`DS-18`, `TS-08`)
 
@@ -189,3 +203,4 @@ Every section background ships as a single WebP file inside `apps/web/public/bac
 | `desk-moth-indigo.webp` | Desk (`DS-18`) | `396 × 793` | `< 30 KB` (current `18.5 KB`) | `center top / 100% 100%` over `100svh` hero with `linear-gradient(transparent 62%, var(--surface-canvas) 99%)` |
 | `echo-ripple-indigo.webp` | Echo (`DS-01`, `DS-08`) | `1080 × 720` | `< 40 KB` (current `24.2 KB`) | `cover` sharp header crop (`260 px` masked to `94–111 px`) + blurred lower depth layers |
 | `atlas-fern-indigo.webp` | Atlas (`DS-01`, `DS-10`) | `860 × 1290` | `< 50 KB` (current `35.3 KB`) | Fixed viewport layer with `center top / cover no-repeat` (never `100% 100%`) + indigo gradient scrim |
+| `portrait-prism-indigo.webp` | Card Portrait (`DS-01`, `DS-15`) | `832 × 1248` | `< 40 KB` (current `20.2 KB`) | Pure-CSS absolute upper stage (`540 px` tall, `center top / cover no-repeat`) scrolling away cleanly into `#101832` |

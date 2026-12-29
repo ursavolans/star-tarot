@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Active screen transfer contract (Desk Dossier approved; Echo and Atlas provisionally accepted; remaining screens pending art direction) |
+| Status | Active screen transfer contract (Desk Dossier approved; Echo, Atlas, and Card Portrait provisionally accepted; remaining screens pending art direction) |
 | Updated | 2026-12-29 |
 | Companion documents | [Design spec](design-spec.md) · [Design system](design-system.md) · [Tech spec](tech-spec.md) · [Product spec](product-spec.md) |
 
@@ -16,7 +16,7 @@ This document specifies screen-by-screen visual geometry, background layering, D
 | **Desk — Empty state** | Layout approved, Indigo visual check open | Same Moth composition before draw (`DS-18`) | Needs visual check over `desk-moth-indigo.webp` |
 | **Echo** | Provisionally accepted (2026-12-29) | Water ripples, depth-of-field blur, timeline + diary (`DS-08`) | Ready after EN/empty checks |
 | **Atlas** (Shelves, Symbols, All 78) | Provisionally accepted (2026-12-29) | Night herbarium fern in double exposure (`DS-01`, `DS-10`) | Ready after EN/empty/search checks |
-| **Card Portrait** | Pending art direction | Next screen to design | Not ready |
+| **Card Portrait** | Provisionally accepted (2026-12-29) | Faceted crystal prism & rainbow caustics on midnight indigo (`DS-01`, `DS-15`) | Ready for implementation |
 | **Practice: Comic** | Pending art direction | Light/lines connecting 2–3 cards | Not ready |
 | **Symbol page / Shelf page / Deck page** | Pending art direction | Inherits Atlas night herbarium family | Not ready |
 | **Bottom sheets** (Console, Close-up/Loupe, Echo Flash, Classical, Pickers, Import) | Functional baseline only | Quiet translucent Indigo surfaces | Not ready |
@@ -125,7 +125,45 @@ Place both controls in `ConsoleSheet.tsx` directly below the `Theme` selector (s
 - **Symbols tab:** 3-column grid (`row-gap: 25px`), circular `.loupe-crop` (`width: 87%`, `border-radius: 50%`, `outline: 1px solid var(--atlas-loupe-ring)`, `outline-offset: 4px`), symbol title in `19 px` display serif, count in `12–13 px` `--ink-muted`.
 - **All 78 tab:** suit filter chips (`--accent-primary` active fill with `--ink-on-accent` label), suit section titles in `24 px` italic display serif, 3-column card grid (2-column when one suit series is selected), quiet `×N` counter in `--accent-gold-ink`.
 
-## 6. Transfer verification checklist (required before merging implementation)
+## 6. Card Portrait (`data-page="atlas" data-detail="true"`) — Provisionally accepted (2026-12-29)
+
+### Background and framing (`cosmos` / Indigo)
+
+- Asset: `apps/web/public/backgrounds/portrait-prism-indigo.webp` (`832 × 1248`, `20.2 KB`).
+- Render inside `.app-shell` (`isolation: isolate`) as an `aria-hidden="true"` absolute upper stage (`position: absolute; inset: 0 0 auto; height: 540px; z-index: -2; pointer-events: none`), scrolling naturally above the reading column so the crystal highlight never sits behind scrolled text cards:
+  `radial-gradient(62% 44% at 62% 28%, rgba(16, 24, 50, 0.42), transparent 72%), linear-gradient(180deg, rgba(9, 15, 33, 0.16) 0%, rgba(16, 24, 50, 0.08) 22%, rgba(16, 24, 50, 0.56) 64%, #101832 100%), url("/backgrounds/portrait-prism-indigo.webp") center top / cover no-repeat`
+- Sticky detail header (`min-height: 60px`, `z-index: 20`): left `Back` pill and right `Console` icon button use `--surface-pill-scrim` + `backdrop-filter: blur(10px)` (`44 × 44 px` minimum). Header backdrop fades scrolled entries smoothly with `linear-gradient(180deg, rgba(11, 18, 42, 0.88) 0%, rgba(16, 24, 50, 0.68) 70%, transparent 100%)` and `backdrop-filter: blur(8px)`.
+- *Performance note:* pure CSS only — zero JS scroll listeners and zero `position: fixed` live blur repaints on mobile Safari.
+
+### Vertical geometry and typography
+
+- **Section order (updated 2026-12-29, `DS-15`):** `Hero` → `My meanings` → `Anchor echoes` → `In other decks` → `In comics` → `Card history`. Distilled personal meanings and anchor echoes move above `In other decks` so personal insight appears in the first screenfold.
+- **Hero row:** unobstructed card scan (`height: 192px`, `158px` at `≤360px`, `border-radius: 7px`, `--shadow-card`) on the left; on the right:
+  - Card title (`h1`): italic `Spectral`, `clamp(25px, 7.6cqw, 33px) / 1.06`, `--shadow-text-indigo`, `overflow-wrap: anywhere`.
+  - Subtitle: italic `Spectral` `15px` (`--accent-primary`) for standard classical subtitles, or `PT Mono` `12.5px` for `≈` two-layer indie hints (`DS-13`).
+  - Quiet rhythm line (when `rhythm.total > 0`): `PT Mono` `12px`, `--ink-secondary` + `--shadow-text-indigo`.
+  - Primary action (`Log for today`): full-width `44px` pill (`--accent-primary` fill, `--ink-on-accent` label, `14.5px` medium `Golos Text`).
+- **Quick opt-in pills under hero:** 3-column (or 2-column without reference) glass buttons (`Details`, `Classical` / `Guidebook`, `To shelf`) with `16 px` icons (`ScanSearch`, `BookOpenText`, `Bookmark`), `min-height: 44px`, `13px` (`12px` at `≤360px`), `--surface-glass` + `--border-hairline`.
+- **Shelf links (when assigned):** inline list with italic `Spectral` `16px` underlined buttons (`min-height: 44px` tap target).
+- **My meanings capsule:** Desk lavender glass capsule (`--capsule-lav-gradient`, `--capsule-lav-border`, `border-radius: 26px`, `backdrop-filter: blur(16px)`), italic `22px` `Spectral` heading, `6 × 6 px` rotated diamond bullets (`--echo-node-border`), `44 × 44 px` delete/add buttons, `16px` inline input.
+- **Anchor echoes:** `22px` italic `Spectral` heading with `9 × 9 px` glowing gold diamond (`--echo-anchor-fill`); each anchor sits in a warm-bordered indigo glass card (`--echo-anchor-bg`, `--echo-anchor-card-border`, `border-radius: 20px`) using shared Echo diary typography (`entry-headline` `20px` italic `Spectral`, `entry-body` `15px`, `entry-outcome` with `--echo-outcome-rule`).
+- **In other decks / In comics:** `22px` italic `Spectral` headings; unobstructed `84 px`-wide deck thumbnails in horizontal scroll strip (`In other decks`); translucent glass cards with `-18 px` overlapping `70 px`-tall thumbnails (`In comics`).
+- **Card history:** inherits Echo timeline + diary language (`1 px` `--echo-line` thread, `7 × 7 px` diamonds, gold glowing diamond when `data-anchor="true"`, italic `Spectral` question or first thought via `EntryText variant="diary"`, `--echo-outcome-rule` outcomes, `44 px` filter chips, collapsible month toggles). Omits repeated card thumbnails since all rows belong to the same card; displays date + lens and optional `↓` reversed arrow.
+
+### Semantic DOM hooks and component deltas (`CardPortrait.tsx`, `EntryText.tsx`)
+
+- Add `data-detail="true"` on `.app-shell` when viewing detail pages inside Atlas so `.portrait-bg` replaces the Atlas fern background cleanly.
+- Move the `In other decks` section below `My meanings` and `Anchor echoes` inside `CardPortrait.tsx`.
+- Reuse `EntryText` with explicit `variant="diary"` so questions (or first thoughts when no question is set) receive `.entry-headline` and outcomes receive `.entry-outcome` directly in JSX without fragile CSS selectors.
+- Mark timeline `<li>` items with `data-anchor={entry.isAnchor ? "true" : undefined}`.
+- No duplicate controls introduced; no new settings or i18n keys required (all labels already exist in `ru.json` and `en.json`).
+
+### Light theme (`paper`) and verified states
+
+- `data-theme="paper"` hides `.portrait-bg`, shows the light `.paper-sky` wash, and preserves identical section order, tap targets, and typography (`DS-19`).
+- Verified at `320 px`, `390 px`, and `430 px` (`0 px` overflow, `minFont = 12 px`, `minTap = 44 px`), across `ru` and `en`, long two-layer indie title (*Хранительница Мотыльков · ≈ Королева Пентаклей*), empty card (*The Star*), scrolled sections, and both `cosmos` and `paper` themes.
+
+## 7. Transfer verification checklist (required before merging implementation)
 
 Every screen above must pass all checks before merge:
 
