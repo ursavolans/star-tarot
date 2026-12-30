@@ -10,7 +10,6 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       useCredentials: true,
-      includeAssets: ["favicon.svg", "decks/waite-smith-1909/*.webp"],
       manifest: {
         name: "Star Tarot",
         short_name: "Star Tarot",
