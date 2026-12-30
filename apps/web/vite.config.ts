@@ -9,6 +9,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
+      useCredentials: true,
       includeAssets: ["favicon.svg", "decks/waite-smith-1909/*.webp"],
       manifest: {
         name: "Star Tarot",
@@ -31,8 +32,18 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,woff2,webp}"],
         // Only the starter deck is installed with the app. Others come when they are used.
-        globIgnores: ["decks/!(waite-smith-1909)/**"],
+        // access-config.js is generated at container startup and handled via NetworkFirst below.
+        globIgnores: ["decks/!(waite-smith-1909)/**", "access-config.js"],
         runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname === "/access-config.js",
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "access-config",
+              networkTimeoutSeconds: 3,
+              cacheableResponse: { statuses: [200] },
+            },
+          },
           {
             urlPattern: ({ url }) => url.pathname.startsWith("/decks/"),
             handler: "CacheFirst",

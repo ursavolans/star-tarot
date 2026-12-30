@@ -42,7 +42,7 @@ export function BottomSheet({
               <div className="shrink-0 px-5 pt-2.5">
                 <div className="mx-auto h-1 w-9 rounded-full bg-rule" />
                 <div className="flex min-h-14 items-center justify-between gap-3">
-                  <Drawer.Title className="font-display text-[22px] leading-tight">
+                  <Drawer.Title className="font-display italic text-[22px] leading-tight">
                     {title}
                   </Drawer.Title>
                   <Drawer.Close

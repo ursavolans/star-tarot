@@ -11,3 +11,4 @@ export * from "./comic.ts";
 export * from "./decks.ts";
 export * from "./deck-import.ts";
 export * from "./photo-frame.ts";
+export * from "./access.ts";

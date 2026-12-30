@@ -47,6 +47,9 @@
     "meaningPlaceholder": "One phrase of your own for this card",
     "meaningSave": "Add",
     "pinAnchor": "Anchor echo",
+    "anchorShort": "Anchor",
+    "anchoredShort": "Pinned",
+    "repeatsShort": "Repeats",
     "pickerTitle": "Which card came up?",
     "pickerPlaceholder": {
       "tarot": "Hermit, Отшельник, swords",
@@ -134,7 +137,13 @@
     "title": "Console",
     "theme": "Theme",
     "themePaper": "Warm paper",
-    "themeCosmos": "Dark cosmos",
+    "themeCosmos": "Indigo",
+    "depth": "Background depth",
+    "depthSub": "Light and wings follow device tilt or pointer movement.",
+    "shimmer": "Background shimmer",
+    "shimmerTogether": "Together",
+    "shimmerTrail": "Trail",
+    "shimmerOff": "Off",
     "language": "Language",
     "mix": "Mix decks",
     "mixSub": "Lay a card from another deck beside your card of the day, or build a comic from several decks.",
@@ -407,5 +416,16 @@
     "bookNote": "Copy what matters from the guidebook. The text stays with you: in the app and in your copies.",
     "importSummary": "Cards to add: {n} of {total}. Names come from the files, and you can fix them later.",
     "deleteConfirm": "The cards of this deck will be deleted with their photos and the author's words. Entries stay, but without names and pictures."
+  },
+  "access": {
+    "subtitle": "Enter the passcode to open the journal.",
+    "label": "Passcode",
+    "placeholder": "Passcode",
+    "show": "Show passcode",
+    "hide": "Hide passcode",
+    "submit": "Unlock",
+    "wrong": "That passcode did not match. Check it and try again.",
+    "rememberNote": "Unlocked once on this device, including offline.",
+    "lockNow": "Lock app"
   }
 }

@@ -1,14 +1,13 @@
 import { findComboEcho, getCard, type Comic } from "@tarot-learn/domain";
-import { ArrowDown, ArrowLeftRight, ChevronDown, ChevronRight } from "lucide-react";
+import { ArrowDown, ArrowLeftRight, ChevronDown, ChevronRight, PencilLine } from "lucide-react";
 import { useState } from "react";
 import { db } from "../../db/tarot-db.ts";
 import { formatDay } from "../../i18n/index.ts";
 import { useCardTitle, useJournal, type CloseUpTarget } from "../../journal.tsx";
 import { CardThumb } from "../CardArt.tsx";
-import { AutosaveTextarea, Button } from "../controls.tsx";
+import { AutosaveTextarea } from "../controls.tsx";
 import { OutcomeField } from "../OutcomeField.tsx";
 import { PinnedQuestion } from "../QuestionField.tsx";
-import { Glint } from "../Sky.tsx";
 import { ComicEditSheet } from "./ComicEditSheet.tsx";
 import { ComicStructure } from "./ComicStructure.tsx";
 import { ConnectorSheet, connectorLabel } from "./ConnectorSheet.tsx";
@@ -53,19 +52,17 @@ export function ComicBoard({
   }
 
   return (
-    <div className="flex flex-1 flex-col gap-4 px-5 pt-1 pb-6">
+    <div className="flex flex-1 flex-col gap-3.5 px-5 pt-1 pb-6">
       <h1 className="sr-only">{dict.comic.label}</h1>
-      <p className="text-center font-mono text-[13px] text-ink-secondary">
-        {formatDay(comic.createdAt, settings.locale)}
+      <p className="text-center font-mono text-[12px] text-ink-muted">
+        {formatDay(comic.createdAt, settings.locale)} · {isPair ? dict.comic.two : dict.comic.three}
       </p>
 
       <section aria-label={sequence}>
-        <ol className={`mx-auto flex justify-center gap-3 ${isPair ? "max-w-[280px]" : ""}`}>
+        <ol className={`mx-auto flex justify-center gap-2.5 ${isPair ? "max-w-[270px]" : ""}`}>
           {comic.cards.map(({ cardId, orientation, deckId = comic.deckId }, index) => (
             <li key={`${index}-${cardId}`} className="min-w-0 flex-1 text-center">
-              {roleNames && (
-                <p className="mb-1.5 truncate text-[14px] text-ink-secondary">{roleNames[index]}</p>
-              )}
+              {roleNames && <p className="comic-role-tag">{roleNames[index]}</p>}
               <button
                 type="button"
                 onClick={() =>
@@ -83,13 +80,13 @@ export function ComicBoard({
                   reversed={orientation === "reversed"}
                   className="card-art w-full"
                 />
-                <span className="mt-2 block text-[14px] leading-tight text-balance">
+                <span className="comic-card-title">
                   {cardTitle(cardId)}
                   {orientation === "reversed" && (
                     <ArrowDown
-                      size={14}
+                      size={13}
                       aria-label={dict.common.reversed}
-                      className="ml-1 inline align-[-2px] text-ink-muted"
+                      className="ml-1 inline align-[-1px] text-ink-muted"
                     />
                   )}
                 </span>
@@ -97,77 +94,74 @@ export function ComicBoard({
             </li>
           ))}
         </ol>
-        {/* Links sit below the artwork, near the seam they join (X-01). */}
+
+        {/* Seam connectors + swap controls directly under the card gaps (X-01). */}
         <div className="mt-3 flex justify-evenly gap-2">
           {comic.connectors.map((connector, index) => (
-            <div key={index} className="flex min-w-0">
-              <div className="flex min-w-0 rounded-pill border border-hairline bg-mat text-[14px]">
-                <button
-                  type="button"
-                  aria-haspopup="dialog"
-                  onClick={() => setGap(index)}
-                  className="min-h-11 min-w-11 truncate py-1 pr-0.5 pl-3.5 text-ink"
-                >
-                  {connectorLabel(connector, dict)}
-                </button>
-                <button
-                  type="button"
-                  aria-label={`${dict.comic.swap}: ${cardTitle(comic.cards[index]!.cardId)}, ${cardTitle(comic.cards[index + 1]!.cardId)}`}
-                  onClick={() => swap(index)}
-                  className="flex min-h-11 w-11 shrink-0 items-center justify-center text-ink-muted active:text-ink"
-                >
-                  <ArrowLeftRight size={17} />
-                </button>
-              </div>
+            <div key={index} className="conn-pill">
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => setGap(index)}
+                className="conn-label-btn"
+              >
+                {connectorLabel(connector, dict)}
+              </button>
+              <button
+                type="button"
+                aria-label={`${dict.comic.swap}: ${cardTitle(comic.cards[index]!.cardId)}, ${cardTitle(comic.cards[index + 1]!.cardId)}`}
+                onClick={() => swap(index)}
+                className="conn-swap-btn"
+              >
+                <ArrowLeftRight size={16} />
+              </button>
             </div>
           ))}
         </div>
       </section>
 
-      <PinnedQuestion question={comic.question} className="mt-1 text-center" />
+      <PinnedQuestion question={comic.question} className="text-center" />
 
-      <section className="lavender-capsule px-4 pt-1.5 pb-2.5">
+      {/* Open frameless story area topped by prismatic hairline (DS-09) */}
+      <section className="prism-top">
         <div className="flex items-center justify-between">
-          <h2 className="text-[14px] font-medium">{dict.comic.story}</h2>
+          <h2 className="text-[13.5px] font-medium text-ink-secondary">{dict.comic.story}</h2>
           <button
             type="button"
             aria-expanded={checking}
             onClick={() => setChecking(!checking)}
-            className="-mr-1 min-h-11 px-1 text-[14px] underline decoration-lav-border underline-offset-4"
+            className="-mr-1 min-h-11 min-w-11 px-1 text-[13.5px] text-ink-secondary underline decoration-hairline underline-offset-4"
           >
             {dict.comic.check}
           </button>
         </div>
         {checking && (
-          <p className="mb-2.5 rounded-capsule-inner bg-lav-chip px-3.5 py-2.5 text-[15px] leading-snug">
+          <p className="vts-cue mb-2 text-[14px] leading-snug text-ink-secondary">
             {dict.comic.checkText}
           </p>
         )}
         <AutosaveTextarea
-          minRows={2}
+          minRows={3}
           value={comic.story}
           onSave={(story) => update({ story })}
           savedLabel={dict.common.saved}
           aria-label={dict.comic.story}
           placeholder={`${sequence}…`}
-          className="text-[17px] placeholder:text-lav-placeholder"
+          className="desk-textarea"
         />
       </section>
-
-      <OutcomeField value={comic.outcomeText} onSave={update} />
 
       {echo && (
         <button
           type="button"
           onClick={() => go.comic(echo.comic.id)}
-          className="flex min-h-12 items-center gap-2.5 text-left text-[15px] leading-snug active:opacity-70"
+          className="anchor-editorial flex min-h-12 w-full items-center gap-2.5 text-left text-[14px] leading-snug active:opacity-70"
         >
-          <Glint size={17} className="shrink-0 text-gold" />
-          <span className="flex-1">
+          <span className="flex-1 text-ink">
             {echo.kind === "triplet"
               ? dict.comic.comboTriplet
               : dict.comic.comboPair.replace("{cards}", echo.cardIds.map(cardTitle).join(" + "))}
-            <span className="block font-mono text-[13px] text-ink-muted">
+            <span className="mt-0.5 block font-mono text-[12px] text-ink-muted">
               {formatDay(echo.comic.createdAt, settings.locale)}
             </span>
           </span>
@@ -175,23 +169,29 @@ export function ComicBoard({
         </button>
       )}
 
-      <div className="grid grid-cols-2 gap-2.5">
-        {hasStructure && (
-          <Button
-            tone="quiet"
+      <OutcomeField value={comic.outcomeText} onSave={update} />
+
+      <div className="entry-utils">
+        {hasStructure ? (
+          <button
+            type="button"
             aria-expanded={showStructure}
             onClick={() => setShowStructure(!showStructure)}
+            className="entry-util-btn"
           >
             {dict.comic.structure}
             <ChevronDown
-              size={17}
+              size={16}
               className={`text-ink-muted transition-transform ${showStructure ? "rotate-180" : ""}`}
             />
-          </Button>
+          </button>
+        ) : (
+          <span />
         )}
-        <Button tone="quiet" className="only:col-span-2" onClick={() => setEditing(true)}>
+        <button type="button" onClick={() => setEditing(true)} className="entry-util-btn">
+          <PencilLine size={15} />
           {dict.desk.edit}
-        </Button>
+        </button>
       </div>
       {hasStructure && showStructure && <ComicStructure comic={comic} />}
 

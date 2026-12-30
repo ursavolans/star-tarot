@@ -2,7 +2,6 @@ import type { FocusLens } from "@tarot-learn/domain";
 import { useId, useState } from "react";
 import { useJournal } from "../journal.tsx";
 import { BottomSheet } from "./BottomSheet.tsx";
-import { Chip } from "./controls.tsx";
 
 const LENSES: FocusLens[] = ["resource", "choice", "advice", "action"];
 
@@ -15,15 +14,16 @@ export function LensChips({
 }) {
   const { dict } = useJournal();
   return (
-    <div role="group" aria-label={dict.desk.lensLabel} className="flex flex-wrap gap-x-1.5">
+    <div role="group" aria-label={dict.desk.lensLabel} className="underline-strip">
       {LENSES.map((lens) => (
-        <Chip
+        <button
           key={lens}
-          pressed={value === lens}
+          type="button"
+          aria-pressed={value === lens}
           onClick={() => onChange(value === lens ? null : lens)}
         >
           {dict.lenses[lens]}
-        </Chip>
+        </button>
       ))}
     </div>
   );
@@ -46,17 +46,17 @@ export function QuestionField({
   const [reframing, setReframing] = useState(false);
 
   return (
-    <div>
-      <div className="flex min-h-11 items-center justify-between gap-3 text-[14px]">
-        <label htmlFor={id} className="text-ink-secondary">
+    <div className="prism-top">
+      <div className="flex min-h-11 items-center justify-between gap-3 text-[13.5px]">
+        <label htmlFor={id} className="font-medium text-ink-secondary">
           {dict.desk.questionLabel}
         </label>
         <button
           type="button"
           onClick={() => setReframing(true)}
-          className="-mr-1 min-h-11 px-1 underline decoration-rule underline-offset-4"
+          className="-mr-1 min-h-11 min-w-11 px-1 text-ink-secondary underline decoration-hairline underline-offset-4"
         >
-          {dict.question.reframe}
+          ? {dict.question.reframe}
         </button>
       </div>
       <input
@@ -66,7 +66,7 @@ export function QuestionField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={dict.desk.questionPlaceholder}
-        className="h-11 w-full border-b border-rule bg-transparent text-[18px] text-ink placeholder:text-ink-muted focus:border-ink"
+        className="font-display italic h-11 w-full bg-transparent text-[20px] text-ink placeholder:text-ink-muted"
       />
 
       <BottomSheet
@@ -85,7 +85,7 @@ export function QuestionField({
                   onChange(question);
                   setReframing(false);
                 }}
-                className="min-h-12 w-full py-2.5 text-left text-[17px] leading-snug active:opacity-70"
+                className="font-display italic min-h-12 w-full py-2.5 text-left text-[19px] leading-snug active:opacity-70"
               >
                 {question}
               </button>
@@ -111,13 +111,9 @@ export function PinnedQuestion({
   const { dict } = useJournal();
   if (!question && !lens) return null;
   return (
-    <p className={`text-[16px] leading-snug text-balance ${className}`}>
-      {question}{" "}
-      {lens && (
-        <span className="inline-block rounded-pill bg-gold-surface px-2.5 py-0.5 text-[13px] text-gold-ink">
-          {dict.lenses[lens]}
-        </span>
-      )}
+    <p className={`pinned-question ${className}`}>
+      {lens && <span className="pinned-lens">{dict.lenses[lens]}</span>}
+      {question && <span className="pinned-text">{question}</span>}
     </p>
   );
 }

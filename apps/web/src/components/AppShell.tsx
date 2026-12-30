@@ -16,7 +16,7 @@ import {
   RectangleVertical,
   SlidersHorizontal,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   DEFAULT_SETTINGS,
   createDraw,
@@ -34,12 +34,12 @@ import { CardPortrait } from "./CardPortrait.tsx";
 import { CloseUpSheet } from "./CloseUpSheet.tsx";
 import { ComicScreen } from "./comic/ComicScreen.tsx";
 import { ConsoleSheet } from "./ConsoleSheet.tsx";
-import { IconButton, Segmented } from "./controls.tsx";
+import { IconButton } from "./controls.tsx";
 import { DeckPage } from "./decks/DeckPage.tsx";
 import { DeckButton, DeckSheet } from "./decks/DeckSheet.tsx";
 import { DeskScreen, EMPTY_DRAFT } from "./DeskScreen.tsx";
 import { EchoScreen } from "./EchoScreen.tsx";
-import { Sky } from "./Sky.tsx";
+import { Sky, type DeskAttentionState } from "./Sky.tsx";
 import { UndoBar } from "./UndoBar.tsx";
 
 const route = getRouteApi("/");
@@ -89,9 +89,16 @@ export function AppShell() {
   const router = useRouter();
   const canGoBack = useCanGoBack();
 
+  const shellRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+
   const [consoleOpen, setConsoleOpen] = useState(false);
   const [choosingDeck, setChoosingDeck] = useState(false);
   const [closeUp, setCloseUp] = useState<CloseUpTarget | null>(null);
+  const [deskState, setDeskState] = useState<DeskAttentionState>("rest");
+  const [guestAway, setGuestAway] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
   // Kept here so a half-typed question or an Atlas search survives switching tabs.
   const [draft, setDraft] = useState(EMPTY_DRAFT);
   const [atlasView, setAtlasView] = useState(DEFAULT_ATLAS_VIEW);
@@ -144,10 +151,48 @@ export function AppShell() {
       ?.setAttribute("content", getComputedStyle(root).getPropertyValue("--sky-top").trim());
     try {
       localStorage.setItem("theme-hint", theme);
+      localStorage.setItem("locale-hint", locale);
     } catch {
       // Private browsing can refuse storage; the hint is only cosmetic.
     }
   }, [theme, locale]);
+
+  // Reset scroll mask & Desk attention state on route switches.
+  useEffect(() => {
+    setDeskState("rest");
+    setGuestAway(false);
+    setScrolled(false);
+    mainRef.current?.scrollTo(0, 0);
+  }, [view, cardId, shelfId, symbolId, deckId]);
+
+  // iOS Safari visualViewport keyboard pinning while writing on Desk (`DS-18`, `TS-08`).
+  useEffect(() => {
+    const shell = shellRef.current;
+    if (!shell) return;
+    const vv = window.visualViewport;
+    if (deskState !== "write" || !vv) {
+      shell.style.removeProperty("--vv-h");
+      shell.style.removeProperty("transform");
+      return;
+    }
+
+    function syncViewport() {
+      if (!shell || !vv) return;
+      shell.style.setProperty("--vv-h", `${Math.round(vv.height)}px`);
+      shell.style.transform = vv.offsetTop ? `translateY(${Math.round(vv.offsetTop)}px)` : "";
+      window.scrollTo(0, 0);
+    }
+
+    syncViewport();
+    vv.addEventListener("resize", syncViewport);
+    vv.addEventListener("scroll", syncViewport);
+    return () => {
+      vv.removeEventListener("resize", syncViewport);
+      vv.removeEventListener("scroll", syncViewport);
+      shell.style.removeProperty("--vv-h");
+      shell.style.removeProperty("transform");
+    };
+  }, [deskState]);
 
   // Wait for local data instead of flashing an empty Desk over a resting card.
   if (!journal) return <div className="app-shell" />;
@@ -169,6 +214,11 @@ export function AppShell() {
     view === "atlas" ? journal.shelves.find((candidate) => candidate.id === shelfId) : undefined;
   const isDetailPage = Boolean(isCard || shelf || deck || (inAtlas && symbolId));
 
+  const effectiveDeskState: DeskAttentionState =
+    view === "desk" ? (activeDraw ? deskState : "empty") : "rest";
+  const isLook = effectiveDeskState === "look";
+  const isWrite = effectiveDeskState === "write";
+
   async function logForToday(id: string, fromDeckId: string) {
     await createDraw({ cardId: id, deckId: fromDeckId, source: "table" });
     await navigate({ search: {} });
@@ -184,123 +234,165 @@ export function AppShell() {
 
   return (
     <JournalProvider value={journal}>
-      <div className="app-shell">
-        <Sky tall={onDesk && !resting} />
+      <div
+        ref={shellRef}
+        className="app-shell"
+        data-page={view}
+        data-detail={isDetailPage ? "true" : undefined}
+        data-state={effectiveDeskState}
+      >
+        <Sky
+          page={view}
+          isDetail={isDetailPage}
+          isPortrait={isCard}
+          anchored={Boolean(view === "desk" && activeDraw?.isAnchor)}
+          guestAway={guestAway}
+          theme={settings.theme}
+          backgroundDepth={settings.backgroundDepth}
+          shimmerMode={settings.shimmerMode}
+        />
 
-        <header className="flex min-h-16 items-center gap-1 px-5 pt-[max(6px,env(safe-area-inset-top))]">
-          {isDetailPage ? (
-            <button
-              type="button"
-              onClick={() =>
-                canGoBack ? router.history.back() : void navigate({ search: { view: "atlas" } })
-              }
-              className="-ml-2 flex min-h-11 items-center gap-0.5 pr-3 text-[16px]"
-            >
-              <ChevronLeft size={22} />
-              {dict.nav.back}
-            </button>
-          ) : onDesk ? (
-            <Segmented
-              label={dict.desk.modeLabel}
-              value={view}
-              options={[
-                ["desk", dict.desk.modeCard],
-                ["comic", dict.desk.modeComic],
-              ]}
-              onChange={(mode) =>
-                void navigate({ search: mode === "comic" ? { view: "comic" } : {} })
-              }
-            />
-          ) : (
-            <h1 className="font-display text-[28px]">{dict.nav[view]}</h1>
-          )}
-
-          <div className="-mr-2.5 ml-auto flex min-w-0 items-center">
-            {inAtlas && !isDetailPage && <DeckButton />}
-            {resting && (
+        <div className="shell-column">
+          <header
+            className="shell-header"
+            aria-hidden={isLook || undefined}
+            inert={isLook || isWrite || undefined}
+          >
+            {isDetailPage ? (
               <button
                 type="button"
-                aria-label={newLabel}
                 onClick={() =>
-                  void updateAppSettings(
-                    view === "comic" ? { deskComicId: null } : { deskDrawId: null },
-                  )
+                  canGoBack ? router.history.back() : void navigate({ search: { view: "atlas" } })
                 }
-                className="flex min-h-11 min-w-11 items-center justify-center gap-1 px-2 text-[15px] font-medium"
+                className="header-pill"
               >
-                <Plus size={19} />
-                <span className="max-[379px]:hidden">{newLabel}</span>
+                <ChevronLeft size={20} />
+                {dict.nav.back}
               </button>
+            ) : onDesk ? (
+              <div role="group" aria-label={dict.desk.modeLabel} className="header-tabs">
+                {(
+                  [
+                    ["desk", dict.desk.modeCard],
+                    ["comic", dict.desk.modeComic],
+                  ] as const
+                ).map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    aria-pressed={view === mode}
+                    onClick={() =>
+                      void navigate({ search: mode === "comic" ? { view: "comic" } : {} })
+                    }
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <h1 className="page-title">{dict.nav[view]}</h1>
             )}
-            <IconButton label={dict.console.title} onClick={() => setConsoleOpen(true)}>
-              <SlidersHorizontal size={20} />
-            </IconButton>
-          </div>
-        </header>
 
-        <main className="flex flex-1 flex-col">
-          {view === "desk" && (
-            <DeskScreen
-              activeDraw={activeDraw}
-              draft={draft}
-              onDraftChange={setDraft}
-              onLookCloser={setCloseUp}
-            />
-          )}
-          {view === "comic" && (
-            <ComicScreen
-              comic={activeComic}
-              question={draft.question}
-              onQuestionChange={(question) => setDraft({ ...draft, question })}
-              onLookCloser={setCloseUp}
-            />
-          )}
-          {view === "echo" && <EchoScreen />}
-          {view === "atlas" &&
-            (isCard ? (
-              <CardPortrait
-                key={cardId}
-                cardId={cardId!}
-                onLogForToday={(fromDeckId) => void logForToday(cardId!, fromDeckId)}
+            <div className="header-right">
+              {inAtlas && !isDetailPage && <DeckButton className="header-pill-sm" />}
+              {resting && (
+                <button
+                  type="button"
+                  aria-label={newLabel}
+                  onClick={() =>
+                    void updateAppSettings(
+                      view === "comic" ? { deskComicId: null } : { deskDrawId: null },
+                    )
+                  }
+                  className="header-ghost"
+                >
+                  <Plus size={18} />
+                  <span className="max-[379px]:hidden">{newLabel}</span>
+                </button>
+              )}
+              <IconButton
+                label={dict.console.title}
+                className={isDetailPage || !onDesk ? "text-ink" : "text-ink-secondary"}
+                onClick={() => setConsoleOpen(true)}
+              >
+                <SlidersHorizontal size={19} />
+              </IconButton>
+            </div>
+          </header>
+
+          <main
+            ref={mainRef}
+            onScroll={(event) => setScrolled(event.currentTarget.scrollTop > 4)}
+            className={`shell-main ${scrolled ? "is-scrolled" : ""}`}
+          >
+            {view === "desk" && (
+              <DeskScreen
+                activeDraw={activeDraw}
+                draft={draft}
+                onDraftChange={setDraft}
+                onLookCloser={setCloseUp}
+                deskState={effectiveDeskState}
+                onDeskStateChange={setDeskState}
+                onGuestAwayChange={setGuestAway}
+              />
+            )}
+            {view === "comic" && (
+              <ComicScreen
+                comic={activeComic}
+                question={draft.question}
+                onQuestionChange={(question) => setDraft({ ...draft, question })}
                 onLookCloser={setCloseUp}
               />
-            ) : shelf ? (
-              <ShelfPage key={shelf.id} shelf={shelf} />
-            ) : deck ? (
-              <DeckPage key={deck.id} deck={deck} />
-            ) : symbolId ? (
-              <SymbolPage key={symbolId} symbolId={symbolId} onLookCloser={setCloseUp} />
-            ) : (
-              <AtlasScreen view={atlasView} onViewChange={setAtlasView} />
-            ))}
-        </main>
+            )}
+            {view === "echo" && <EchoScreen />}
+            {view === "atlas" &&
+              (isCard ? (
+                <CardPortrait
+                  key={cardId}
+                  cardId={cardId!}
+                  onLogForToday={(fromDeckId) => void logForToday(cardId!, fromDeckId)}
+                  onLookCloser={setCloseUp}
+                />
+              ) : shelf ? (
+                <ShelfPage key={shelf.id} shelf={shelf} />
+              ) : deck ? (
+                <DeckPage key={deck.id} deck={deck} />
+              ) : symbolId ? (
+                <SymbolPage key={symbolId} symbolId={symbolId} onLookCloser={setCloseUp} />
+              ) : (
+                <AtlasScreen view={atlasView} onViewChange={setAtlasView} />
+              ))}
+          </main>
 
-        <div className="bottom-dock">
-          <UndoBar className="absolute inset-x-0 bottom-full" />
-          <nav className="grid grid-cols-3 px-4 pt-1.5" aria-label={dict.nav.label}>
-            {tabs.map(([key, label, Icon]) => {
-              const active = key === "desk" ? onDesk : view === key;
-              const target =
-                key === "desk" ? (deskMode === "comic" && !onDesk ? "comic" : null) : key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => {
-                    if (key === "desk" && onDesk) window.scrollTo(0, 0);
-                    else void navigate({ search: target ? { view: target } : {} });
-                  }}
-                  className={`flex h-[52px] flex-col items-center justify-center gap-1 text-[13px] ${
-                    active ? "font-medium text-ink" : "text-ink-muted"
-                  }`}
-                >
-                  <Icon size={21} strokeWidth={active ? 2.2 : 1.7} />
-                  {label}
-                </button>
-              );
-            })}
-          </nav>
+          <div
+            className="bottom-dock"
+            aria-hidden={isLook || undefined}
+            inert={isLook || isWrite || undefined}
+          >
+            <UndoBar className="absolute inset-x-0 bottom-full" />
+            <nav className="dock-nav" aria-label={dict.nav.label}>
+              {tabs.map(([key, label, Icon]) => {
+                const active = key === "desk" ? onDesk : view === key;
+                const target =
+                  key === "desk" ? (deskMode === "comic" && !onDesk ? "comic" : null) : key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => {
+                      if (key === "desk" && onDesk) mainRef.current?.scrollTo(0, 0);
+                      else void navigate({ search: target ? { view: target } : {} });
+                    }}
+                    className="dock-btn"
+                  >
+                    <Icon size={20} strokeWidth={active ? 2 : 1.65} />
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
         </div>
 
         <CloseUpSheet target={closeUp} onClose={() => setCloseUp(null)} />

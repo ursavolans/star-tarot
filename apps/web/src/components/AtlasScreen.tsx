@@ -14,7 +14,7 @@ import { useJournal } from "../journal.tsx";
 import { CardGrid } from "./atlas/CardGrid.tsx";
 import { ShelfRow, ShelvesTab } from "./atlas/ShelvesTab.tsx";
 import { SymbolGrid } from "./atlas/SymbolsTab.tsx";
-import { Chip, EmptyNote, SearchField, Segmented } from "./controls.tsx";
+import { EmptyNote, SearchField } from "./controls.tsx";
 
 type Series = "major" | Suit;
 
@@ -83,24 +83,33 @@ export function AtlasScreen({
 
   return (
     <div className="flex flex-1 flex-col gap-3 pb-6">
-      <div className="flex flex-col gap-3 px-5">
+      <div className="flex flex-col gap-2 px-5">
         <SearchField
           value={view.query}
           onChange={(next) => onViewChange({ ...view, query: next })}
           placeholder={isSplit ? dict.atlas.searchPlaceholder : dict.atlas.searchPlaceholderPlain}
           clearLabel={dict.common.clear}
+          className="atlas-search"
         />
         {!query && (
-          <Segmented
-            label={dict.atlas.viewLabel}
-            value={view.tab}
-            options={[
-              ["shelves", dict.atlas.tabShelves],
-              ["symbols", dict.atlas.tabSymbols],
-              ["all", dict.atlas.tabAll.replace("{n}", String(allIds.length))],
-            ]}
-            onChange={(tab) => onViewChange({ ...view, tab })}
-          />
+          <div role="group" aria-label={dict.atlas.viewLabel} className="atlas-tabs">
+            {(
+              [
+                ["shelves", dict.atlas.tabShelves],
+                ["symbols", dict.atlas.tabSymbols],
+                ["all", dict.atlas.tabAll.replace("{n}", String(allIds.length))],
+              ] as const
+            ).map(([tab, label]) => (
+              <button
+                key={tab}
+                type="button"
+                aria-pressed={view.tab === tab}
+                onClick={() => onViewChange({ ...view, tab })}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         )}
       </div>
 
@@ -118,26 +127,31 @@ export function AtlasScreen({
             <div
               role="group"
               aria-label={dict.atlas.suitLabel}
-              className="no-scrollbar -mt-1 flex gap-1.5 overflow-x-auto px-5"
+              className="underline-strip no-scrollbar overflow-x-auto px-5"
             >
-              <Chip pressed={!series} onClick={() => onViewChange({ ...view, series: null })}>
+              <button
+                type="button"
+                aria-pressed={!series}
+                onClick={() => onViewChange({ ...view, series: null })}
+              >
                 {dict.atlas.allSuits}
-              </Chip>
+              </button>
               {SERIES.map((key) => (
-                <Chip
+                <button
                   key={key}
-                  pressed={series === key}
+                  type="button"
+                  aria-pressed={series === key}
                   onClick={() => onViewChange({ ...view, series: key })}
                 >
                   {key === "major" ? dict.atlas.majorsShort : seriesTitle(key)}
-                </Chip>
+                </button>
               ))}
             </div>
           )}
           {isSplit &&
             (series ? [series] : SERIES).map((key) => (
               <section key={key} className="px-5">
-                <h2 className="font-display pb-2.5 text-[22px]">{seriesTitle(key)}</h2>
+                <h2 className="font-display italic pb-2.5 text-[22px]">{seriesTitle(key)}</h2>
                 <CardGrid
                   large={series !== null}
                   cardIds={tarotCards(system)
@@ -154,7 +168,7 @@ export function AtlasScreen({
           {!series && extras.length > 0 && (
             <section className="px-5 pt-1">
               {ownCount > 0 && (
-                <h2 className="font-display pb-2.5 text-[22px]">
+                <h2 className="font-display italic pb-2.5 text-[22px]">
                   {dict.decks.extras.replace("{n}", String(ownCount))}
                 </h2>
               )}

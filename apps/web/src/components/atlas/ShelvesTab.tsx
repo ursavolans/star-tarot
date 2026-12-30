@@ -20,7 +20,7 @@ export function ShelfRow({ shelf }: { shelf: Shelf }) {
           onClick={() => go.shelf(shelf.id)}
           className="flex min-h-12 w-full items-center gap-2.5 px-5 text-left active:opacity-70"
         >
-          <span className="font-display min-w-0 truncate text-[21px]">{shelf.name}</span>
+          <span className="font-display italic min-w-0 truncate text-[22px]">{shelf.name}</span>
           <span className="shrink-0 text-[13px] text-ink-muted">
             {shelf.cardIds.length > 0
               ? formatCards(shelf.cardIds.length, settings.locale)

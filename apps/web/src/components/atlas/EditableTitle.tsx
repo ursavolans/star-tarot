@@ -29,7 +29,7 @@ export function EditableTitle({
         onKeyDown={(event) => {
           if (event.key === "Enter") event.currentTarget.blur();
         }}
-        className="font-display h-12 w-full border-b border-rule bg-transparent text-[28px] text-ellipsis focus:border-ink"
+        className="detail-h1 h-12 w-full border-b border-transparent bg-transparent text-ellipsis focus:border-hairline"
       />
     </h1>
   );

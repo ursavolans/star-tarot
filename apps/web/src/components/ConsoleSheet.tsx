@@ -1,14 +1,16 @@
 import { CARD_BACK_ID, parseBackupZip } from "@tarot-learn/domain";
-import { ChevronRight, Download, Images, Upload } from "lucide-react";
+import { ChevronRight, Download, Images, Lock, Upload } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { restoreBackup, updateAppSettings } from "../db/tarot-db.ts";
 import { downloadBackup } from "../download-backup.ts";
 import { formatDay, formatDeckHint, formatSize, getDictionary } from "../i18n/index.ts";
 import { useDeckName, useJournal } from "../journal.tsx";
+import { isAccessLockConfigured, lockAppAccess } from "./AccessGate.tsx";
 import { BottomSheet } from "./BottomSheet.tsx";
 import { CardThumb } from "./CardArt.tsx";
 import { Button, Segmented, Toggle } from "./controls.tsx";
 import { InstallTip } from "./InstallTip.tsx";
+import { requestDeviceDepthPermission } from "./Sky.tsx";
 
 type Backup = ReturnType<typeof parseBackupZip>;
 
@@ -95,6 +97,29 @@ export function ConsoleSheet({ open, onClose }: { open: boolean; onClose: () => 
               ["cosmos", dict.console.themeCosmos],
             ]}
             onChange={(theme) => void updateAppSettings({ theme })}
+          />
+        </Setting>
+
+        <Toggle
+          title={dict.console.depth}
+          detail={dict.console.depthSub}
+          checked={settings.backgroundDepth}
+          onChange={(backgroundDepth) => {
+            if (backgroundDepth) void requestDeviceDepthPermission();
+            void updateAppSettings({ backgroundDepth });
+          }}
+        />
+
+        <Setting title={dict.console.shimmer}>
+          <Segmented
+            label={dict.console.shimmer}
+            value={settings.shimmerMode}
+            options={[
+              ["together", dict.console.shimmerTogether],
+              ["trail", dict.console.shimmerTrail],
+              ["off", dict.console.shimmerOff],
+            ]}
+            onChange={(shimmerMode) => void updateAppSettings({ shimmerMode })}
           />
         </Setting>
 
@@ -212,6 +237,22 @@ export function ConsoleSheet({ open, onClose }: { open: boolean; onClose: () => 
             )}
           </p>
         </section>
+
+        {isAccessLockConfigured() && (
+          <section className="border-t border-hairline pt-5">
+            <Button
+              tone="quiet"
+              className="w-full"
+              onClick={() => {
+                close();
+                lockAppAccess();
+              }}
+            >
+              <Lock size={17} />
+              {dict.access.lockNow}
+            </Button>
+          </section>
+        )}
 
         <p className="text-center text-[14px] text-ink-muted">{dict.console.localNote}</p>
       </div>

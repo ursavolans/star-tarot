@@ -25,7 +25,7 @@ export function SymbolPage({
   const isOwn = customSymbols.some((symbol) => symbol.id === symbolId);
 
   return (
-    <div className="flex flex-1 flex-col px-5 pb-6">
+    <div className="flex flex-1 flex-col px-5 pt-1 pb-6">
       {isOwn ? (
         <EditableTitle
           value={symbolName(symbolId)}
@@ -35,14 +35,12 @@ export function SymbolPage({
           }
         />
       ) : (
-        <h1 className="font-display text-[30px]">{symbolName(symbolId)}</h1>
+        <h1 className="detail-h1">{symbolName(symbolId)}</h1>
       )}
       {entry ? (
         <>
-          <p className="mt-1 mb-5 text-[14px] text-ink-secondary">
-            {formatCards(countCards(entry), settings.locale)}
-          </p>
-          <div className="grid grid-cols-2 gap-x-5 gap-y-7">
+          <p className="detail-sub mb-5">{formatCards(countCards(entry), settings.locale)}</p>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-6">
             {entry.pins.map((pin) => (
               <button
                 key={pin.id}
@@ -50,12 +48,14 @@ export function SymbolPage({
                 onClick={() => onLookCloser({ cardId: pin.cardId, deckId: pin.deckId, pin })}
                 className="flex flex-col items-center text-center active:opacity-70"
               >
-                <LoupeCrop pin={pin} className="w-full max-w-[158px]" />
-                <span className="font-display mt-2.5 text-[18px] leading-tight text-balance">
+                <LoupeCrop pin={pin} className="loupe-ringed w-[86%] max-w-[156px]" />
+                <span className="font-display italic mt-3 text-[18px] leading-tight text-balance text-ink">
                   {cardTitle(pin.cardId, pin.deckId)}
                 </span>
                 {pin.note && (
-                  <span className="mt-1 text-[15px] leading-snug text-lav-ink">{pin.note}</span>
+                  <span className="mt-1 text-[13.5px] leading-snug text-ink-secondary">
+                    {pin.note}
+                  </span>
                 )}
               </button>
             ))}

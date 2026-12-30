@@ -18,6 +18,8 @@ describe("Fast Journal Backup (.zip + Obsidian .md, TS-05)", () => {
       settings: {
         locale: "ru",
         theme: "paper",
+        backgroundDepth: true,
+        shimmerMode: "together",
         reversedEnabled: true,
         mixDecks: false,
         showClassicalHint: true,
@@ -157,6 +159,8 @@ describe("Fast Journal Backup (.zip + Obsidian .md, TS-05)", () => {
     expect(restored.shelves).toEqual([]);
     expect(restored.symbolPins).toEqual([]);
     expect(restored.decks).toEqual([]);
+    expect(restored.settings.backgroundDepth).toBe(true);
+    expect(restored.settings.shimmerMode).toBe("together");
   });
 
   test("carries deck photos in the media archive and leaves them out of the journal backup", async () => {

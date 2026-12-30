@@ -17,7 +17,7 @@ import { EditableTitle } from "../atlas/EditableTitle.tsx";
 import { BottomSheet } from "../BottomSheet.tsx";
 import { CardThumb } from "../CardArt.tsx";
 import { CardCaption } from "../CardCaption.tsx";
-import { Button, Chip, EmptyNote, Toggle } from "../controls.tsx";
+import { Button, EmptyNote, Toggle } from "../controls.tsx";
 import { InstallTip } from "../InstallTip.tsx";
 import { NameForm } from "../NameForm.tsx";
 import { ImportSheet } from "./ImportSheet.tsx";
@@ -71,38 +71,38 @@ export function DeckPage({ deck }: { deck: Deck }) {
   }
 
   return (
-    <div className="flex flex-1 flex-col px-5 pb-6">
+    <div className="flex flex-1 flex-col px-5 pt-1 pb-6">
       <EditableTitle
         value={deck.name}
         label={text.name}
         onSave={(name) => void patchDeck(deck.id, (old) => ({ ...old, name }))}
       />
-      <p className="mt-2 text-[14px] text-ink-secondary">{formatDeckHint(deck, settings.locale)}</p>
+      <p className="detail-sub">{formatDeckHint(deck, settings.locale)}</p>
 
       {isEmpty && (
-        <p className="mt-3 text-[16px] leading-relaxed">
+        <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">
           {isOracle ? dict.oracle.intro : text.intro}
         </p>
       )}
 
-      <Button className="mt-4" onClick={() => void takeOut()}>
+      <Button className="mt-4 w-full" onClick={() => void takeOut()}>
         {isActive ? text.toDesk : text.takeOut}
       </Button>
-      <div className="mt-2.5 grid grid-cols-2 gap-2.5 max-[359px]:grid-cols-1">
-        <Button tone="quiet" className="px-2!" onClick={() => filesRef.current?.click()}>
-          <ImagePlus size={18} />
+      <div className="deck-actions">
+        <button type="button" onClick={() => filesRef.current?.click()}>
+          <ImagePlus size={17} />
           {text.addPhotos}
-        </Button>
+        </button>
         {isTarot(system) ? (
-          <Button tone="quiet" onClick={() => setSheet("names")}>
-            <Type size={17} />
+          <button type="button" onClick={() => setSheet("names")}>
+            <Type size={16} />
             {text.names}
-          </Button>
+          </button>
         ) : (
-          <Button tone="quiet" className="px-2!" onClick={() => setSheet("extra")}>
-            <Plus size={18} />
+          <button type="button" onClick={() => setSheet("extra")}>
+            <Plus size={17} />
             {text.addExtra}
-          </Button>
+          </button>
         )}
       </div>
       <input
@@ -122,7 +122,7 @@ export function DeckPage({ deck }: { deck: Deck }) {
       <InstallTip className="mt-4" />
 
       {!isTarot(system) && (isOracle || settings.reversedEnabled) && (
-        <div className="mt-5 flex flex-col gap-4 border-y border-hairline py-3.5">
+        <div className="mt-4 flex flex-col gap-4 border-b border-hairline pb-4">
           {isOracle && (
             <Toggle
               title={dict.oracle.whole}
@@ -148,22 +148,26 @@ export function DeckPage({ deck }: { deck: Deck }) {
         <div
           role="group"
           aria-label={dict.atlas.suitLabel}
-          className="no-scrollbar -mx-5 mt-4 flex gap-1.5 overflow-x-auto px-5"
+          className="underline-strip no-scrollbar -mx-5 mt-2 overflow-x-auto px-5"
         >
-          <Chip pressed={!shownGroup} onClick={() => setGroup(null)}>
+          <button type="button" aria-pressed={!shownGroup} onClick={() => setGroup(null)}>
             {dict.atlas.allSuits}
-          </Chip>
+          </button>
           {isPartial && (
-            <Chip pressed={onlyMissing} onClick={() => setGroup("missing")}>
-              {text.missing}
-              <span className="font-mono text-[13px]">{missingCount}</span>
-            </Chip>
+            <button type="button" aria-pressed={onlyMissing} onClick={() => setGroup("missing")}>
+              {text.missing} · {missingCount}
+            </button>
           )}
           {isTarot(system) &&
             groups.map((key) => (
-              <Chip key={key} pressed={shownGroup === key} onClick={() => setGroup(key)}>
+              <button
+                key={key}
+                type="button"
+                aria-pressed={shownGroup === key}
+                onClick={() => setGroup(key)}
+              >
                 {key === "major" ? dict.atlas.majorsShort : groupTitle(key)}
-              </Chip>
+              </button>
             ))}
         </div>
       )}
@@ -196,7 +200,7 @@ export function DeckPage({ deck }: { deck: Deck }) {
           onOpen={setSlot}
         >
           {extras.length === 0 && (
-            <p className="text-[15px] leading-snug text-ink-secondary">
+            <p className="text-[14.5px] leading-snug text-ink-secondary">
               {isOracle ? dict.oracle.noCards : text.extrasNote}
             </p>
           )}
@@ -213,8 +217,8 @@ export function DeckPage({ deck }: { deck: Deck }) {
       )}
 
       {confirming ? (
-        <div role="alert" className="mt-8 rounded-capsule border border-ink-muted p-4">
-          <p className="text-[16px] leading-snug">
+        <div role="alert" className="anchor-editorial mt-8 p-4">
+          <p className="text-[15px] leading-snug">
             {isOracle ? dict.oracle.deleteConfirm : text.deleteConfirm}
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2.5">
@@ -223,7 +227,6 @@ export function DeckPage({ deck }: { deck: Deck }) {
             </Button>
             <Button
               onClick={() => {
-                window.scrollTo(0, 0);
                 void removeDeck(deck.id, text.deleted);
               }}
             >
@@ -235,7 +238,7 @@ export function DeckPage({ deck }: { deck: Deck }) {
         <button
           type="button"
           onClick={() => setConfirming(true)}
-          className="mx-auto mt-6 min-h-11 px-3 text-[15px] text-ink-secondary"
+          className="mx-auto mt-6 min-h-11 px-3 text-[14.5px] text-ink-secondary"
         >
           {text.delete}
         </button>
@@ -292,7 +295,7 @@ function SlotGrid({
   if (cardIds.length === 0 && !children) return <EmptyNote>{title}</EmptyNote>;
   return (
     <section className="mt-5">
-      <h2 className="font-display pb-2.5 text-[22px]">{title}</h2>
+      <h2 className="font-display italic pb-2.5 text-[22px]">{title}</h2>
       <div className="grid grid-cols-4 gap-x-2.5 gap-y-4 max-[359px]:grid-cols-3">
         {cardIds.map((cardId) => (
           <button
