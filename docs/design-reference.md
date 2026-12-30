@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Active screen transfer contract (2027 Opal + Attention editorial system; Desk Dossier & Empty Desk approved across Indigo and Warm Film Paper; Echo, Atlas, and Card Portrait aligned to the open editorial grammar; remaining screens pending art direction) |
+| Status | Active screen transfer contract (all Star Tarot 2027 screens, themes, and 7 offline WebP backgrounds approved and ready for production transfer) |
 | Updated | 2026-12-30 |
 | Companion documents | [Design spec](design-spec.md) · [Design system](design-system.md) · [Tech spec](tech-spec.md) · [Product spec](product-spec.md) |
 
@@ -17,9 +17,9 @@ This document specifies screen-by-screen visual geometry, background layering, D
 | **Echo** | Provisionally accepted (updated 2026-12-30) | Water ripples (`#0b1020`), open prismatic-hairline 3-column summary strip, underlined filter tabs, diamond timeline (`DS-08`) | Ready after empty/dense checks |
 | **Atlas** (Shelves, Symbols, All 78) | Provisionally accepted (2026-12-29) | Night herbarium fern in double exposure on `#0b1020`, champagne active tab hairline (`DS-01`, `DS-10`) | Ready after EN/empty/search checks |
 | **Card Portrait** | Provisionally accepted (updated 2026-12-30) | Faceted crystal prism upper stage (`460 px`), open prismatic-hairline *My meanings*, warm left-bordered *Anchor echoes*, shared timeline (`DS-01`, `DS-15`) | Ready for implementation |
-| **Practice: Comic** | Pending art direction | Optical prism threads connecting 2–3 cards | Not ready |
-| **Symbol page / Shelf page / Deck page** | Pending art direction | Inherits Atlas night herbarium + open editorial family | Not ready |
-| **Bottom sheets** (Console, Close-up/Details, Echo Flash, Classical, Pickers, Import) | Details & Console prototyped; rest baseline | Clean `--surface-sheet` top-rounded sheets (`22px 22px 0 0`) | Console & Details ready; rest pending |
+| **Practice: Comic** (active & empty) | Approved (2026-12-30) | Optical prism filaments (`comic-threads-indigo.webp`), open `--prism-line` single-sentence story, seam connectors/swap pills, collapsible `Structure` (`DS-09`) | Ready for implementation |
+| **Symbol / Shelf / Deck pages** | Approved (2026-12-30) | Inherits Atlas night herbarium (`atlas-fern-indigo.webp`), circular loupes, unobstructed card grids, dashed blank slots & 79+ (`DS-10`, `DS-20`) | Ready for implementation |
+| **Bottom sheets** (Console, Details, Echo Flash, Connector, Pickers, Import) | Approved (2026-12-30) | Frosted `--surface-sheet` top-rounded sheets (`22px 22px 0 0`), `--accent-primary` pill `Done`, open hairline rows (`DS-04`, `DS-07`, `DS-08`, `DS-14`) | Ready for implementation |
 
 ## 2. Shared shell and theme rules (`AppShell.tsx`)
 
@@ -139,7 +139,44 @@ Add to `AppSettingsSchema` (`packages/domain/src/types.ts`) with backward-compat
 - **Anchor echoes (`.anchor-editorial`):** warm `2 px` `--accent-gold` left border + subtle `--anchor-surface` wash (`border-radius: 0 12px 12px 0`), zero heavy outer box, shared diary typography (`EntryText variant="diary"`).
 - **In other decks / In comics / Card history:** unobstructed `84 px` deck thumbnails, compact comic rows, and shared `.tl-item` timeline omitting repeated card thumbnails.
 
-## 7. Transfer verification checklist (required before merging implementation)
+## 7. Practice: Comic (`data-page="comic"`) — Approved (2026-12-30)
+
+### Background and framing (`cosmos` / Indigo)
+
+- Asset: `apps/web/public/backgrounds/comic-threads-indigo.webp` (`756 × 1344`, `24.2 KB`), whisper-thin refracted darkroom prism filaments arching across the upper third behind the 2–3 card sequence, graded into `#0b1020`:
+  `linear-gradient(180deg, rgba(6, 9, 18, 0.16) 0%, rgba(11, 16, 32, 0.22) 38%, #0b1020 74%), url("/backgrounds/comic-threads-indigo.webp") center top / cover no-repeat`.
+- On `paper` theme, uses `.paper-sky` with identical open editorial geometry.
+
+### Active Comic and Empty Comic DOM contract (`ComicBoard.tsx`, `ComicScreen.tsx`)
+
+- **Active sequence (`ComicBoard.tsx`):**
+  1. Quiet centered `PT Mono` date + spread count (`Dec 30 · Three-card`).
+  2. Equal-column unobstructed card sequence (`grid-template-columns: repeat(2|3, minmax(0, 1fr))`, `object-fit: contain`, zero crop `X-01`), optional uppercase `PT Mono` role tag (`--accent-gold-ink`, `--shadow-text-indigo`) above each card and italic `Spectral` title below.
+  3. Seam connector pills directly below the gaps (`.conn-pill`, `border-radius: 999px`, `--surface-pill-scrim`, `1 px` `--border-hairline`), pairing the `44 px` connector label button (`through`, `despite`, etc.) with an adjacent `44 × 44 px` swap button (`⇄`).
+  4. Centered italic `Spectral` pinned question (`.pinned-q`, `17 px`).
+  5. Open frameless story area topped by `1 px` `--prism-line` (retiring the boxed lavender capsule): `One-sentence story` label + quiet underlined `Check` (`44 px`) + frameless italic `Spectral` textarea (`19.5 px / 1.28`, `min-height: 76px`) + optional *How it played out* strip.
+  6. Quiet combination Echo nudge (`2 px` `--accent-gold` left border + `--anchor-surface`, `min-height: 48px`) when a pair/triplet has appeared before.
+  7. Hairline utility row (`Structure ▾` + `Edit`, `44 px`), expanding a clean 3-column typographic `Structure` summary (`Major count · Elements · Repeats`, collapsed by default per `X-01`).
+- **Empty Comic (`ComicScreen.tsx`):**
+  - Top: `PT Mono` date + italic `Spectral` prompt (`26 px`) + 2 or 3 fanned card backs with role captions + quiet deck selector (`44 px`).
+  - Bottom: hairline-underlined `2 cards | 3 cards` switcher (`1.5 px` `--accent-gold`), horizontally scrollable `44 px`-tall underlined role preset strip, open `--prism-line` question input (`20 px` italic `Spectral`), primary `--accent-primary` CTA (**Log from table**), and quiet text button (**Draw N cards**).
+
+## 8. Atlas detail pages (`SymbolPage`, `ShelfPage`, `DeckPage`) — Approved (2026-12-30)
+
+All three detail screens share `data-page="atlas" data-detail="true"`, the sticky `Back` pill (`--surface-pill-scrim`) + `Console` button header, and the Atlas night-herbarium fern backdrop (`atlas-fern-indigo.webp`) with a darkened upper readability scrim (`rgba(6, 9, 18, 0.44)` → `rgba(11, 16, 32, 0.78)` at `28%`) plus `--shadow-text-indigo` on `.detail-h1` (`34 px` italic `Spectral`) and `.detail-sub` (`12.5 px` `PT Mono`).
+
+- **Symbol Page (`SymbolPage.tsx`):** 2-column grid (`gap: 22px 18px`) of circular `LoupeCrop` badges (`width: 84%`, `aspect-ratio: 1`, `border-radius: 50%`, `outline: 1px solid var(--atlas-loupe-ring)`, `outline-offset: 4px`, `--shadow-card`) with italic `Spectral` card name (`18 px`) and personal note (`13.5 px`) beneath each.
+- **Shelf Page (`ShelfPage.tsx`):** editable italic `Spectral` title + card count, 3-column unobstructed `CardGrid` (`object-fit: contain`, quiet `--accent-gold-ink` `×N` repeat count), `--prism-line` divider above primary `--accent-primary` **Add cards** button and quiet `44 px` **Delete shelf** control.
+- **Deck Page (`DeckPage.tsx`):** editable italic `Spectral` title + system/photo count, full-width primary `--accent-primary` **To the Desk** CTA, hairline-bounded 2-column **Add photos | Names** (or **Add extra**) action row (`44 px`), underlined horizontal filter strip (`All · No photo · Major · Suits`, every chip `min-width: 44px; min-height: 44px`), 4-column (`3` at `<360px`) slot grid pairing unobstructed scans with dashed `--border-dashed` blank `+ photo` slots, **Extra cards · 79+** section, and **Card back** slot.
+
+## 9. Bottom sheets (`BottomSheet.tsx`, `EchoFlashSheet`, `ConnectorSheet`, `CardPickerSheet`, `DeckSheet`, `ConsoleSheet`) — Approved (2026-12-30)
+
+- **Shared shell:** dimmed frosted scrim (`rgba(6, 9, 18, 0.70)`, `backdrop-filter: blur(8px)`), `--surface-sheet` panel with `1 px` top `--border-hairline` and `22px 22px 0 0` top corners, italic `Spectral` `22 px` title opposite a `44 px` `--accent-primary` pill `Done` button, and hairline-separated rows (`min-height: 44px`).
+- **Echo Flash (`EchoFlashSheet.tsx`):** compact rhythm subtitle + up to 3 hairline-separated rows with `PT Mono` date and `--accent-gold-ink` `Anchor ★` / `Last` tag, `19 px` italic `Spectral` question/thought, short note, and `1.5 px` `--echo-outcome-rule` outcome line, ending in a `44 px` `All N echoes →` button.
+- **Connector Sheet (`ConnectorSheet.tsx`):** `44 × 44 px` rounded preset chips (active chip in `--accent-primary` / `--ink-on-accent`), open `--prism-line` custom connector input, and full-width hairline `Swap cards` action.
+- **Console (`ConsoleSheet.tsx`):** clean hairline-separated rows with `--accent-primary` active pills for Theme (`Paper | Indigo`), `Background depth` toggle (`FR-06.12`), `Background shimmer` (`Together | Trail | Off`, `FR-06.13`), Language (`RU | EN`), Deck settings, Reversals, Mix decks, and Backups.
+
+## 10. Transfer verification checklist (required before merging implementation)
 
 Every screen above must pass all checks before merge:
 
@@ -149,4 +186,4 @@ Every screen above must pass all checks before merge:
 4. **iOS Safari / WebKit ergonomics:** verified in WebKit for zero letterbox bars in `look` mode (`card` box === `img` box), `visualViewport` keyboard pinning in `write` mode (card + question + textarea + `Done` above keyboard, `.rail`/`.dock` hidden), smooth `soft.webp` reading crossfade, and soft scroll top-dissolve.
 5. **Artwork fidelity (`X-01`):** `object-fit: contain` with zero cropping across Tall, Wide, and Square decks; pixel-identical scan colors across themes and shimmer modes.
 6. **Motion & accessibility (`Q-03`, `FR-06.12`, `FR-06.13`):** `prefers-reduced-motion: reduce`, calibrated `DeviceOrientationEvent` baseline + clean shutdown when `backgroundDepth = false`, all tap targets `≥ 44 × 44 px`, no text `< 12 px`, `? Prompt` never overwrites pinned question.
-7. **Offline PWA (`Q-01`):** `bun run build` precaches all 6 `/backgrounds/*.webp` files in the Workbox manifest.
+7. **Offline PWA (`Q-01`):** `bun run build` precaches all 7 `/backgrounds/*.webp` files in the Workbox manifest.

@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Status | Active technical baseline (`TS-01`–`TS-07`) and visual reference (`TS-08`) |
-| Updated | 2026-12-29 |
+| Updated | 2026-12-30 |
 | Companion documents | [Product spec](product-spec.md) · [Design spec](design-spec.md) · [Design system](design-system.md) · [Design reference](design-reference.md) · [Research](research/README.md) |
 | Change history | [Change log](#7-change-log) |
 
@@ -54,12 +54,13 @@ This document is the source of truth for Star Tarot's platform constraints, arch
 
 ### TS-08 Moth and screen background rendering reference
 
-Recorded 2026-12-28 and updated 2026-12-30 for the approved **Opal & Attention States** Desk (`DS-18`) and unified open editorial Echo, Atlas, and Card Portrait screens (`DS-01`). Exact CSS tokens, coordinates, attention-state transitions, and formulas live in [design-system.md](design-system.md); per-screen DOM contracts live in [design-reference.md](design-reference.md). Production UI integration is pending.
+Recorded 2026-12-28 and updated 2026-12-30 for the approved **Opal & Attention States** Desk (`DS-18`), Practice: Comic prism filaments (`DS-09`), and unified open editorial Echo, Atlas, Card Portrait, detail pages, and bottom sheets (`DS-01`). Exact CSS tokens, coordinates, attention-state transitions, and formulas live in [design-system.md](design-system.md); per-screen DOM contracts live in [design-reference.md](design-reference.md).
 
 - **Background assets (`apps/web/public/backgrounds/`).** Store each section background as an individual, aspect-ratio-clean WebP image so Workbox (`vite.config.ts`, `**/*.webp`) precaches it offline (`Q-01`):
   - `desk-moth-indigo.webp` (`862 × 1825`, ~23 KB) — sharp **Opal** butterfly photograph with the butterfly guest cleanly separated out, rendered inside `.opal-frame` (`103cqw`, bottom fade mask).
   - `desk-moth-indigo-soft.webp` (`216 × 457`, ~2.1 KB) — pre-blurred Opal companion crossfaded on `write` (`0.52`) and `read` (`1.0`) so mobile Safari never runs live `filter: blur()` repaints.
   - `desk-moth-guest.webp` (`112 × 92`, ~8.8 KB) — transparent butterfly-guest sprite aligned inside `.opal-frame` (`left: 84.45%; top: 30.46%; width: 12.99%`) for rare contemplation flights.
+  - `comic-threads-indigo.webp` (`756 × 1344`, ~24 KB) — Practice: Comic darkroom prism filaments arching across the upper third behind the 2–3 card row.
   - `echo-ripple-indigo.webp` (`1080 × 720`, ~24 KB) — Echo water reflection upper stage (`300 px` dark scrim).
   - `atlas-fern-indigo.webp` (`860 × 1290`, ~35 KB) — Atlas night herbarium background (`background-size: cover; background-position: center top`, never `100% 100%`).
   - `portrait-prism-indigo.webp` (`832 × 1248`, ~20 KB) — Card Portrait crystal prism background, rendered as a pure-CSS `460 px` upper stage (`background-size: cover`) scrolling naturally above the reading column with no JS scroll listener.
@@ -171,3 +172,4 @@ Recorded 2026-12-28 and updated 2026-12-30 for the approved **Opal & Attention S
 | 2026-12-29 | Added `portrait-prism-indigo.webp` and pure-CSS Card Portrait upper-stage rendering reference to `TS-08`. |
 | 2026-12-29 | Updated `TS-08` for 2027 Smoked Midnight Indigo (`#0b1020`), `756 × 1344` Prism Butterfly Caustics `desk-moth-indigo.webp` (`cover` framing), sparse optical pinpoint shimmer (`seed 20271`), and quiet Living Light CSS parallax/sheen layer. |
 | 2026-12-30 | Updated `TS-08` for the approved **Opal & Attention States** system (`desk-moth-indigo.webp`, pre-blurred `desk-moth-indigo-soft.webp`, rare butterfly sprite `desk-moth-guest.webp`, FLIP attention-state transitions, and iOS `visualViewport` keyboard pinning). |
+| 2026-12-30 | Added approved `comic-threads-indigo.webp` (`756 × 1344`, ~24 KB) to the `TS-08` offline background precache list (7 WebP assets total). |

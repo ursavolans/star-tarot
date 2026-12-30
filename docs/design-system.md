@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Active implementation token and rendering contract (2027 Opal + Attention editorial system, Spectral display serif, open prismatic-hairline writing, both Paper & Indigo themes, and 6 WebP background assets frozen) |
+| Status | Active implementation token and rendering contract (2027 Opal + Attention editorial system, Spectral display serif, open prismatic-hairline writing, both Paper & Indigo themes, and all 7 WebP background assets frozen) |
 | Updated | 2026-12-30 |
 | Companion documents | [Design spec](design-spec.md) · [Design reference](design-reference.md) · [Tech spec](tech-spec.md) · [Product spec](product-spec.md) |
 
@@ -176,6 +176,7 @@ Every section background ships as a lightweight WebP file inside `apps/web/publi
 | `desk-moth-indigo.webp` | Desk (`DS-18`, sharp Opal) | `862 × 1825` | `22.9 KB` | `103cqw` frame (`aspect-ratio: 862/1825`, `top/left: -1.5cqw`) with bottom mask `linear-gradient(#000 60%, transparent 92%)` |
 | `desk-moth-indigo-soft.webp` | Desk (`DS-18`, blurred Opal) | `216 × 457` | `2.1 KB` | Pre-blurred companion crossfaded on `write` (`0.52`) and `read` (`1.0`) — zero live blur on iOS |
 | `desk-moth-guest.webp` | Desk (`DS-18`, butterfly guest) | `112 × 92` | `8.8 KB` | Transparent sprite aligned at `left: 84.45%; top: 30.46%; width: 12.99%` inside the Opal frame |
+| `comic-threads-indigo.webp` | Practice: Comic (`DS-01`, `DS-09`) | `756 × 1344` | `24.2 KB` | Full-column darkroom prism filaments (`center top / cover no-repeat`) with upper dark gradient fading to `#0b1020` at `74%` |
 | `echo-ripple-indigo.webp` | Echo (`DS-01`, `DS-08`) | `1080 × 720` | `24.2 KB` | `cover` upper stage (`300 px`, dark indigo scrim fading to `#0b1020`) + optional scroll blur |
 | `atlas-fern-indigo.webp` | Atlas (`DS-01`, `DS-10`) | `860 × 1290` | `35.3 KB` | Fixed viewport layer with `center top / cover no-repeat` + smoked midnight-indigo scrim |
 | `portrait-prism-indigo.webp` | Card Portrait (`DS-01`, `DS-15`) | `832 × 1248` | `20.2 KB` | Pure-CSS absolute upper stage (`460 px`, `center top / cover no-repeat`) scrolling cleanly into `#0b1020` |
