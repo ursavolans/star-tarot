@@ -6,6 +6,13 @@ Contributors and agents should skip this file unless a task explicitly asks for 
 
 ## Retired entries
 
+### 2026-12-30 — Prism Butterfly Caustics backdrop, boxed lavender note capsule, and boxed glass action rail
+
+Superseded by the approved **Opal & Attention States** editorial system (`DS-01`, `DS-06`, `DS-11`, `DS-18`, `TS-08`):
+
+- Replaced the `756 × 1344` Prism Butterfly Caustics backdrop with the **Opal** butterfly photograph (`desk-moth-indigo.webp`, `862 × 1825`), paired with a pre-blurred reading/writing companion (`desk-moth-indigo-soft.webp`) and a separated butterfly-guest sprite (`desk-moth-guest.webp`).
+- Retired the boxed lavender writing capsule (`DS-06`, `DS-11`) and boxed 4-slot glass action rail in favor of an open, frameless diary writing area topped by a `1 px` prismatic hairline (`--prism-line`), card-first gallery captioning, and a fixed unboxed 4-slot action rail (`Details · Anchor · Classical · Repeats`) above the bottom dock.
+
 ### 2026-12-29 — Indigo v1 Moth backdrop, dense pollen shimmer, cyan accent, and side-margin ornaments
 
 Superseded by the 2027 Smoked Midnight Indigo optical direction (`#0b1020`, warm alabaster `#f3ead8`, champagne gold `#e8c78a`, top-lit smoked glass) and **Prism Butterfly Caustics** (`DS-18`, `TS-08`):
