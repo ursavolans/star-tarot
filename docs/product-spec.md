@@ -90,7 +90,7 @@ All capabilities below share one unified information architecture structured by 
 - **`X-03` External card ownership.** User-imported deck artwork and photos of physical cards are never uploaded to a shared server or redistributed by the app.
 - **`X-04` Portable data ownership.** The user can export and restore their complete personal data (entries, Echo history, personal meanings, symbol annotations, shelves, and deck metadata) in a readable backup format.
 - **`X-05` Anti-overload density.** Each screen serves one clear action at a time; secondary tools stay tucked in capsules or sheets rather than permanently expanded panels.
-- **`X-06` Bilingual RU / EN parity.** All interface text, focus lenses, Comic connectors, camp micro-copy, and the `Classical ↗` reference dataset ship in both Russian and English (adapted by vibe and meaning rather than literal translation). User-authored personal notes remain stored verbatim in whichever language the author writes.
+- **`X-06` English-only UI for v1; user content in any language (Updated, 2026-12-30).** The first version ships with an English-only interface (UI labels, focus lenses, Comic connectors, micro-copy, and the `Classical ↗` reference dataset). Full Russian UI localization is deferred to post-v1 (`Planned`). User-authored personal notes, questions, meanings, Feeling Shelves, and custom deck names remain stored verbatim in whichever language the author writes.
 
 ## 5. Functional requirements
 
@@ -223,7 +223,7 @@ All capabilities below share one unified information architecture structured by 
 | `D2` | Deck tradition and artwork model | "Frame around the card": public-domain RWS 1909/1910 starter set + progressive one-card photo capture on physical pulls (`FR-06.9`) + private local batch imports (`FR-06.3`) | Decided | 2026-12-28 |
 | `D3` | Core learning method | Four-step experiential loop: question craft & focus (`FR-01.1`) → VTS visual observation & symbol loupe (`FR-01.3`, `FR-03`) → grounded Comic combination synthesis without projection (`FR-04`) → time-tested Echo & personal codex (`FR-02`, `FR-01.6`, `FR-05`); zero quizzes or AI readings | Decided | 2026-12-28 |
 | `D4` | Target platform for v1 | Mobile-first PWA with a clean path to native packaging via Capacitor | Decided | 2026-12-27 |
-| `D5` | Product UI language(s) | Bilingual RU / EN from v1 (UI, lenses, micro-copy, and `Classical ↗` dataset; personal notes stay in the author's language) | Decided | 2026-12-27 |
+| `D5` | Product UI language(s) | English-only UI for v1 (`X-06`; Russian UI localization deferred / `Planned`; user-authored notes, custom deck titles, and multilingual search stay intact) | Decided | 2026-12-30 |
 | `D6` | Shareable spread collage (`FR-07`) | Include in v1 or defer to a post-v1 iteration | Open | — |
 | `D7` | Cross-device sync vs. local + file backup | v1 uses local-first on-device storage + one-click `.zip` backup (optional private sync remains post-v1 / Open) | Decided (v1) | 2026-12-27 |
 | `D8` | Starter symbol pin dataset | Ship a focused starter set of ~12–15 recurring motifs across ~30–40 built-in RWS cards so Symbol Dictionary works on Day 1; user pins are deck-scoped (`deckId + cardId`) | Decided | 2026-12-27 |
@@ -247,3 +247,4 @@ All capabilities below share one unified information architecture structured by 
 | 2026-12-28 | Approved the shared archetype across tarot systems (`FR-08.8`) and reversals per deck outside tarot (`FR-08.9`). Decided not to seek a licence for the Thoth artwork now (`FR-08.7`). |
 | 2026-12-28 | Renamed document header from working title Tarot Learn to Star Tarot and updated status header. |
 | 2026-12-29 | Added Console preferences for background depth (`FR-06.12`) and background shimmer mode (`FR-06.13`: Together default, Trail, Off). |
+| 2026-12-30 | Updated `D5` and `X-06` to ship an English-only UI for v1 while deferring Russian UI localization to post-v1 (`Planned`) and preserving user-authored content in any language. |

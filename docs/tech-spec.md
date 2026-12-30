@@ -38,7 +38,7 @@ This document is the source of truth for Star Tarot's platform constraints, arch
 | `TS-04` | Canonical card IDs, RU/EN deck name translator (with Russian genitive), progressive & extra cards, WebP compression, deck-scoped S/M/L symbol pins, and deterministic Comic structure engine | Approved (model/progressive capture/compression/pins/structure) / Proposed (batch import presets) | 2026-12-28 |
 | `TS-05` | Split backup scopes (fast journal backup + low-memory full media archive with optional Obsidian `.md`) and monthly reminder | Approved | 2026-12-27 |
 | `TS-06` | Application stack (`Bun`, `Vite`, `React 19`, `TanStack Router`, `Tailwind v4`, `Base UI`, `Zod 4`, `Dexie`, `minisearch`, `fflate`, `vite-plugin-pwa`, `Capacitor`) and Bun workspace layering | Approved | 2026-12-27 |
-| `TS-07` | Bilingual RU / EN localization (`ru.json`, `en.json`), `{ ru, en }` classical dataset, and unified multilingual search | Approved | 2026-12-27 |
+| `TS-07` | English-first v1 UI (`en.json`, `ru.json` deferred), `{ ru, en }` classical dataset, and unified multilingual search | Approved | 2026-12-30 |
 
 ## 3. Architecture and package boundaries
 
@@ -94,8 +94,8 @@ Recorded 2026-12-28 and updated 2026-12-29 for the approved single-card Desk (`D
   - Track the last backup timestamp locally to power the monthly reminder.
   - The fast backup carries Comics, shelves, pins, and custom symbols. Each new list or field has a default in the schema, so `schemaVersion` stays `1` and older archives restore without conversion.
   - **Archive layout (Approved, 2026-12-28):** the full archive has the layout of the fast one plus `decks/<deckId>/<cardId>.<type>`. Photos are read from the database and written to the zip one at a time with `fflate`. `lastBackupAt` and `lastMediaBackupAt` are separate. Restore drops links to photos that neither the file nor the device has.
-- **`TS-07` Bilingual i18n, dataset schema, and unified search (Approved, 2026-12-27).**
-  - **UI localization:** Extract all interface labels, focus lenses, Comic connectors, and camp micro-copy into structured `ru.json` and `en.json` locale dictionaries (culturally adapted rather than auto-translated, `X-06`).
+- **`TS-07` English-first UI (v1), i18n readiness, and unified search (Approved, 2026-12-27; updated 2026-12-30).**
+  - **UI localization:** Ship v1 with English UI (`en.json`) active by default and hide the Console language switcher (`D5`, `X-06`). Retain the structured `i18n` layer and existing `ru.json` dictionary intact for post-v1 (`Planned`) without hardcoding UI strings inside components.
   - **Classical dataset schema (anti-overload):** Key `Classical ↗` reference entries by canonical archetype ID with `{ ru, en }` localized fields limited to `name`, `essence`, `keywords`, `light`, and `shadow` (so reversed cards can automatically order `shadow` first, `FR-01.5`):
 
     ```json
@@ -170,3 +170,4 @@ Recorded 2026-12-28 and updated 2026-12-29 for the approved single-card Desk (`D
 | 2026-12-29 | Reconciled `TS-08` with baked offline WebP backgrounds in `apps/web/public/backgrounds/`, `30 ms` Living Light frame cadence, `AppSettingsSchema` fields (`backgroundDepth`, `shimmerMode`), updated `TS-06` display font to `Spectral`, and linked [design-system.md](design-system.md) and [design-reference.md](design-reference.md). |
 | 2026-12-29 | Added `portrait-prism-indigo.webp` and pure-CSS Card Portrait upper-stage rendering reference to `TS-08`. |
 | 2026-12-29 | Updated `TS-08` for 2027 Smoked Midnight Indigo (`#0b1020`), `756 × 1344` Prism Butterfly Caustics `desk-moth-indigo.webp` (`cover` framing), sparse optical pinpoint shimmer (`seed 20271`), and quiet Living Light CSS parallax/sheen layer. |
+| 2026-12-30 | Updated `TS-07` for English-only v1 UI (`D5`, `X-06`), keeping `i18n` scaffolding, `ru.json`, and multilingual search intact for post-v1. |
