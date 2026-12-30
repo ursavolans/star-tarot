@@ -165,32 +165,43 @@ export function AppShell() {
     mainRef.current?.scrollTo(0, 0);
   }, [view, cardId, shelfId, symbolId, deckId]);
 
-  // iOS Safari visualViewport keyboard pinning while writing on Desk (`DS-18`, `TS-08`).
+  // Continuous iOS Safari visualViewport tracking so entering `write` never jumps on frame 1 (`DS-18`, `TS-08`).
   useEffect(() => {
     const shell = shellRef.current;
-    if (!shell) return;
     const vv = window.visualViewport;
-    if (deskState !== "write" || !vv) {
-      shell.style.removeProperty("--vv-h");
-      shell.style.removeProperty("transform");
-      return;
+    if (!shell || !vv) return;
+
+    let rafId = 0;
+    const isWriting = deskState === "write";
+
+    function applyViewport() {
+      if (!shell || !vv) return;
+      shell.style.setProperty("--vv-h", `${Math.round(vv.height)}px`);
+      if (!isWriting) {
+        shell.style.removeProperty("transform");
+        return;
+      }
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
+      const top = Math.round(vv.offsetTop);
+      shell.style.transform = top > 0 ? `translateY(${top}px)` : "";
     }
 
     function syncViewport() {
-      if (!shell || !vv) return;
-      shell.style.setProperty("--vv-h", `${Math.round(vv.height)}px`);
-      shell.style.transform = vv.offsetTop ? `translateY(${Math.round(vv.offsetTop)}px)` : "";
-      window.scrollTo(0, 0);
+      applyViewport();
+      window.cancelAnimationFrame(rafId);
+      if (isWriting) {
+        rafId = window.requestAnimationFrame(applyViewport);
+      }
     }
 
     syncViewport();
     vv.addEventListener("resize", syncViewport);
     vv.addEventListener("scroll", syncViewport);
     return () => {
+      window.cancelAnimationFrame(rafId);
       vv.removeEventListener("resize", syncViewport);
       vv.removeEventListener("scroll", syncViewport);
-      shell.style.removeProperty("--vv-h");
-      shell.style.removeProperty("transform");
+      if (isWriting) shell.style.removeProperty("transform");
     };
   }, [deskState]);
 
@@ -381,8 +392,12 @@ export function AppShell() {
                     type="button"
                     aria-current={active ? "page" : undefined}
                     onClick={() => {
-                      if (key === "desk" && onDesk) mainRef.current?.scrollTo(0, 0);
-                      else void navigate({ search: target ? { view: target } : {} });
+                      if (key === "desk" && onDesk) {
+                        mainRef.current?.scrollTo(0, 0);
+                        mainRef.current?.querySelector(".desk-scroll-area")?.scrollTo(0, 0);
+                      } else {
+                        void navigate({ search: target ? { view: target } : {} });
+                      }
                     }}
                     className="dock-btn"
                   >

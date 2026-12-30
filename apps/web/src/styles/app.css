@@ -85,11 +85,15 @@
     position: relative;
     isolation: isolate;
     container-type: size;
-    height: var(--vv-h, 100%);
+    height: 100%;
     max-width: var(--app-max-width);
     margin: 0 auto;
     overflow: hidden;
     background: var(--surface-canvas);
+  }
+
+  .app-shell[data-state="write"] {
+    height: var(--vv-h, 100%);
   }
 
   .shell-column {
@@ -107,7 +111,7 @@
     flex: none;
     min-height: 54px;
     padding: max(6px, env(safe-area-inset-top)) 14px 2px 20px;
-    transition: opacity 260ms cubic-bezier(0.22, 0.7, 0.2, 1);
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .header-tabs {
@@ -248,7 +252,7 @@
   .opal-layer {
     position: absolute;
     inset: 0;
-    transition: opacity 260ms cubic-bezier(0.22, 0.7, 0.2, 1);
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .opal-frame {
@@ -259,8 +263,8 @@
     aspect-ratio: 862 / 1825;
     transform: translate3d(var(--lx), var(--ly), 0);
     transition:
-      transform 260ms cubic-bezier(0.22, 0.7, 0.2, 1),
-      filter 260ms cubic-bezier(0.22, 0.7, 0.2, 1);
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 420ms cubic-bezier(0.22, 1, 0.36, 1);
     mask-image: linear-gradient(#000 60%, transparent 92%);
     -webkit-mask-image: linear-gradient(#000 60%, transparent 92%);
   }
@@ -570,8 +574,42 @@
 
   .outcome-strip {
     display: block;
+    width: 100%;
     border-top: 1px solid var(--border-hairline);
     padding-top: 10px;
+    text-align: left;
+  }
+
+  .outcome-btn {
+    min-height: 44px;
+    padding-bottom: 4px;
+  }
+
+  .outcome-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    border-top: 1px solid var(--border-hairline);
+    text-align: left;
+  }
+
+  .outcome-row strong {
+    flex: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+
+  .outcome-row span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--ink-muted);
   }
 
   .entry-utils {
@@ -616,6 +654,25 @@
     flex-direction: column;
     gap: 10px;
     padding: 2px 20px 14px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .desk-scroll-area::-webkit-scrollbar {
+    display: none;
+  }
+
+  .desk-scroll-area.is-scrolled {
+    mask-image: linear-gradient(180deg, transparent 0px, #000 22px, #000 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0px, #000 22px, #000 100%);
+  }
+
+  [data-state="look"] .desk-scroll-area,
+  .desk-scroll-area:has(.is-returning) {
+    overflow: hidden;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
 
   .desk-hero {
@@ -630,7 +687,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: transform 260ms cubic-bezier(0.22, 0.7, 0.2, 1);
+    min-height: min(76cqw, 35cqh);
   }
 
   .desk-card-btn {
@@ -639,6 +696,7 @@
     background: none;
     border: 0;
     line-height: 0;
+    pointer-events: auto;
   }
 
   /* Explicit dimensions directly on <img> prevent iOS WebKit letterbox bars (`TS-08`). */
@@ -650,12 +708,14 @@
     object-fit: contain;
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
-    transition:
-      height 260ms cubic-bezier(0.22, 0.7, 0.2, 1),
-      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @media (max-height: 700px) {
+    .desk-slot {
+      min-height: min(70cqw, 31cqh);
+    }
+
     .desk-card-img {
       height: min(70cqw, 31cqh);
     }
@@ -691,7 +751,7 @@
 
   .desk-name {
     min-width: 0;
-    transition: opacity 260ms cubic-bezier(0.22, 0.7, 0.2, 1);
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .desk-title {
@@ -737,7 +797,7 @@
   }
 
   .desk-note {
-    transition: opacity 260ms cubic-bezier(0.22, 0.7, 0.2, 1);
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .note-head {
@@ -793,6 +853,7 @@
   }
 
   .desk-textarea {
+    min-height: 44px;
     font-family: var(--font-display);
     font-style: italic;
     font-size: 20px;
@@ -806,8 +867,16 @@
 
   .note-foot {
     display: flex;
-    justify-content: flex-end;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     margin-top: 8px;
+  }
+
+  .note-saved {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
   }
 
   .note-preview {
@@ -847,6 +916,7 @@
     flex-direction: column;
     gap: 10px;
     margin-top: 2px;
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   /* Fixed unboxed 4-slot action rail above bottom dock (`DS-06`, `DS-18`) */
@@ -857,7 +927,7 @@
     grid-auto-columns: 1fr;
     margin: 0 18px 2px;
     border-top: 1px solid var(--border-hairline);
-    transition: opacity 260ms cubic-bezier(0.22, 0.7, 0.2, 1);
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .rail-btn {
@@ -921,21 +991,29 @@
   [data-state="look"] .shell-header,
   [data-state="look"] .desk-name,
   [data-state="look"] .desk-note,
+  [data-state="look"] .desk-rest-extras,
   [data-state="look"] .desk-rail,
   [data-state="look"] .bottom-dock {
     opacity: 0;
     pointer-events: none;
   }
 
-  [data-state="look"] .desk-slot {
+  [data-state="look"] .desk-card-btn,
+  .desk-card-btn.is-returning {
     position: fixed;
-    inset: auto 0 8% 0;
+    inset: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
     z-index: 25;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
   }
 
-  [data-state="look"] .desk-card-img {
-    height: min(54dvh, 118vw);
-    max-width: min(78vw, 330px);
+  [data-state="look"] .desk-card-img,
+  [data-state="look"] .desk-blank-wrap,
+  .desk-card-btn.is-returning .desk-card-img,
+  .desk-card-btn.is-returning .desk-blank-wrap {
+    height: min(56cqh, 118cqw);
+    max-width: min(78cqw, 330px);
   }
 
   /* Writing (`write`) & Reading (`read`) compact hero row */
@@ -946,7 +1024,12 @@
   }
 
   [data-state="write"] .desk-scroll-area {
-    padding-top: max(12px, env(safe-area-inset-top));
+    padding-top: max(12px, calc(env(safe-area-inset-top) + 10px));
+  }
+
+  [data-state="write"] .desk-slot,
+  [data-state="read"] .desk-slot {
+    min-height: 70px;
   }
 
   [data-state="write"] .desk-hero,
@@ -984,7 +1067,8 @@
   }
 
   [data-state="write"] .desk-textarea {
-    max-height: max(76px, calc(var(--vv-h, 100dvh) - 210px));
+    min-height: 76px;
+    max-height: max(76px, calc(var(--vv-h, 100dvh) - 220px));
     overflow-y: auto;
   }
 
@@ -1469,7 +1553,7 @@
     border-top: 1px solid var(--border-hairline);
     backdrop-filter: blur(16px);
     padding-bottom: max(8px, env(safe-area-inset-bottom));
-    transition: opacity 260ms cubic-bezier(0.22, 0.7, 0.2, 1);
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .dock-nav {
