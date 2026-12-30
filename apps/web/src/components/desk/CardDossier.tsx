@@ -12,7 +12,16 @@ import {
   ScanSearch,
   Star,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FocusEvent,
+} from "react";
+import { flushSync } from "react-dom";
 import { db, patchExtraCard } from "../../db/tarot-db.ts";
 import { formatDay, formatTimes } from "../../i18n/index.ts";
 import {
@@ -58,12 +67,20 @@ export function CardDossier({
   const { dict, draws, settings, symbolPins, go } = useJournal();
   const [promptIndex, setPromptIndex] = useState<number | null>(null);
   const [readTab, setReadTab] = useState<"reference" | "echo">("reference");
+  const [writeField, setWriteField] = useState<"thought" | "outcome">("thought");
+  const [noteSaved, setNoteSaved] = useState(false);
   const [sheet, setSheet] = useState<"echo" | "meaning" | "edit" | null>(null);
   const [guestLanded, setGuestLanded] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const noteWrapRef = useRef<HTMLDivElement>(null);
+  const cardFlipRef = useRef<HTMLButtonElement>(null);
   const cardImgRef = useRef<HTMLImageElement>(null);
   const guestRef = useRef<HTMLImageElement>(null);
+  const flipFromRef = useRef<{ rect: DOMRect; state: DeskAttentionState } | null>(null);
+  const flipAnimRef = useRef<Animation | null>(null);
+  const lookReturnStateRef = useRef<DeskAttentionState>("rest");
+  const leavingWriteRef = useRef(false);
 
   const { cardId, deckId } = draw;
   const info = useCardInfo()(cardId, deckId);
@@ -175,33 +192,194 @@ export function CardDossier({
     };
   }, [guestLanded]);
 
+  const transitionDeskState = useCallback(
+    (next: DeskAttentionState) => {
+      if (next === deskState) return;
+      const flipEl = cardFlipRef.current;
+      if (flipEl) {
+        flipFromRef.current = { rect: flipEl.getBoundingClientRect(), state: deskState };
+      }
+      onDeskStateChange(next);
+    },
+    [deskState, onDeskStateChange],
+  );
+
+  // Smooth WAAPI FLIP glide for the card across attention states (rest / look / write / read).
+  useLayoutEffect(() => {
+    const pending = flipFromRef.current;
+    flipFromRef.current = null;
+
+    const flipEl = cardFlipRef.current;
+    flipEl?.classList.remove("is-returning");
+    flipAnimRef.current?.cancel();
+    flipAnimRef.current = null;
+
+    if (!pending || !flipEl || typeof flipEl.animate !== "function") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const { rect: from, state: fromState } = pending;
+    if (from.width < 1 || from.height < 1) return;
+
+    // Returning from Contemplation: keep the card in the fixed layer until landed
+    // so `.desk-scroll-area` never crops the card or its shadow mid-flight.
+    if (fromState === "look" && deskState !== "look") {
+      const home = flipEl.getBoundingClientRect();
+      if (home.width < 1 || home.height < 1) return;
+
+      flipEl.classList.add("is-returning");
+      const fixedRect = flipEl.getBoundingClientRect();
+      if (fixedRect.width < 1 || fixedRect.height < 1) {
+        flipEl.classList.remove("is-returning");
+        return;
+      }
+
+      const fcx = fixedRect.left + fixedRect.width / 2;
+      const fcy = fixedRect.top + fixedRect.height / 2;
+      const startDx = from.left + from.width / 2 - fcx;
+      const startDy = from.top + from.height / 2 - fcy;
+      const startScale = from.height / fixedRect.height;
+      const endDx = home.left + home.width / 2 - fcx;
+      const endDy = home.top + home.height / 2 - fcy;
+      const endScale = home.height / fixedRect.height;
+
+      const animation = flipEl.animate(
+        [
+          { transform: `translate3d(${startDx}px, ${startDy}px, 0) scale(${startScale})` },
+          { transform: `translate3d(${endDx}px, ${endDy}px, 0) scale(${endScale})` },
+        ],
+        {
+          duration: 420,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards",
+        },
+      );
+      flipAnimRef.current = animation;
+      const finish = () => {
+        flipEl.classList.remove("is-returning");
+        if (flipAnimRef.current === animation) {
+          flipAnimRef.current = null;
+          animation.cancel();
+        }
+      };
+      animation.addEventListener("finish", finish, { once: true });
+      animation.addEventListener(
+        "cancel",
+        () => {
+          flipEl.classList.remove("is-returning");
+          if (flipAnimRef.current === animation) flipAnimRef.current = null;
+        },
+        { once: true },
+      );
+
+      return () => {
+        flipEl.classList.remove("is-returning");
+        animation.cancel();
+        if (flipAnimRef.current === animation) flipAnimRef.current = null;
+      };
+    }
+
+    const last = flipEl.getBoundingClientRect();
+    if (last.width < 1 || last.height < 1) return;
+
+    const dx = from.left + from.width / 2 - (last.left + last.width / 2);
+    const dy = from.top + from.height / 2 - (last.top + last.height / 2);
+    const scale = from.height / last.height;
+
+    if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(scale - 1) < 0.005) return;
+
+    const isLookTransition = deskState === "look";
+    const animation = flipEl.animate(
+      [
+        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` },
+        { transform: "translate3d(0px, 0px, 0) scale(1)" },
+      ],
+      {
+        duration: isLookTransition ? 420 : 280,
+        easing: isLookTransition
+          ? "cubic-bezier(0.22, 1, 0.36, 1)"
+          : "cubic-bezier(0.22, 0.7, 0.2, 1)",
+      },
+    );
+    flipAnimRef.current = animation;
+    const clear = () => {
+      if (flipAnimRef.current === animation) flipAnimRef.current = null;
+    };
+    animation.addEventListener("finish", clear, { once: true });
+    animation.addEventListener("cancel", clear, { once: true });
+
+    return () => {
+      animation.cancel();
+      clear();
+    };
+  }, [deskState]);
+
+  const exitLook = useCallback(() => {
+    transitionDeskState(lookReturnStateRef.current);
+  }, [transitionDeskState]);
+
   // Escape key exits Contemplation cleanly.
   useEffect(() => {
     if (!isLook) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onDeskStateChange("rest");
+      if (event.key === "Escape") exitLook();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isLook, onDeskStateChange]);
+  }, [isLook, exitLook]);
 
   function update(patch: Partial<DrawEntry>) {
     return db.draws.update(draw.id, patch);
   }
 
-  function enterWrite() {
-    onDeskStateChange("write");
-    window.requestAnimationFrame(() => {
-      noteWrapRef.current?.querySelector("textarea")?.focus();
+  function enterWrite(field: "thought" | "outcome") {
+    setNoteSaved(false);
+    flushSync(() => {
+      setWriteField(field);
+      transitionDeskState("write");
     });
+    const textarea = noteWrapRef.current?.querySelector("textarea");
+    if (textarea) {
+      textarea.focus();
+      const end = textarea.value.length;
+      textarea.setSelectionRange(end, end);
+    }
+  }
+
+  function exitWrite(next: DeskAttentionState = "rest") {
+    leavingWriteRef.current = true;
+    const active = document.activeElement;
+    if (active instanceof HTMLElement) active.blur();
+    leavingWriteRef.current = false;
+    setWriteField("thought");
+    transitionDeskState(next);
+  }
+
+  function handleTextareaBlur(event: FocusEvent<HTMLTextAreaElement>) {
+    if (leavingWriteRef.current || deskState !== "write") return;
+    if (noteWrapRef.current?.contains(event.relatedTarget as Node | null)) return;
+    setWriteField("thought");
+    transitionDeskState("rest");
+  }
+
+  function toggleLook() {
+    if (isLook) {
+      exitLook();
+      return;
+    }
+    lookReturnStateRef.current = isRead ? "read" : "rest";
+    if (isWrite) {
+      exitWrite("look");
+    } else {
+      transitionDeskState("look");
+    }
   }
 
   function toggleRead(tab: "reference" | "echo") {
     if (isRead && readTab === tab) {
-      onDeskStateChange("rest");
+      transitionDeskState("rest");
     } else {
       setReadTab(tab);
-      onDeskStateChange("read");
+      transitionDeskState("read");
     }
   }
 
@@ -266,7 +444,7 @@ export function CardDossier({
         <button
           type="button"
           aria-label={dict.common.close}
-          onClick={() => onDeskStateChange("rest")}
+          onClick={exitLook}
           className="look-backdrop"
         />
       )}
@@ -282,23 +460,30 @@ export function CardDossier({
         />
       )}
 
-      <div className="desk-scroll-area">
+      <div
+        onScroll={(event) => setScrolled(event.currentTarget.scrollTop > 4)}
+        className={`desk-scroll-area ${scrolled ? "is-scrolled" : ""}`}
+      >
         {/* Card + Nameplate: stacked at rest, compact 70 px row in write/read */}
         <div className="desk-hero">
           <div className="desk-slot">
             {isBlank && isOwn ? (
               <PhotoIntake deck={info.deck} cardId={cardId}>
                 {(open) => (
-                  <button type="button" onClick={open} className="desk-card-btn">
+                  <button ref={cardFlipRef} type="button" onClick={open} className="desk-card-btn">
                     {cardArtwork}
                   </button>
                 )}
               </PhotoIntake>
             ) : (
               <button
+                ref={cardFlipRef}
                 type="button"
                 aria-label={isLook ? dict.common.close : dict.desk.lookCloser}
-                onClick={() => onDeskStateChange(isLook ? "rest" : "look")}
+                onPointerDown={(event) => {
+                  if (isWrite) event.preventDefault();
+                }}
+                onClick={toggleLook}
                 className="desk-card-btn"
               >
                 {cardArtwork}
@@ -337,10 +522,49 @@ export function CardDossier({
           )}
 
           {isRead ? (
-            <button type="button" onClick={enterWrite} className="note-preview">
+            <button type="button" onClick={() => enterWrite("thought")} className="note-preview">
               <span className="note-preview-label">{dict.desk.firstThought}</span>
               <span className="note-preview-body">{draw.firstThought.trim() || cue}</span>
             </button>
+          ) : isWrite && writeField === "outcome" ? (
+            <>
+              <div className="note-head">
+                <h2>{dict.desk.outcomeLabel}</h2>
+              </div>
+
+              <AutosaveTextarea
+                key={`${draw.id}-outcome`}
+                minRows={2}
+                hideSavedLabel
+                onSavedChange={setNoteSaved}
+                value={draw.outcomeText}
+                onSave={(outcomeText) =>
+                  update({
+                    outcomeText,
+                    outcomeUpdatedAt: outcomeText.trim() ? new Date().toISOString() : null,
+                  })
+                }
+                savedLabel={dict.common.saved}
+                aria-label={dict.desk.outcomeLabel}
+                placeholder={dict.desk.outcomePlaceholder}
+                onBlur={handleTextareaBlur}
+                className="desk-textarea"
+              />
+
+              <div className="note-foot">
+                <span className="note-saved" role="status">
+                  {noteSaved ? dict.common.saved : ""}
+                </span>
+                <button
+                  type="button"
+                  onPointerDown={(event) => event.preventDefault()}
+                  onClick={() => exitWrite()}
+                  className="done-pill"
+                >
+                  {dict.common.done}
+                </button>
+              </div>
+            </>
           ) : (
             <>
               <div className="note-head">
@@ -372,25 +596,33 @@ export function CardDossier({
               )}
 
               <AutosaveTextarea
-                key={draw.id}
-                minRows={2}
+                key={`${draw.id}-thought`}
+                minRows={1}
+                hideSavedLabel
+                onSavedChange={setNoteSaved}
                 value={draw.firstThought}
                 onSave={(firstThought) => update({ firstThought })}
                 savedLabel={dict.common.saved}
                 aria-label={dict.desk.firstThought}
                 placeholder={cue}
-                onFocus={() => onDeskStateChange("write")}
+                onFocus={() => {
+                  setWriteField("thought");
+                  setNoteSaved(false);
+                  transitionDeskState("write");
+                }}
+                onBlur={handleTextareaBlur}
                 className="desk-textarea"
               />
 
               {isWrite && (
                 <div className="note-foot">
+                  <span className="note-saved" role="status">
+                    {noteSaved ? dict.common.saved : ""}
+                  </span>
                   <button
                     type="button"
-                    onClick={() => {
-                      (document.activeElement as HTMLElement | null)?.blur();
-                      onDeskStateChange("rest");
-                    }}
+                    onPointerDown={(event) => event.preventDefault()}
+                    onClick={() => exitWrite()}
                     className="done-pill"
                   >
                     {dict.common.done}
@@ -517,10 +749,18 @@ export function CardDossier({
           </section>
         )}
 
-        {/* Outcome, companion card & quiet utilities (visible at rest) */}
-        {!isLook && !isWrite && !isRead && (
-          <div className="desk-rest-extras">
-            <OutcomeField value={draw.outcomeText} onSave={update} />
+        {/* Outcome, companion card & quiet utilities (visible at rest; fade smoothly in Contemplation) */}
+        {!isWrite && !isRead && (
+          <div
+            className="desk-rest-extras"
+            aria-hidden={isLook || undefined}
+            inert={isLook || undefined}
+          >
+            <OutcomeField
+              value={draw.outcomeText}
+              onSave={update}
+              onEditRequest={() => enterWrite("outcome")}
+            />
             <AddedCard draw={draw} onLookCloser={onLookCloser} />
             <div className="entry-utils">
               <button type="button" onClick={() => setSheet("meaning")} className="entry-util-btn">

@@ -182,6 +182,8 @@ export function AutosaveTextarea({
   onSave,
   savedLabel,
   minRows = 1,
+  hideSavedLabel = false,
+  onSavedChange,
   className = "",
   ...props
 }: Omit<ComponentProps<"textarea">, "value" | "onChange" | "rows"> & {
@@ -189,6 +191,8 @@ export function AutosaveTextarea({
   onSave: (value: string) => Promise<unknown>;
   savedLabel: string;
   minRows?: number;
+  hideSavedLabel?: boolean;
+  onSavedChange?: (saved: boolean) => void;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   const [draft, setDraft] = useState(value);
@@ -216,17 +220,20 @@ export function AutosaveTextarea({
           const next = event.target.value;
           setDraft(next);
           setSaved(false);
-          void onSave(next).then(() => setSaved(true));
+          onSavedChange?.(false);
+          void onSave(next).then(() => {
+            setSaved(true);
+            onSavedChange?.(true);
+          });
         }}
         className={`block w-full resize-none overflow-hidden bg-transparent leading-[1.45] ${className}`}
         {...props}
       />
-      <span
-        className={`block text-right text-[12px] transition-opacity duration-300 ${saved ? "opacity-80" : "opacity-0"}`}
-        aria-hidden={!saved}
-      >
-        {savedLabel}
-      </span>
+      {!hideSavedLabel && saved && (
+        <span className="mt-1 block text-right font-mono text-[12px] text-ink-muted">
+          {savedLabel}
+        </span>
+      )}
     </div>
   );
 }
