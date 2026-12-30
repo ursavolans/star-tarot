@@ -34,9 +34,9 @@ export function AddedCard({
           <button
             type="button"
             onClick={() => setSheet("pick")}
-            className="mx-auto -my-2 flex min-h-11 items-center gap-1.5 px-3 text-[15px] text-ink-secondary"
+            className="flex min-h-11 w-full items-center gap-2 border-t border-hairline text-[14px] text-ink-secondary active:opacity-70"
           >
-            <Plus size={17} />
+            <Plus size={16} />
             {dict.mix.add}
           </button>
           <AddedCardPicker draw={draw} open={sheet === "pick"} onClose={() => setSheet(null)} />
@@ -49,24 +49,26 @@ export function AddedCard({
   const info = cardInfo(cardId, deckId);
   const reference = info.card ? dict.desk.capClassical : dict.oracle.book;
   return (
-    <div className="mx-auto flex max-w-full items-center rounded-capsule border border-hairline bg-mat">
+    <div className="flex w-full items-center border-t border-hairline py-2">
       <button
         type="button"
         aria-label={`${dict.desk.lookCloser}: ${info.title}`}
         onClick={() => onLookCloser({ cardId, deckId })}
-        className="flex min-w-0 items-center gap-3 py-2 pl-2 text-left active:opacity-80"
+        className="flex min-w-0 flex-1 items-center gap-3 text-left active:opacity-80"
       >
-        <CardThumb cardId={cardId} deckId={deckId} className="card-art h-[68px] shrink-0" />
+        <CardThumb cardId={cardId} deckId={deckId} className="card-art h-[44px] shrink-0" />
         <span className="min-w-0">
-          <span className="font-display block text-[19px] leading-snug text-balance">
+          <span className="font-display italic block text-[18px] leading-snug text-balance">
             {info.title}
           </span>
-          <span className="block truncate text-[13px] text-ink-muted">{deckName(info.deck)}</span>
+          <span className="block truncate font-mono text-[12px] text-ink-muted">
+            {deckName(info.deck)}
+          </span>
         </span>
       </button>
       <IconButton
         label={`${reference}: ${info.title}`}
-        className="mx-1 text-ink-muted"
+        className="-mr-2 text-ink-muted"
         onClick={() => setSheet("reference")}
       >
         <BookOpenText size={18} />

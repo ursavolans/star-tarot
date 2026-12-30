@@ -1,5 +1,11 @@
-@import "@fontsource/alice/cyrillic-400.css";
-@import "@fontsource/alice/latin-400.css";
+@import "@fontsource/spectral/cyrillic-400.css";
+@import "@fontsource/spectral/cyrillic-400-italic.css";
+@import "@fontsource/spectral/cyrillic-500.css";
+@import "@fontsource/spectral/cyrillic-500-italic.css";
+@import "@fontsource/spectral/latin-400.css";
+@import "@fontsource/spectral/latin-400-italic.css";
+@import "@fontsource/spectral/latin-500.css";
+@import "@fontsource/spectral/latin-500-italic.css";
 @import "@fontsource/golos-text/cyrillic-400.css";
 @import "@fontsource/golos-text/cyrillic-500.css";
 @import "@fontsource/golos-text/cyrillic-600.css";

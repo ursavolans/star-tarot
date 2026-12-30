@@ -19,7 +19,7 @@ export function SymbolGrid({ entries }: { entries: SymbolEntry[] }) {
           onClick={() => go.symbol(entry.symbol.id)}
           className="flex min-w-0 flex-col items-center text-center active:opacity-70"
         >
-          <LoupeCrop pin={entry.pins[0]!} className="w-full max-w-[104px]" />
+          <LoupeCrop pin={entry.pins[0]!} className="loupe-ringed w-full max-w-[100px]" />
           <span className="mt-2 w-full truncate text-[15px]">
             {entry.symbol.name[settings.locale]}
           </span>

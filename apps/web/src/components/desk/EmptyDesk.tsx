@@ -27,16 +27,13 @@ export function EmptyDesk({
   const isDrawable = canDraw(activeDeck);
 
   return (
-    <div className="flex flex-1 flex-col px-5 pb-5">
-      <p className="text-center text-[14px] text-ink-secondary">
-        {formatFullDay(new Date(), settings.locale)}
-      </p>
-      <h1 className="font-display mx-auto mt-1 max-w-[310px] text-center text-[28px] leading-[1.15] text-balance">
-        {lineOfTheDay(dict.desk.emptyQuotes)}
-      </h1>
+    <div className="empty-desk">
+      <div>
+        <p className="empty-date">{formatFullDay(new Date(), settings.locale)}</p>
+        <h1 className="empty-quote">{lineOfTheDay(dict.desk.emptyQuotes)}</h1>
+      </div>
 
-      <div className="deck-stage">
-        <div className="prism size-[min(330px,39dvh)]" />
+      <div className="empty-center">
         <button
           type="button"
           onClick={isDrawable ? onDraw : onOpenPicker}
@@ -47,26 +44,32 @@ export function EmptyDesk({
             <CardScan key={layer} cardId={CARD_BACK_ID} className="card-art" />
           ))}
         </button>
+        <DeckButton className="mx-auto mt-1 max-w-full" />
       </div>
-      <DeckButton className="mx-auto -mt-2.5 max-w-full" />
 
-      <QuestionField
-        value={draft.question}
-        onChange={(question) => onDraftChange({ ...draft, question })}
-        lens={draft.lens}
-        onLensChange={(lens) => onDraftChange({ ...draft, lens })}
-      />
-      <div className="mt-2">
+      <div className="empty-bottom">
+        <QuestionField
+          value={draft.question}
+          onChange={(question) => onDraftChange({ ...draft, question })}
+          lens={draft.lens}
+          onLensChange={(lens) => onDraftChange({ ...draft, lens })}
+        />
         <LensChips value={draft.lens} onChange={(lens) => onDraftChange({ ...draft, lens })} />
-      </div>
 
-      <div className={`mt-3 grid gap-2.5 ${isDrawable ? "grid-cols-2" : ""}`}>
-        <Button onClick={onOpenPicker}>{dict.desk.logTable}</Button>
-        {isDrawable && (
-          <Button tone="quiet" onClick={onDraw}>
-            {dict.desk.drawCard}
+        <div className="mt-2.5 flex flex-col gap-1">
+          <Button onClick={onOpenPicker} className="w-full">
+            {dict.desk.logTable}
           </Button>
-        )}
+          {isDrawable && (
+            <button
+              type="button"
+              onClick={onDraw}
+              className="min-h-11 w-full text-[14.5px] font-medium text-ink active:opacity-70"
+            >
+              {dict.desk.drawCard}
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

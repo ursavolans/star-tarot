@@ -225,7 +225,7 @@ export function computeColdStartEchoes(
         ru: `${names.ruNom} ×${count}`,
         en: `${names.en} ×${count}`,
       },
-      tag: { ru: "масть, за неделю", en: "suit, this week" },
+      tag: { ru: "за неделю", en: "this week" },
       entryIds: weekDraws
         .filter((d) => entryCardIds(d).some((cardId) => getCardById(cardId)?.suit === suit))
         .map((d) => d.id),
@@ -250,7 +250,7 @@ export function computeColdStartEchoes(
           ru: `${ELEMENT_LABELS[element].ru} ×${entryIds.length}`,
           en: `${ELEMENT_LABELS[element].en} ×${entryIds.length}`,
         },
-        tag: { ru: "стихия, за неделю", en: "element, this week" },
+        tag: { ru: "за неделю", en: "this week" },
         entryIds,
       });
     }
@@ -287,10 +287,10 @@ export function computeColdStartEchoes(
     chips.push({
       kind: "open-outcome",
       label: {
-        ru: `Ждут итога: ${openOutcomeCount}`,
-        en: `Still open: ${openOutcomeCount}`,
+        ru: `Открыто · ${openOutcomeCount}`,
+        en: `Open · ${openOutcomeCount}`,
       },
-      tag: { ru: "когда захочешь", en: "whenever you like" },
+      tag: { ru: "ждут итога", en: "awaiting outcome" },
       entryIds: openEntries.map((d) => d.id),
     });
   }

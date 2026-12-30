@@ -14,15 +14,13 @@ export function ShelfPage({ shelf }: { shelf: Shelf }) {
   const [picking, setPicking] = useState(false);
 
   return (
-    <div className="flex flex-1 flex-col px-5 pb-6">
+    <div className="flex flex-1 flex-col px-5 pt-1 pb-6">
       <EditableTitle
         value={shelf.name}
         label={dict.shelves.name}
         onSave={(name) => void db.shelves.update(shelf.id, { name })}
       />
-      <p className="mt-2 mb-4 text-[14px] text-ink-secondary">
-        {formatCards(shelf.cardIds.length, settings.locale)}
-      </p>
+      <p className="detail-sub mb-4">{formatCards(shelf.cardIds.length, settings.locale)}</p>
 
       {shelf.cardIds.length === 0 ? (
         <EmptyNote>{dict.shelves.empty}</EmptyNote>
@@ -30,16 +28,18 @@ export function ShelfPage({ shelf }: { shelf: Shelf }) {
         <CardGrid cardIds={shelf.cardIds} />
       )}
 
-      <Button tone="quiet" className="mt-6" onClick={() => setPicking(true)}>
-        {dict.shelves.addCards}
-      </Button>
-      <button
-        type="button"
-        onClick={() => void removeWithUndo(db.shelves, shelf.id, dict.shelves.deleted)}
-        className="mx-auto mt-2 min-h-11 px-3 text-[15px] text-ink-secondary"
-      >
-        {dict.shelves.delete}
-      </button>
+      <div className="prism-top mt-6 flex flex-col">
+        <Button className="w-full" onClick={() => setPicking(true)}>
+          {dict.shelves.addCards}
+        </Button>
+        <button
+          type="button"
+          onClick={() => void removeWithUndo(db.shelves, shelf.id, dict.shelves.deleted)}
+          className="mx-auto mt-1.5 min-h-11 px-3 text-[14.5px] text-ink-secondary"
+        >
+          {dict.shelves.delete}
+        </button>
+      </div>
 
       <CardPickerSheet
         open={picking}

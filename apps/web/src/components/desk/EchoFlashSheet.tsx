@@ -47,7 +47,7 @@ export function EchoFlashSheet({
         <p className="text-[15px] leading-relaxed text-ink-secondary">{dict.echo.firstMeeting}</p>
       ) : (
         <>
-          <p className="font-mono text-[13px] text-ink-muted">
+          <p className="font-mono text-[12px] text-ink-muted">
             {formatTimes(flash.thisMonthCount, settings.locale)} {dict.echo.thisMonth}
             {settings.reversedEnabled &&
               flash.consecutiveReversed >= 2 &&
@@ -55,21 +55,21 @@ export function EchoFlashSheet({
           </p>
           <ol className="mt-3">
             {flash.items.map(({ entry, reason }) => (
-              <li key={entry.id} className="border-t border-hairline py-3.5">
-                <div className="flex items-center justify-between gap-3 text-[13px] text-ink-muted">
-                  <span className="inline-flex items-center gap-1.5 font-mono">
+              <li key={entry.id} className="border-t border-hairline py-3">
+                <div className="flex items-center justify-between gap-3 font-mono text-[12px] text-ink-muted">
+                  <span className="inline-flex items-center gap-1.5">
                     {formatDay(entry.createdAt, settings.locale)}
                     {settings.reversedEnabled &&
                       (entry.orientation === "reversed" ? (
-                        <ArrowDown size={14} aria-label={dict.common.reversed} />
+                        <ArrowDown size={13} aria-label={dict.common.reversed} />
                       ) : (
-                        <ArrowUp size={14} aria-label={dict.common.upright} />
+                        <ArrowUp size={13} aria-label={dict.common.upright} />
                       ))}
                   </span>
                   <span className="text-gold-ink">{reasons[reason]}</span>
                 </div>
                 {metIn(entry) === deckId ? (
-                  <EntryText entry={entry} />
+                  <EntryText entry={entry} variant="diary" />
                 ) : (
                   // The same card once looked different: another deck was on the Desk.
                   <span className="mt-1.5 flex items-start gap-3">
@@ -79,7 +79,7 @@ export function EchoFlashSheet({
                       className="h-[60px] shrink-0"
                     />
                     <span className="min-w-0 flex-1">
-                      <EntryText entry={entry} />
+                      <EntryText entry={entry} variant="diary" />
                     </span>
                   </span>
                 )}
@@ -98,8 +98,8 @@ export function EchoFlashSheet({
       )}
 
       {flash.showDistillNudge && (
-        <div className="lavender-capsule mt-3 p-4">
-          <p className="text-[15px] leading-relaxed">{dict.echo.distillNudge}</p>
+        <div className="anchor-editorial mt-3 p-3.5">
+          <p className="text-[14.5px] leading-relaxed">{dict.echo.distillNudge}</p>
           <Button className="mt-3" onClick={onDistill}>
             {dict.desk.capMeaning}
           </Button>

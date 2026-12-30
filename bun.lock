@@ -51,9 +51,9 @@
       "version": "0.1.0",
       "dependencies": {
         "@base-ui/react": "1.9.0",
-        "@fontsource/alice": "5.2.8",
         "@fontsource/golos-text": "5.2.8",
         "@fontsource/pt-mono": "5.2.8",
+        "@fontsource/spectral": "^6.0.1",
         "lucide-react": "1.93.0",
         "react": "19.3.1",
         "react-dom": "19.3.1",
@@ -263,11 +263,11 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.13", "", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
 
-    "@fontsource/alice": ["@fontsource/alice@5.2.8", "", {}, "sha512-EDpK9aFXsaRKdyZpgFu8d5+zmE07yIaFxqVeKrYQJjdQpEhWDZA+naLflHwQQmMbLMJK3a4X/RAm5MCScT93NA=="],
-
     "@fontsource/golos-text": ["@fontsource/golos-text@5.2.8", "", {}, "sha512-8aJxXaRDbZVh97RBmL1nzUUI5K5KuG0b7LC/p5Q204/OF6IdpSeXTD6nxHwqrfLQXLr6hEO5c+y2rHqkHnuu2g=="],
 
     "@fontsource/pt-mono": ["@fontsource/pt-mono@5.2.8", "", {}, "sha512-rJCYN8NRBQbT6Xvj42JBj7kLuuAV7LXfV2udQc5+2QT8pWXCz9iUb7gHDEvtb6zoljzOLPS+E3IBllSMzwazNg=="],
+
+    "@fontsource/spectral": ["@fontsource/spectral@6.0.1", "", {}, "sha512-UEa+Bhm0DX2BV/B+cYls9jyP3zfraDS1ly1CrtCdRNkT1gB9aABgbXQC5fsok+X43Cr5nrh1UymRa4i7FzOCNg=="],
 
     "@inquirer/ansi": ["@inquirer/ansi@2.1.2", "", {}, "sha512-gs91nc/KlpNAEWKdSrxZ+Sqwv/IxWMXvGkORdr0gmAz1eDre1o9Y7RCusRMS78TvUyNGiy+nPjQpIsMk2FDZfg=="],
 

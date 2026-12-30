@@ -6,6 +6,9 @@ export type Locale = z.infer<typeof LocaleSchema>;
 export const ThemeSchema = z.enum(["paper", "cosmos"]);
 export type Theme = z.infer<typeof ThemeSchema>;
 
+export const ShimmerModeSchema = z.enum(["together", "trail", "off"]);
+export type ShimmerMode = z.infer<typeof ShimmerModeSchema>;
+
 export const OrientationSchema = z.enum(["upright", "reversed"]);
 export type Orientation = z.infer<typeof OrientationSchema>;
 
@@ -195,6 +198,8 @@ export type CustomSymbol = z.infer<typeof CustomSymbolSchema>;
 export const AppSettingsSchema = z.object({
   locale: LocaleSchema.default("ru"),
   theme: ThemeSchema.default("paper"),
+  backgroundDepth: z.boolean().default(true),
+  shimmerMode: ShimmerModeSchema.default("together"),
   reversedEnabled: z.boolean().default(false),
   mixDecks: z.boolean().default(false),
   showClassicalHint: z.boolean().default(true),

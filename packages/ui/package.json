@@ -12,9 +12,9 @@
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
-    "@fontsource/alice": "5.2.8",
     "@fontsource/golos-text": "5.2.8",
     "@fontsource/pt-mono": "5.2.8",
+    "@fontsource/spectral": "^6.0.1",
     "lucide-react": "1.93.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

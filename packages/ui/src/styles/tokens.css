@@ -1,20 +1,24 @@
-/* Semantic design tokens — Tarot Learn (DS-11)
+/* Semantic design tokens — Star Tarot (DS-11, DS-18, DS-19)
  * Raw hex colors and typography roles live only in this file.
  * Default theme: Warm Film Paper (`data-theme="paper"`).
- * Alternate theme: Cosmic Twilight (`data-theme="cosmos"`).
+ * Dark theme: Smoked Midnight Indigo (`data-theme="cosmos"`).
+ * Contrast-tested tokens MUST use `#rrggbb` or `rgba(r, g, b, a)` (`tokens.test.ts`).
  */
 
 :root,
 [data-theme="paper"] {
-  --font-display: "Alice", Georgia, serif;
+  --font-display: "Spectral", Georgia, serif;
   --font-sans: "Golos Text", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "PT Mono", ui-monospace, SFMono-Regular, monospace;
 
   --surface-canvas: #f6f2ea;
+  --surface-outer: #ece6da;
   --surface-subtle: #efe9dd;
   --surface-mat: #faf8f3;
   --surface-nav: rgba(246, 242, 234, 0.94);
   --surface-mount: #fbf9f5;
+  --surface-sheet: rgba(250, 248, 243, 0.97);
+  --surface-pill-scrim: rgba(250, 248, 243, 0.84);
   --segment-track: #efe9dd;
   --segment-thumb: #fdfcf9;
 
@@ -24,12 +28,11 @@
   --ink-on-accent: #f6f2ea;
 
   --accent-primary: #2b2442;
-  --accent-gold: #c89b4b;
-  --accent-gold-surface: rgba(200, 155, 75, 0.18);
+  --accent-gold: #b58534;
+  --accent-gold-surface: rgba(181, 133, 52, 0.14);
   --accent-gold-ink: #74531a;
 
-  /* Faded film sky behind the top of every screen (DS-18). Light stays decorative:
-   * text never sits on the prism, and all ink pairs keep 4.5:1 or better. */
+  /* Faded film sky behind the top of Warm Film Paper screens (DS-18). */
   --sky-top: #b3c1d1;
   --sky-gradient: linear-gradient(
     178deg,
@@ -40,24 +43,48 @@
     #f6f2ea 100%
   );
   --sky-leak:
-    radial-gradient(58% 34% at 104% 62%, rgba(240, 142, 104, 0.3), transparent 72%),
-    radial-gradient(46% 26% at -6% 82%, rgba(244, 184, 120, 0.4), transparent 74%);
-  --sky-grain-opacity: 0.6;
+    radial-gradient(58% 34% at 104% 62%, rgba(240, 142, 104, 0.24), transparent 72%),
+    radial-gradient(46% 26% at -6% 82%, rgba(244, 184, 120, 0.34), transparent 74%);
+  --sky-grain-opacity: 0.45;
   --sky-star: #ffffff;
   --sky-star-glow: rgba(255, 255, 255, 0.85);
-  --prism-opacity: 0.6;
+  --prism-opacity: 0.55;
 
-  /* Signature personal-thought lavender capsule (DS-06, DS-11) */
+  /* Open editorial prismatic hairline & shared optical materials (DS-11, DS-18) */
+  --prism-line: linear-gradient(
+    90deg,
+    transparent,
+    rgba(130, 122, 178, 0.55) 22%,
+    #5f8ec2 43%,
+    #cf8348 51%,
+    #a8689e 59%,
+    rgba(130, 122, 178, 0.45) 78%,
+    transparent
+  );
+  --prism-glow: 0 0 8px 0 rgba(168, 104, 158, 0.32);
+
+  /* Contrast-tested secondary note surface tokens (`tokens.test.ts`) */
   --capsule-lav-bg: #ece7fa;
   --capsule-lav-border: rgba(114, 93, 189, 0.24);
   --capsule-lav-ink: #3e3168;
   --capsule-lav-chip: rgba(255, 255, 255, 0.62);
   --capsule-lav-placeholder: #6a5c96;
 
-  --border-hairline: rgba(34, 30, 42, 0.1);
-  --border-dashed: rgba(34, 30, 42, 0.18);
-  --shadow-card: 0 1px 2px rgba(18, 12, 30, 0.2), 0 8px 18px rgba(18, 12, 30, 0.16);
+  /* Timeline, anchor, outcome & Atlas editorial tokens */
+  --echo-line: rgba(34, 30, 42, 0.16);
+  --echo-node-border: #7c728d;
+  --echo-anchor-fill: #b58534;
+  --anchor-surface: rgba(181, 133, 52, 0.08);
+  --echo-outcome-rule: rgba(79, 121, 158, 0.58);
+  --echo-outcome-ink: #385570;
+  --atlas-tab-bar: #b58534;
+  --atlas-loupe-ring: rgba(34, 30, 42, 0.26);
+
+  --border-hairline: rgba(34, 30, 42, 0.12);
+  --border-dashed: rgba(34, 30, 42, 0.22);
+  --shadow-card: 0 2px 6px rgba(34, 24, 48, 0.18), 0 14px 30px rgba(34, 24, 48, 0.14);
   --shadow-mount: 0 1px 1px rgba(60, 36, 48, 0.08), 0 18px 40px rgba(60, 36, 48, 0.16);
+  --shadow-text-indigo: none;
   --mount-bevel: rgba(34, 30, 42, 0.16);
   /* Pins sit on any artwork, so a light line always carries a dark edge. */
   --pin-line: #ffffff;
@@ -65,9 +92,8 @@
   --pin-fill: rgba(24, 18, 36, 0.32);
   --photo-shade: rgba(24, 18, 36, 0.55);
   --shadow-sheet: 0 -8px 30px rgba(24, 18, 38, 0.2);
-  --backdrop-dim: rgba(24, 18, 38, 0.36);
+  --backdrop-dim: rgba(24, 18, 38, 0.44);
 
-  /* Shared light materials (DS-18) */
   --sky-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.6 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   --prism-band: radial-gradient(
     closest-side,
@@ -97,52 +123,70 @@
 }
 
 [data-theme="cosmos"] {
-  --surface-canvas: #12131f;
-  --surface-subtle: #212337;
-  --surface-mat: #1a1c2c;
-  --surface-nav: rgba(18, 19, 31, 0.94);
-  --surface-mount: #242740;
-  --segment-track: rgba(0, 0, 0, 0.3);
-  --segment-thumb: #34385a;
+  --surface-canvas: #0b1020;
+  --surface-outer: #060912;
+  --surface-subtle: #17203d;
+  --surface-mat: #111830;
+  --surface-nav: rgba(9, 13, 27, 0.88);
+  --surface-mount: #182240;
+  --surface-sheet: rgba(14, 20, 39, 0.96);
+  --surface-pill-scrim: rgba(11, 16, 32, 0.68);
+  --segment-track: rgba(6, 9, 18, 0.56);
+  --segment-thumb: #1f2a4c;
 
-  --ink-primary: #f5f0e6;
-  --ink-secondary: #c7c0d6;
-  --ink-muted: #a09db8;
-  --ink-on-accent: #12131f;
+  --ink-primary: #f7f2e7;
+  --ink-secondary: #cfd9ee;
+  --ink-muted: #98a8c7;
+  --ink-on-accent: #0b1020;
 
-  --accent-primary: #e7cf9b;
-  --accent-gold: #e7cf9b;
-  --accent-gold-surface: rgba(231, 207, 155, 0.16);
-  --accent-gold-ink: #e7cf9b;
+  --accent-primary: #f3ead8;
+  --accent-gold: #e8c78a;
+  --accent-gold-surface: rgba(232, 199, 138, 0.14);
+  --accent-gold-ink: #e8c78a;
 
-  --sky-top: #0c1326;
-  --sky-gradient: linear-gradient(
-    178deg,
-    #0c1326 0%,
-    #17213f 34%,
-    #3b2f57 62%,
-    #6d4157 80%,
-    #12131f 100%
-  );
+  --sky-top: #060912;
+  --sky-gradient: linear-gradient(178deg, #060912 0%, #0b1020 45%, #111830 80%, #0b1020 100%);
   --sky-leak:
-    radial-gradient(60% 30% at 106% 76%, rgba(255, 132, 88, 0.42), transparent 72%),
-    radial-gradient(44% 24% at -8% 88%, rgba(255, 170, 110, 0.3), transparent 74%);
-  --sky-grain-opacity: 0.5;
-  --sky-star: #fff3dc;
-  --sky-star-glow: rgba(255, 226, 178, 0.75);
-  --prism-opacity: 0.75;
+    radial-gradient(60% 30% at 106% 76%, rgba(166, 171, 215, 0.18), transparent 72%),
+    radial-gradient(44% 24% at -8% 88%, rgba(232, 199, 138, 0.14), transparent 74%);
+  --sky-grain-opacity: 0.4;
+  --sky-star: #fff8eb;
+  --sky-star-glow: rgba(232, 199, 138, 0.7);
+  --prism-opacity: 0.72;
 
-  --capsule-lav-bg: rgba(169, 149, 235, 0.16);
-  --capsule-lav-border: rgba(186, 169, 242, 0.28);
-  --capsule-lav-ink: #e4dcf9;
-  --capsule-lav-chip: rgba(255, 255, 255, 0.1);
-  --capsule-lav-placeholder: #b3a8d4;
+  --prism-line: linear-gradient(
+    90deg,
+    transparent,
+    rgba(166, 171, 215, 0.72) 22%,
+    #b1daff 44%,
+    #ffc587 51%,
+    #e0aafa 58%,
+    rgba(178, 194, 246, 0.65) 76%,
+    transparent
+  );
+  --prism-glow: 0 0 12px 1px rgba(213, 171, 252, 0.52);
 
-  --border-hairline: rgba(245, 240, 230, 0.12);
-  --border-dashed: rgba(245, 240, 230, 0.22);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 18px rgba(0, 0, 0, 0.4);
-  --shadow-mount: 0 1px 1px rgba(0, 0, 0, 0.4), 0 20px 44px rgba(0, 0, 0, 0.5);
-  --mount-bevel: rgba(245, 240, 230, 0.2);
-  --shadow-sheet: 0 -10px 34px rgba(0, 0, 0, 0.5);
-  --backdrop-dim: rgba(6, 4, 14, 0.62);
+  --capsule-lav-bg: rgba(42, 43, 82, 0.72);
+  --capsule-lav-border: rgba(232, 230, 255, 0.17);
+  --capsule-lav-ink: #f7f1e6;
+  --capsule-lav-chip: rgba(255, 255, 255, 0.09);
+  --capsule-lav-placeholder: #b1bdd8;
+
+  --echo-line: rgba(176, 198, 232, 0.28);
+  --echo-node-border: #8fa3cc;
+  --echo-anchor-fill: #e8c78a;
+  --anchor-surface: rgba(232, 199, 138, 0.08);
+  --echo-outcome-rule: rgba(154, 198, 234, 0.68);
+  --echo-outcome-ink: #c6e3f7;
+  --atlas-tab-bar: #e8c78a;
+  --atlas-loupe-ring: rgba(207, 217, 238, 0.38);
+
+  --border-hairline: rgba(226, 234, 255, 0.14);
+  --border-dashed: rgba(226, 234, 255, 0.22);
+  --shadow-card: 0 3px 8px rgba(3, 6, 16, 0.6), 0 18px 40px rgba(3, 6, 16, 0.56);
+  --shadow-mount: 0 2px 6px rgba(3, 6, 16, 0.5), 0 20px 44px rgba(3, 6, 16, 0.54);
+  --shadow-text-indigo: 0 1px 12px rgba(6, 9, 18, 0.85);
+  --mount-bevel: rgba(226, 234, 255, 0.16);
+  --shadow-sheet: 0 -10px 34px rgba(3, 6, 16, 0.6);
+  --backdrop-dim: rgba(6, 9, 18, 0.7);
 }

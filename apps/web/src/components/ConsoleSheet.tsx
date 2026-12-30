@@ -9,6 +9,7 @@ import { BottomSheet } from "./BottomSheet.tsx";
 import { CardThumb } from "./CardArt.tsx";
 import { Button, Segmented, Toggle } from "./controls.tsx";
 import { InstallTip } from "./InstallTip.tsx";
+import { requestDeviceDepthPermission } from "./Sky.tsx";
 
 type Backup = ReturnType<typeof parseBackupZip>;
 
@@ -95,6 +96,29 @@ export function ConsoleSheet({ open, onClose }: { open: boolean; onClose: () => 
               ["cosmos", dict.console.themeCosmos],
             ]}
             onChange={(theme) => void updateAppSettings({ theme })}
+          />
+        </Setting>
+
+        <Toggle
+          title={dict.console.depth}
+          detail={dict.console.depthSub}
+          checked={settings.backgroundDepth}
+          onChange={(backgroundDepth) => {
+            if (backgroundDepth) void requestDeviceDepthPermission();
+            void updateAppSettings({ backgroundDepth });
+          }}
+        />
+
+        <Setting title={dict.console.shimmer}>
+          <Segmented
+            label={dict.console.shimmer}
+            value={settings.shimmerMode}
+            options={[
+              ["together", dict.console.shimmerTogether],
+              ["trail", dict.console.shimmerTrail],
+              ["off", dict.console.shimmerOff],
+            ]}
+            onChange={(shimmerMode) => void updateAppSettings({ shimmerMode })}
           />
         </Setting>
 

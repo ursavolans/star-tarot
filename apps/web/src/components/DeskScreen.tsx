@@ -6,6 +6,7 @@ import { useJournal, type CloseUpTarget } from "../journal.tsx";
 import { CardDossier } from "./desk/CardDossier.tsx";
 import { CardPickerSheet } from "./desk/CardPickerSheet.tsx";
 import { EmptyDesk, type DeskDraft } from "./desk/EmptyDesk.tsx";
+import type { DeskAttentionState } from "./Sky.tsx";
 
 export const EMPTY_DRAFT: DeskDraft = { question: "", lens: null };
 
@@ -14,11 +15,17 @@ export function DeskScreen({
   draft,
   onDraftChange,
   onLookCloser,
+  deskState,
+  onDeskStateChange,
+  onGuestAwayChange,
 }: {
   activeDraw: DrawEntry | null;
   draft: DeskDraft;
   onDraftChange: (draft: DeskDraft) => void;
   onLookCloser: (target: CloseUpTarget) => void;
+  deskState: DeskAttentionState;
+  onDeskStateChange: (state: DeskAttentionState) => void;
+  onGuestAwayChange: (away: boolean) => void;
 }) {
   const { dict, settings, activeDeck } = useJournal();
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -35,7 +42,7 @@ export function DeskScreen({
     setNewDrawId(entry.id);
     setPickerOpen(false);
     onDraftChange(EMPTY_DRAFT);
-    window.scrollTo(0, 0);
+    onDeskStateChange("rest");
   }
 
   return (
@@ -45,6 +52,9 @@ export function DeskScreen({
           key={activeDraw.id}
           draw={activeDraw}
           isNew={activeDraw.id === newDrawId}
+          deskState={deskState}
+          onDeskStateChange={onDeskStateChange}
+          onGuestAwayChange={onGuestAwayChange}
           onLookCloser={onLookCloser}
         />
       ) : (
