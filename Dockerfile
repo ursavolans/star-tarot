@@ -20,6 +20,8 @@ RUN bun run build
 FROM nginx:1.27-alpine AS runtime
 RUN rm -f /etc/nginx/conf.d/default.conf
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY deploy/access-config.sh /docker-entrypoint.d/30-access-config.sh
+RUN chmod +x /docker-entrypoint.d/30-access-config.sh
 COPY --from=builder /app/apps/web/dist /usr/share/nginx/html
 
 EXPOSE 3000

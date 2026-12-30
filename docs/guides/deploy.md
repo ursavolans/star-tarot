@@ -35,9 +35,20 @@ Create an Application pointed at this repository with these settings:
 | Watch paths | `apps/**`, `packages/**`, `deploy/**`, `Dockerfile`, `package.json`, `bun.lock` |
 | Port | `3000` |
 | Health check | `/healthz` |
-| Environment variables | None required |
+| Environment variables | Optional: `ACCESS_PASSCODE` for an in-app passcode gate |
 
 Attach your custom domain (for example, `https://tarot.example.com`) with automatic HTTPS enabled. Keep real custom domains, server IPs, and hosting details in your deployment platform rather than in tracked repository files ([SECURITY.md](../../SECURITY.md)).
+
+### Optional in-app passcode gate
+
+If you want a lightweight passcode screen that works reliably with iOS Home Screen PWAs (instead of Traefik/Dokploy HTTP Basic Auth):
+
+1. Remove any HTTP Basic Auth entries under Dokploy **Security** so the browser does not show a native Basic Auth dialog.
+2. In Dokploy **Environment**, set `ACCESS_PASSCODE=your-passcode` and redeploy (or reload the container).
+3. On container startup, `deploy/access-config.sh` writes only a SHA-256 hash to `/access-config.js` (`Cache-Control: no-store`). The plaintext passcode is never stored in git or built into the bundle.
+4. Once unlocked on a device, the session stays unlocked offline until `ACCESS_PASSCODE` changes or you tap **Lock app** in the Console.
+
+> This gate is a convenience screen for personal static deployments, not server-side authentication. If you need strict server-side access control, place a cookie-based proxy such as Cloudflare Access or Tinyauth in front of the container.
 
 ## 3. Verifying on iOS Safari
 

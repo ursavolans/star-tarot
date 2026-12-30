@@ -416,5 +416,16 @@
     "bookNote": "Copy what matters from the guidebook. The text stays with you: in the app and in your copies.",
     "importSummary": "Cards to add: {n} of {total}. Names come from the files, and you can fix them later.",
     "deleteConfirm": "The cards of this deck will be deleted with their photos and the author's words. Entries stay, but without names and pictures."
+  },
+  "access": {
+    "subtitle": "Enter the passcode to open the journal.",
+    "label": "Passcode",
+    "placeholder": "Passcode",
+    "show": "Show passcode",
+    "hide": "Hide passcode",
+    "submit": "Unlock",
+    "wrong": "That passcode did not match. Check it and try again.",
+    "rememberNote": "Unlocked once on this device, including offline.",
+    "lockNow": "Lock app"
   }
 }

@@ -151,6 +151,7 @@ export function AppShell() {
       ?.setAttribute("content", getComputedStyle(root).getPropertyValue("--sky-top").trim());
     try {
       localStorage.setItem("theme-hint", theme);
+      localStorage.setItem("locale-hint", locale);
     } catch {
       // Private browsing can refuse storage; the hint is only cosmetic.
     }
