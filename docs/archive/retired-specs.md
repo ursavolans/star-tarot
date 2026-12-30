@@ -6,10 +6,6 @@ Contributors and agents should skip this file unless a task explicitly asks for 
 
 ## Retired entries
 
-### 2026-12-30 — Bilingual RU / EN UI from v1 (`D5`)
-
-Deferred Russian UI parity (`ru.json` and the Console language switcher) to post-v1 (`Planned`) in [product-spec.md](../product-spec.md) (`D5`, `X-06`), [design-spec.md](../design-spec.md) (`DS-04`, `DS-12`), and [tech-spec.md](../tech-spec.md) (`TS-07`). The first version focuses on an English-only UI while keeping user-authored notes, custom deck names, existing `i18n` scaffolding, and multilingual card search intact.
-
 ### 2026-12-29 — Indigo v1 Moth backdrop, dense pollen shimmer, cyan accent, and side-margin ornaments
 
 Superseded by the 2027 Smoked Midnight Indigo optical direction (`#0b1020`, warm alabaster `#f3ead8`, champagne gold `#e8c78a`, top-lit smoked glass) and **Prism Butterfly Caustics** (`DS-18`, `TS-08`):

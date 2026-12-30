@@ -48,7 +48,7 @@ This document is the source of truth for Star Tarot's visual direction, anti-ove
     1. **Desk (`Стол`)** — *Orbit 1 (now):* quiet entry canvas, `Card of the Day | Comic` mode switcher, active Card Dossier resting on the desk until replaced, and capped Echo Flash on repeats (`FR-01`, `FR-02.3`, `FR-04`).
     2. **Echo (`Эхо`)** — *Orbit 1–2 (time & memory):* active pattern strip (including cold-start suit/number echoes and entries open for a later outcome), quick filter pills, and month-collapsed chronological timeline of all draws and Comics (`FR-02`).
     3. **Atlas (`Атлас`)** — *Orbit 2 (personal wiki):* top switcher `Shelves | Symbols | All 78`, unified RU/EN/indie search, and Card Portrait view (`FR-03`, `FR-05`, `FR-06.7`).
-  - **Header action — Console (*Orbit 3, rare setup*):** quiet top-right sliders icon opening Console (deck manager, batch import & presets, Deck Name Translator, 79+ extra cards, *Use reversed cards* and *Mix decks* toggles, theme, background depth & shimmer, fast/full backups — `FR-01.5`, `FR-06`, `FR-08.2`; RU/EN UI switcher deferred to post-v1 per `D5`). Never occupies a bottom tab slot.
+  - **Header action — Console (*Orbit 3, rare setup*):** quiet top-right sliders icon opening Console (deck manager, batch import & presets, RU/EN Deck Name Translator, 79+ extra cards, *Use reversed cards* and *Mix decks* toggles, RU/EN language switcher, fast/full backups — `FR-01.5`, `FR-06`, `FR-08.2`). Never occupies a bottom tab slot.
 
 ## 3. Key screens, states, and flows
 
@@ -185,8 +185,8 @@ One interface serves every kind of deck (`FR-08.1`). A kind changes the words, t
 
 ## 5. Voice and copy
 
-- **`DS-12` Tone of voice (English-only UI in v1; RU localization planned, Updated 2026-12-30).** Observant, warm, grounded in everyday life, and lightly self-ironic ("high cosmos × cozy everyday life").
-- **Do:** speak like a sharp, kind friend holding a sketchbook; keep the baseline copy calm so it respects heavy or quiet days; use rotating subtle micro-copy on empty states and Echo Flash moments; keep system tips (standalone-aware Home Screen install hint `FR-06.8` and monthly backup reminder `FR-06.4`) soft, dismissible, and guilt-free; author v1 copy natively in English (`en.json`, `X-06`), deferring culturally adapted Russian UI copy (`ru.json`) to post-v1 (`D5`).
+- **`DS-12` Bilingual tone of voice (RU / EN).** Observant, warm, grounded in everyday life, and lightly self-ironic ("high cosmos × cozy everyday life").
+- **Do:** speak like a sharp, kind friend holding a sketchbook; keep the baseline copy calm so it respects heavy or quiet days; use rotating subtle micro-copy on empty states and Echo Flash moments; keep system tips (standalone-aware Home Screen install hint `FR-06.8` and monthly backup reminder `FR-06.4`) soft, dismissible, and guilt-free; adapt Russian and English dictionaries (`ru.json`, `en.json`) by vibe and cultural nuance rather than literal word-for-word translation (`X-06`).
 - **Do not:** use solemn fortune-teller clichés, mystical lecturing, generic AI self-help affirmations, repetitive jokes on every session, or streak/guilt nudges.
 
 ## 6. Change log
@@ -219,4 +219,3 @@ One interface serves every kind of deck (`FR-08.1`). A kind changes the words, t
 | 2026-12-29 | Locked Warm Film Paper as default theme with Indigo as dark theme (`DS-11`, `DS-18`), removed duplicate Details/Anchor buttons below Desk note (`DS-06`, `DS-18`), approved `Together` default with Console `Together \| Trail \| Off` selector (`DS-18`, `FR-06.13`), approved `Spectral` as display serif with true Cyrillic italic (`DS-11`), and added companion [design-system.md](design-system.md) and [design-reference.md](design-reference.md). |
 | 2026-12-29 | Provisionally accepted Card Portrait prism direction and section order (`DS-01`, `DS-15`: `My meanings` and `Anchor echoes` above `In other decks`). |
 | 2026-12-29 | Upgraded dark-theme visual language to 2027 Smoked Midnight Indigo (`#0b1020`, warm alabaster `#f3ead8`, champagne gold `#e8c78a`, top-lit smoked glass, zero neon dock glow), approved **Prism Butterfly Caustics** (`DS-18`) for Desk and Empty Desk with 4-slot floating action rail below the card, sparse optical pinpoint shimmer, and quiet Living Light sheen (`DS-01`, `DS-06`, `DS-18`). |
-| 2026-12-30 | Updated `DS-04` and `DS-12` for English-only v1 UI (`D5`, `X-06`), deferring the Console RU/EN language switcher to post-v1 (`Planned`). |
